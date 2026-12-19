@@ -9,6 +9,9 @@
     "run_worker_first": ["/r/*"],
     "not_found_handling": "404-page"
   },
+  "workers_dev": false,
+  "preview_urls": true,
   "routes": [{ "pattern": "stylesheaf.dev", "custom_domain": true }],
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  "previews": {}
 }

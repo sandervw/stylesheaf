@@ -41,8 +41,9 @@ jobs:
       - name: Deploy the Preview
         id: deploy
         run: |
-          pnpm exec wrangler preview --name "$PREVIEW_NAME" --json > preview.json
-          url=$(jq -r '[.. | strings | select(startswith("https://"))][0]' preview.json)
+          pnpm exec wrangler preview --name "$PREVIEW_NAME" --json > preview.json || { cat preview.json; exit 1; }
+          url=$(jq -r '.preview.urls[0] // empty' preview.json)
+          [ -n "$url" ] || { echo "The Preview has no URL"; cat preview.json; exit 1; }
           echo "url=$url" >> "$GITHUB_OUTPUT"
 
       - name: Post the Preview link
