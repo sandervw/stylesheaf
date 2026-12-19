@@ -37,7 +37,8 @@ CORE_RANDOM_ID_CALLS = {"uuid1", "uuid4"}
 SKIPPED_FOLDERS = {
     ".git", ".venv", "venv", "node_modules", "__pycache__", "dist",
     "build", "target", "coverage", "playwright-report", "test-results",
-    "vendor", "worktrees",
+    "vendor", "worktrees", ".next", "out", ".source", ".wrangler",
+    ".lighthouseci", ".registry",
 }
 RUFF_CONFIG = SKILL_FOLDER / "ruff.toml"
 WORD_PATTERN = re.compile(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|\d+")

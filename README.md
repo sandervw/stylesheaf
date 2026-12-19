@@ -29,6 +29,7 @@ pnpm dev
 | `pnpm test:blackbox` | Runs the use-case specs in `tests/blackbox/` |
 | `pnpm test:look` | Compares component screenshots against the look lock |
 | `pnpm check:architecture` | Checks import boundaries |
+| `pnpm check:types` | Type-checks core, scripts, the Worker, and tests |
 
 ## Layout
 
@@ -36,7 +37,8 @@ pnpm dev
 core/catalog/     the catalog: libraries, components, item names, install commands
 registry/         component and theme source, one folder per library
 site/             the showcase and docs site (Next.js, Fumadocs)
-scripts/          the registry build
+scripts/          the registry manifests
+worker/           the Worker in front of the static site
 tests/            black-box specs and fixture projects
 docs/             vision, architecture, glossary, use cases, research, mock-ups
 ```

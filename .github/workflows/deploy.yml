@@ -13,21 +13,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  detect:
-    runs-on: ubuntu-latest
-    outputs:
-      ready: ${{ steps.app.outputs.ready }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Detect the app
-        id: app
-        run: echo "ready=$([ -f wrangler.jsonc ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
-
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    needs: detect
-    if: needs.detect.outputs.ready == 'true'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 

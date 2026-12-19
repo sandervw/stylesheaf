@@ -20,7 +20,7 @@ node_modules/
 .next/
 site/out/
 site/public/r/
-/registry.json
+.registry/
 .wrangler/
 test-results/
 playwright-report/
@@ -29,3 +29,5 @@ playwright-report/
 
 # Reference images from inspiration sources: local only, never published
 docs/inspiration/
+site/.source/
+site/next-env.d.ts

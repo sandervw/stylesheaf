@@ -3,7 +3,6 @@
 import json
 import os
 import re
-import shutil
 import subprocess
 from pathlib import Path
 
@@ -105,12 +104,11 @@ def is_declaration_file(path: str) -> bool:
 
 
 def find_eslint(path: str) -> tuple[str, Path] | None:
-    """Return the project's eslint executable and folder, searching upward."""
+    """Return the project's eslint script and folder, searching upward."""
     for folder in Path(path).resolve().parents:
-        binary_folder = folder / "node_modules" / ".bin"
-        executable = shutil.which("eslint", path=str(binary_folder)) if binary_folder.is_dir() else None
-        if executable:
-            return executable, folder
+        script = folder / "node_modules" / "eslint" / "bin" / "eslint.js"
+        if script.is_file():
+            return str(script), folder
     return None
 
 
@@ -144,7 +142,7 @@ def lint_project(executable: str, project_folder: Path, paths: list[str]) -> lis
     linted = {str(Path(path).resolve()): path for path in paths}
     first_path = paths[0]
     relative = [os.path.relpath(path, project_folder) for path in linted]
-    command = [executable, "--config", str(ESLINT_CONFIG), "--format", "json", "--no-warn-ignored", *relative]
+    command = ["node", executable, "--config", str(ESLINT_CONFIG), "--format", "json", "--no-warn-ignored", *relative]
     result = subprocess.run(command, capture_output=True, text=True, check=False, cwd=project_folder)
     if result.returncode not in (0, 1):
         message = f"eslint could not run: {result.stderr.strip()[:200]}"

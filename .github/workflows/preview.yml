@@ -20,24 +20,10 @@ env:
   PREVIEW_NAME: pr-${{ github.event.number }}
 
 jobs:
-  detect:
-    runs-on: ubuntu-latest
-    if: github.event.pull_request.head.repo.full_name == github.repository
-    outputs:
-      ready: ${{ steps.app.outputs.ready }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-      - name: Detect the app
-        id: app
-        run: echo "ready=$([ -f wrangler.jsonc ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
-
   preview:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    needs: detect
-    if: github.event.action != 'closed' && needs.detect.outputs.ready == 'true'
+    if: github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -73,8 +59,7 @@ jobs:
   cleanup:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    needs: detect
-    if: github.event.action == 'closed' && needs.detect.outputs.ready == 'true'
+    if: github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

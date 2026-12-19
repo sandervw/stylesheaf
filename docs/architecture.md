@@ -14,21 +14,23 @@ A functional core with adapter shells. The product is static: the build turns th
 |---|---|---|
 | `catalog` | `site/` | Library and component lists, install commands |
 | `catalog` | `scripts/` | The registry manifest as a plain object |
+| `catalog` | `worker/` | The style-to-base rule |
 
 No other context imports another. A shell calls contexts in turn and passes plain values; it makes no rule of its own. A new arrow or a new context changes this section.
 
 | Shell | Runs in | Imports | Does |
 |---|---|---|---|
 | `site/` | Node at build; browser at view | Next.js, Fumadocs, Tailwind, `registry/`, core | Renders docs, live previews, and mock-up pages to static files |
-| `scripts/` | Node at build | shadcn CLI, core | Writes `registry.json` from the catalog and runs `shadcn build` into `site/public/r/` |
+| `scripts/` | Node at build | core | Writes one `registry.json` per base into `.registry/` for `shadcn build` |
+| `worker/` | Cloudflare edge | core | Serves `site/out/` and maps each registry request's `{style}` to its base's folder |
 | `registry/` | User's project | React, Tailwind, Base UI or Radix | Component and theme source that installs into a developer's project |
 
 **Rules.** dependency-cruiser with `.dependency-cruiser.cjs`. Its command is under Commands in `CLAUDE.md`. Core imports nothing outside `core/`, and never touches I/O, the clock, randomness, or global state. `registry/` imports only React, Tailwind helpers, its primitive library, and files in its own library folder. No `utils`, `helpers`, `manager`, `common`, or `data` modules.
 
 ## 2. Data flows
 
-- **Build:** `scripts/` reads the catalog, writes `registry.json`, and runs `shadcn build`, which reads `registry/` and writes item JSON to `site/public/r/base/` and `site/public/r/radix/`. `next build` then exports `site/` to `site/out/`.
-- **Install:** a developer runs the install command; the shadcn CLI resolves `@stylesheaf` from the registry index, fills `{style}` from their `components.json`, fetches `stylesheaf.dev/r/{style}/<item>.json`, which maps to the base folder, and writes the component and theme into their project.
+- **Build:** `scripts/` reads the catalog and writes `.registry/base-ui.json` and `.registry/radix.json`; `shadcn build` reads each with `registry/` and writes item JSON to `site/public/r/base-ui/` and `site/public/r/radix/`. `next build` then exports `site/` to `site/out/`.
+- **Install:** a developer runs the install command; the shadcn CLI resolves `@stylesheaf` from the registry index, fills `{style}` from their `components.json`, fetches `stylesheaf.dev/r/{style}/<item>.json`, which the Worker serves from its base's folder, and writes the component and theme into their project.
 - **Review:** each PR deploys a preview; the CEO picks a direction from image mock-ups, then signs off the coded pages on the preview link; look-lock snapshots are refreshed in the same PR; Lighthouse CI scores the preview; merge deploys production.
 - **Launch:** after a library goes live, the CEO runs security, web performance, and SEO rounds on production; findings become issues.
 
@@ -46,7 +48,7 @@ No database and no user data. Catalog, source, mock-ups, and look-lock snapshots
 ## 5. Interfaces
 
 - **Site:** `/` lists libraries; `/<library>` shows its overview; `/<library>/<component>` shows the live preview, props, and install command; `/mockups/<library>` shows mock-ups and is excluded from search engines; docs search runs in the browser.
-- **Registry:** `/r/{style}/<item>.json` in shadcn's `registry-item.json` schema, and `/r/registry.json`. A missing item returns 404.
+- **Registry:** `/r/{style}/<item>.json` in shadcn's `registry-item.json` schema, and `/r/{style}/registry.json`. A missing item returns 404.
 
 ## 6. Folder layout
 
@@ -54,10 +56,12 @@ One folder per context, one public entry point each; the rest is private.
 
 ```
 core/catalog/            index.ts is the public entry
-registry/<library>/      theme.css, base/ (Base UI and plain components), radix/ (Radix variants)
+registry/<library>/      theme.css, base-ui/ (Base UI and plain components), radix/ (Radix variants)
 site/                    Next.js + Fumadocs app: app/, content/, public/
-scripts/                 registry build
+scripts/                 registry manifests
+worker/                  the Worker in front of the static site
 tests/blackbox/          Playwright specs, one per use case
+tests/look/              look-lock screenshot specs
 tests/fixtures/          empty Base UI and Radix shadcn projects for install specs
 docs/mockups/<library>/  image and coded mock-ups the CEO reviewed
 ```
@@ -72,7 +76,6 @@ docs/mockups/<library>/  image and coded mock-ups the CEO reviewed
 
 ## 8. Risks
 
-- **`{style}` routing.** The CLI fills `{style}` with the user's full style name. Fallback: a `_redirects` rewrite or a small Worker maps any `base-*` style to `/r/base/` and the rest to `/r/radix/`; the scaffold proves one.
 - **Registry index.** Listing `@stylesheaf` needs approval by shadcn. Fallback: the install command uses the full URL until listed.
 - **Base transforms.** Base UI and Radix props differ (`render` and `asChild`). Fallback: the install spec runs in both fixtures, so a mismatch fails CI.
 - **Fumadocs concentration.** Two main maintainers. Fallback: content is MDX and ports to another docs layer.
