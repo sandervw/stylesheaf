@@ -9,12 +9,12 @@ const REGISTRY_PACKAGES = [
   "react-dom",
   "@base-ui/react",
   "radix-ui",
-  "@radix-ui/[^/]+",
+  "@radix-ui/[a-z-]+",
   "clsx",
   "tailwind-merge",
   "class-variance-authority",
 ];
-const PACKAGE_FOLDER = "node_modules/(\\.pnpm/[^/]+/node_modules/)?";
+const PACKAGE_FOLDER = "node_modules/";
 
 /** The import rules that `pnpm check:architecture` enforces. */
 module.exports = {
@@ -54,14 +54,21 @@ module.exports = {
       severity: "error",
       comment: "The registry build reads the catalog; it imports no other shell.",
       from: { path: "^scripts/" },
-      to: { path: "^(site|registry|tests)/" },
+      to: { path: "^(site|registry|tests|worker)/" },
     },
     {
       name: "site-imports-no-scripts",
       severity: "error",
-      comment: "The site imports core and registry only, never the build scripts or tests.",
+      comment: "The site imports core and registry only.",
       from: { path: "^site/" },
-      to: { path: "^(scripts|tests)/" },
+      to: { path: "^(scripts|tests|worker)/" },
+    },
+    {
+      name: "worker-uses-core-only",
+      severity: "error",
+      comment: "The Worker imports core only.",
+      from: { path: "^worker/" },
+      to: { path: "^(site|registry|scripts|tests)/" },
     },
     {
       name: "no-grab-bag-names",
@@ -80,6 +87,7 @@ module.exports = {
   ],
   options: {
     doNotFollow: { path: "node_modules" },
+    exclude: { path: "(^|/)(\\.next|out|\\.source)/" },
     extraExtensionsToScan: [".css"],
     tsPreCompilationDeps: true,
     enhancedResolveOptions: {

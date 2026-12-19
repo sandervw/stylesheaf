@@ -1,5 +1,4 @@
 # Checks every PR and every merge to main.
-# App steps wait for pnpm-lock.yaml; the scaffold removes the guards.
 name: CI
 
 on:
@@ -26,44 +25,35 @@ jobs:
           python-version: "3.13"
 
       - name: Install checker tools
-        run: python -m pip install ruff
-
-      - name: Detect the app
-        id: app
-        run: echo "ready=$([ -f pnpm-lock.yaml ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+        run: python -m pip install ruff==0.17.8
 
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-        if: steps.app.outputs.ready == 'true'
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        if: steps.app.outputs.ready == 'true'
         with:
           node-version: 24
           cache: pnpm
 
       - name: Install
-        if: steps.app.outputs.ready == 'true'
         run: pnpm install --frozen-lockfile
 
       - name: Simple-code checks
         run: python .claude/skills/simple-code/scripts/check_code.py .
 
+      - name: Types
+        run: pnpm check:types
+
       - name: Boundary check
-        if: steps.app.outputs.ready == 'true'
         run: pnpm check:architecture
 
       - name: Build
-        if: steps.app.outputs.ready == 'true'
         run: pnpm build
 
       - name: Install the test browser
-        if: steps.app.outputs.ready == 'true'
         run: pnpm exec playwright install --with-deps chromium
 
       - name: Black-box tests
-        if: steps.app.outputs.ready == 'true'
         run: pnpm test:blackbox
 
       - name: Look lock
-        if: steps.app.outputs.ready == 'true'
         run: pnpm test:look

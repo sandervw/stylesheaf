@@ -1,0 +1,20 @@
+---
+title: Install
+description: Add a Stylesheaf component to your project with the shadcn CLI.
+---
+
+Stylesheaf components install with the shadcn CLI into any project that has a `components.json`. Add the registry once:
+
+```json title="components.json"
+{
+  "registries": {
+    "@stylesheaf": "https://stylesheaf.dev/r/{style}/{name}.json"
+  }
+}
+```
+
+Then add any item by name. The CLI fills in your style, and Stylesheaf serves the Base UI or Radix version to match.
+
+```bash
+npx shadcn@latest add @stylesheaf/<item>
+```

@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "stylesheaf",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "site/out",
+    "binding": "ASSETS",
+    "run_worker_first": ["/r/*"],
+    "not_found_handling": "404-page"
+  },
+  "workers_dev": false,
+  "preview_urls": true,
+  "routes": [{ "pattern": "stylesheaf.dev", "custom_domain": true }],
+  "observability": { "enabled": true },
+  "previews": {}
+}

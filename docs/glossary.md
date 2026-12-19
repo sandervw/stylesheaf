@@ -14,8 +14,10 @@ The ubiquitous language of Stylesheaf, one line per term, grouped by bounded con
 - **Plain component:** a component built from styled HTML, with one source for both bases.
 - **Base:** the headless primitive library a developer's project uses: `base-ui` or `radix`.
 - **Variant:** one base's source for a primitive-backed component.
+- **Style:** the shadcn style named in a developer's `components.json`; it decides their base.
 - **Theme:** a library's CSS variables, fonts, and textures, installed with its first component.
 - **Registry:** the set of JSON files the shadcn CLI installs from, under `/r/`.
+- **Registry manifest:** the `registry.json` for one base that `shadcn build` turns into registry items.
 - **Registry item:** one installable entry in the registry: a component or a theme.
 - **Install command:** the one-line shadcn command that adds a registry item to a project.
 
