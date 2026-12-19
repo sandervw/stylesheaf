@@ -1,7 +1,27 @@
 # Glossary
 
-The ubiquitous language of [Project], one line per term, grouped by bounded context. Code, issues, use cases, and UI copy use these names. Add a new term here in the same PR that introduces it. A word means one thing inside its context; where two contexts share a word, the entries say how they differ.
+The ubiquitous language of Stylesheaf, one line per term, grouped by bounded context. Code, issues, use cases, and UI copy use these names. Add a new term here in the same PR that introduces it. A word means one thing inside its context; where two contexts share a word, the entries say how they differ.
 
-## [Core context]
+## Catalog
 
-- **[Term]:** [what it is, in one line].
+- **Aesthetic:** a historical visual style, such as Mission School, that a library is inspired by.
+- **Inspiration source:** the CARI page that describes an aesthetic; reference only, never copied.
+- **Library:** one aesthetic's set of components and its theme, published together.
+- **Status:** where a library stands: `mocking`, `signed-off`, or `live`.
+- **Component:** one UI element in a library, named as in shadcn, such as `button`.
+- **Primitive-backed component:** a component that wraps a headless primitive, so it has a variant per base.
+- **Plain component:** a component built from styled HTML, with one source for both bases.
+- **Base:** the headless primitive library a developer's project uses: `base-ui` or `radix`.
+- **Variant:** one base's source for a primitive-backed component.
+- **Theme:** a library's CSS variables, fonts, and textures, installed with its first component.
+- **Registry:** the set of JSON files the shadcn CLI installs from, under `/r/`.
+- **Registry item:** one installable entry in the registry: a component or a theme.
+- **Install command:** the one-line shadcn command that adds a registry item to a project.
+
+## Review
+
+- **Image mock-up:** a picture of a proposed look, AI-generated or a screenshot of a rough coded page, used to choose a direction.
+- **Coded mock-up:** a real page in the site showing a library's components, reviewed on a preview link.
+- **Preview link:** the URL where a pull request's build is deployed for review.
+- **Sign-off:** the CEO's approval of a look on a preview link.
+- **Look lock:** screenshot comparisons of signed-off pages that fail CI when the look changes.
