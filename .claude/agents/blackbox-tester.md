@@ -2,7 +2,7 @@
 name: blackbox-tester
 model: opus
 description: Tests the running product as its user would, against the use cases in docs/use-cases/. Writes black-box specs under tests/blackbox/ and reports failures by use-case ID. Knows nothing about the code.
-tools: Read, Grep, Glob, Write, Edit, Bash
+tools: Read, Grep, Glob, Write, Edit, Bash, mcp__playwright__*
 disallowedTools: Agent
 color: cyan
 hooks:

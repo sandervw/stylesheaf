@@ -1,7 +1,7 @@
 {
   "reviews": {
     "codeSuffixes": [
-      ".py", ".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs",
+      ".py", ".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs", ".css",
       ".c", ".h", ".cc", ".cpp", ".hpp", ".rs", ".go", ".java", ".kt",
       ".cs", ".swift", ".rb", ".lua", ".sh", ".sql", ".zig", ".dart"
     ],
@@ -11,18 +11,48 @@
       ".claude/skills/simple-code/scripts/",
       ".claude/agents/blackbox-tester.md",
       ".claude/settings.json",
-      ".claude/project.json"
+      ".claude/project.json",
+      ".mcp.json",
+      "wrangler.jsonc",
+      "package.json",
+      "pnpm-lock.yaml",
+      "site/public/_headers",
+      "site/public/_redirects",
+      "scripts/"
     ]
   },
   "blackbox": {
-    "readablePaths": ["docs/use-cases"],
+    "readablePaths": ["docs/use-cases", "tests/blackbox", "tests/fixtures"],
     "specFolder": "tests/blackbox",
-    "testCommands": [],
-    "startCommands": [],
-    "safeFlags": [],
-    "allowedTools": [],
-    "navigateTools": [],
-    "allowedHosts": ["localhost", "127.0.0.1"],
-    "allowedHostSuffixes": []
+    "testCommands": [
+      ["pnpm", "test:blackbox"],
+      ["pnpm", "exec", "playwright", "test", "--config", "tests/blackbox/playwright.config.ts"]
+    ],
+    "startCommands": [
+      ["pnpm", "preview"]
+    ],
+    "safeFlags": [
+      "--grep=[\\w .:-]+",
+      "--headed",
+      "--reporter=(list|line|dot)"
+    ],
+    "allowedTools": [
+      "mcp__playwright__browser_navigate_back",
+      "mcp__playwright__browser_snapshot",
+      "mcp__playwright__browser_take_screenshot",
+      "mcp__playwright__browser_click",
+      "mcp__playwright__browser_type",
+      "mcp__playwright__browser_press_key",
+      "mcp__playwright__browser_hover",
+      "mcp__playwright__browser_wait_for",
+      "mcp__playwright__browser_console_messages",
+      "mcp__playwright__browser_network_requests",
+      "mcp__playwright__browser_tabs",
+      "mcp__playwright__browser_resize",
+      "mcp__playwright__browser_close"
+    ],
+    "navigateTools": ["mcp__playwright__browser_navigate"],
+    "allowedHosts": ["localhost", "127.0.0.1", "stylesheaf.dev"],
+    "allowedHostSuffixes": [".sam-vanwilligen.workers.dev"]
   }
 }

@@ -1,45 +1,46 @@
-# Project template
+# Stylesheaf
 
-A starting point for any project built with code. Languages, frameworks, services, and folder layout are decided per project in a planning session.
+Open-source React and Tailwind component libraries, one per aesthetic. Each library commits fully to one period look and keeps shadcn's component names and props, so it drops into a shadcn project.
 
-## Start a project
+The first library is **Mission School**, inspired by the [CARI aesthetic](https://cari.institute/aesthetics/mission-school).
+
+## Install a component
+
+Browse the libraries at [stylesheaf.dev](https://stylesheaf.dev), then install a component with the shadcn CLI:
 
 ```bash
-gh repo create <name> --template sandervw/project-template --private --clone
+npx shadcn@latest add @stylesheaf/mission-school-button
 ```
 
-Then open the new folder in Claude Code and run `/kickoff`. The CTO agent walks you through the idea and every decision, one question at a time, with researched options and tradeoffs, then fills in the docs, tooling, and backlog.
+It works with Base UI and Radix projects; the CLI picks the right variant from your `components.json`.
 
-Needs Python 3.10 or newer (hooks and checks), the GitHub CLI, Claude Code, and the installs of each [checker language pack](.claude/skills/simple-code/SKILL.md#language-packs) the project uses.
+## Develop
 
-## What every project gets
+Needs Node 24, pnpm, and Python 3.10 or newer for the repo's checks.
 
-- **Always a repo, always agent-built.** You are the CEO; a CTO agent plans, builds, reviews, merges, and deploys through PRs, and handles every secret itself. `CLAUDE.md` is its manual; `/handoff` its running notes.
-- **Domain-driven design.** A pure functional core split into bounded contexts, adapter shells with no business rules, a glossary, and a machine-checked boundary rule.
-- **Simple code.** Seven practices and house rules in the [`simple-code` skill](.claude/skills/simple-code/SKILL.md), checked on every edit and in CI.
-- **Fewest tests possible.** A tester agent that cannot see the code writes exactly one black-box test per user-side use case. Integration tests cover storage, services, and hardware. No unit tests. The black-box suite fails past 90 seconds.
-- **Three reviewers.** Simplicity, architecture, and security, each once per PR, with a hook that blocks merging until they pass.
-- **Current docs, no history.** Docs describe the design as it is now; tradeoffs live in research briefs.
+```bash
+pnpm install
+pnpm dev
+```
 
-## What kickoff decides
-
-The stack, the parts, the black-box surface and its harness, storage, services, environments, deploys, CI steps, engineer agents, MCP servers, and language packs for the checker.
+| Command | Does |
+|---|---|
+| `pnpm build` | Builds the registry and the static site |
+| `pnpm test:blackbox` | Runs the use-case specs in `tests/blackbox/` |
+| `pnpm test:look` | Compares component screenshots against the look lock |
+| `pnpm check:architecture` | Checks import boundaries |
 
 ## Layout
 
 ```
-CLAUDE.md                     CTO manual (placeholders filled at kickoff)
-.claude/
-  project.json                black-box and merge-gate settings for the hooks
-  settings.json               permissions and hooks
-  agents/                     blackbox-tester, three reviewers; engineers added at kickoff
-  hooks/                      merge gate, doc trim before commit, black-box tester isolation
-  skills/kickoff/             planning session, question agenda, engineer agent template
-  skills/handoff/             current state and next work, loaded with /handoff
-  skills/simple-code/         rules, examples, checker, Python and TypeScript packs
-docs/
-  vision.md  glossary.md  architecture.md  ceo-todo.md
-  use-cases/                  black-box test script
-  research/                   tradeoff briefs
-.github/                      CI, issue and PR templates, dependabot
+core/catalog/     the catalog: libraries, components, item names, install commands
+registry/         component and theme source, one folder per library
+site/             the showcase and docs site (Next.js, Fumadocs)
+scripts/          the registry build
+tests/            black-box specs and fixture projects
+docs/             vision, architecture, glossary, use cases, research, mock-ups
 ```
+
+## License
+
+MIT.

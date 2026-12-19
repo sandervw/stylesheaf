@@ -4,52 +4,75 @@ Terms follow [the glossary](glossary.md). Sections 1 and 6 are binding; change t
 
 ## 1. Contexts, shells, and boundaries
 
-A functional core with adapter shells.
+A functional core with adapter shells. The product is static: the build turns the catalog and the library source into a showcase site and a registry, both plain files.
 
 | Context (`core/`) | Owns |
 |---|---|
-| `[context]/` (core domain) | [the rules and concepts it owns] |
+| `catalog/` (core domain) | Libraries, components, bases, registry item names and contents, install commands, and the style-to-base rule |
 
 | Upstream | Downstream | What crosses |
 |---|---|---|
-| [Context] | [Context or shell] | [types and functions from its public entry point] |
+| `catalog` | `site/` | Library and component lists, install commands |
+| `catalog` | `scripts/` | The registry manifest as a plain object |
 
 No other context imports another. A shell calls contexts in turn and passes plain values; it makes no rule of its own. A new arrow or a new context changes this section.
 
 | Shell | Runs in | Imports | Does |
 |---|---|---|---|
-| `[shell]/` | [runtime] | [libraries], core | [what it adapts] |
+| `site/` | Node at build; browser at view | Next.js, Fumadocs, Tailwind, `registry/`, core | Renders docs, live previews, and mock-up pages to static files |
+| `scripts/` | Node at build | shadcn CLI, core | Writes `registry.json` from the catalog and runs `shadcn build` into `site/public/r/` |
+| `registry/` | User's project | React, Tailwind, Base UI or Radix | Component and theme source that installs into a developer's project |
 
-**Rules.** [The boundary tool and its config file.] Its command is under Commands in `CLAUDE.md`. Core imports nothing outside `core/` except [allowed pure libraries], and never touches I/O, the clock, randomness, or global state. No `utils`, `helpers`, `manager`, `common`, or `data` modules.
+**Rules.** dependency-cruiser with `.dependency-cruiser.cjs`. Its command is under Commands in `CLAUDE.md`. Core imports nothing outside `core/`, and never touches I/O, the clock, randomness, or global state. `registry/` imports only React, Tailwind helpers, its primitive library, and files in its own library folder. No `utils`, `helpers`, `manager`, `common`, or `data` modules.
 
 ## 2. Data flows
 
-- **[Flow]:** [where it starts, which contexts and shells it passes through, where it ends.]
+- **Build:** `scripts/` reads the catalog, writes `registry.json`, and runs `shadcn build`, which reads `registry/` and writes item JSON to `site/public/r/base/` and `site/public/r/radix/`. `next build` then exports `site/` to `site/out/`.
+- **Install:** a developer runs the install command; the shadcn CLI resolves `@stylesheaf` from the registry index, fills `{style}` from their `components.json`, fetches `stylesheaf.dev/r/{style}/<item>.json`, which maps to the base folder, and writes the component and theme into their project.
+- **Review:** each PR deploys a preview; the CEO picks a direction from image mock-ups, then signs off the coded pages on the preview link; look-lock snapshots are refreshed in the same PR; Lighthouse CI scores the preview; merge deploys production.
+- **Launch:** after a library goes live, the CEO runs security, web performance, and SEO rounds on production; findings become issues.
 
 ## 3. Domain model
 
-- **[Aggregate or value]:** [fields, invariants, and the operations that change it.]
+- **Library:** slug, name, era, inspiration source, status (`mocking`, `signed-off`, `live`), components. Slugs are unique kebab-case. Only `live` libraries appear in the registry and the site's library list; `mocking` and `signed-off` libraries show only on their mock-up page.
+- **Component:** shadcn name (such as `button`), whether it is primitive-backed. A primitive-backed component has both a Base UI and a Radix variant; a plain component has one source shared by both bases.
+- **Base:** `base-ui` or `radix`. A shadcn style beginning `base-` maps to `base-ui`; every other style, and no style, maps to `radix`.
+- **Registry item:** `<library>-<component>` installing to `@ui/<component>.tsx`, depending on `<library>-theme`; the theme item carries the library's CSS variables, fonts, and textures. Install command: `npx shadcn@latest add @stylesheaf/<library>-<component>`.
 
 ## 4. Storage
 
-[What is stored where, its shape, ownership, and how migrations ship.]
+No database and no user data. Catalog, source, mock-ups, and look-lock snapshots live in git; the build output is regenerated and gitignored.
 
 ## 5. Interfaces
 
-[The public surface: routes, commands, protocols, or messages, with their checks and error shape.]
+- **Site:** `/` lists libraries; `/<library>` shows its overview; `/<library>/<component>` shows the live preview, props, and install command; `/mockups/<library>` shows mock-ups and is excluded from search engines; docs search runs in the browser.
+- **Registry:** `/r/{style}/<item>.json` in shadcn's `registry-item.json` schema, and `/r/registry.json`. A missing item returns 404.
 
 ## 6. Folder layout
 
 One folder per context, one public entry point each; the rest is private.
 
 ```
-[layout]
+core/catalog/            index.ts is the public entry
+registry/<library>/      theme.css, base/ (Base UI and plain components), radix/ (Radix variants)
+site/                    Next.js + Fumadocs app: app/, content/, public/
+scripts/                 registry build
+tests/blackbox/          Playwright specs, one per use case
+tests/fixtures/          empty Base UI and Radix shadcn projects for install specs
+docs/mockups/<library>/  image and coded mock-ups the CEO reviewed
 ```
 
 ## 7. Security
 
-[Assets, trust boundaries, auth, ownership checks, input parsing, and secrets.]
+- **Assets:** the Cloudflare API token, and the trust developers place in installing our code.
+- **Supply chain:** registry items contain only files from `registry/`, declare dependencies by exact package name, and run no scripts. Dependabot watches every dependency; lockfile installs only.
+- **Untrusted input:** none at runtime; the site is static, and search runs over a prebuilt index.
+- **Secrets:** `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in GitHub Actions secrets and the local `.env`; preview deploys skip pull requests from forks.
+- **Headers:** production serves a strict Content-Security-Policy, HSTS, and `X-Content-Type-Options` through `site/public/_headers`.
 
 ## 8. Risks
 
-- **[Risk].** [Fallback.]
+- **`{style}` routing.** The CLI fills `{style}` with the user's full style name. Fallback: a `_redirects` rewrite or a small Worker maps any `base-*` style to `/r/base/` and the rest to `/r/radix/`; the scaffold proves one.
+- **Registry index.** Listing `@stylesheaf` needs approval by shadcn. Fallback: the install command uses the full URL until listed.
+- **Base transforms.** Base UI and Radix props differ (`render` and `asChild`). Fallback: the install spec runs in both fixtures, so a mismatch fails CI.
+- **Fumadocs concentration.** Two main maintainers. Fallback: content is MDX and ports to another docs layer.

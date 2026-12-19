@@ -1,5 +1,5 @@
 name: Bug report
-description: Something is broken or behaves wrong.
+description: A component, install, or page is broken or behaves wrong.
 labels: [bug]
 body:
   - type: textarea
@@ -20,9 +20,9 @@ body:
     id: environment
     attributes:
       label: Where it happened
-      description: Browser, device, OS, or version.
+      description: Browser and OS, or your React, Tailwind, and shadcn CLI versions.
   - type: textarea
     id: input
     attributes:
-      label: Input or settings
-      description: Anything needed to reproduce it, such as settings, a seed, or a file.
+      label: Library, component, and base
+      description: Such as Mission School, dialog, Base UI. Paste the install command and its output if the install failed.

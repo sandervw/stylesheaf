@@ -1,12 +1,12 @@
 name: Feature request
-description: An idea for something new.
+description: A component, variant, or aesthetic you'd like to see.
 labels: [enhancement]
 body:
   - type: textarea
     id: problem
     attributes:
       label: What are you trying to do?
-      description: Describe the moment where this would help.
+      description: The page or interface you're building, and the look you're after.
     validations:
       required: true
   - type: textarea

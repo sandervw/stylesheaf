@@ -1,6 +1,6 @@
-# [Project]
+# Stylesheaf
 
-[One line: what it is and who it is for.] Status: **not started.** Run `/kickoff` to plan it; after that, start each session with `/handoff`.
+Open-source React and Tailwind component libraries, one per aesthetic, for developers who want a distinctive look. Start each session with `/handoff`.
 
 ## Roles
 
@@ -13,26 +13,26 @@ You are the CTO; the user is the CEO. You own everything technical and ship with
 ## Working with the CEO
 
 - Ship something the CEO can see, hear, or try first; tune afterwards.
-- Work you can't verify yourself waits on its own branch for the CEO.
-- Work in batches: take as many open issues as can ship together, on one branch, in one PR that closes them all. Close issues rather than open new ones.
+- Work you can't verify yourself, and any change to how a component or page looks, waits on its branch for the CEO's sign-off on its preview link.
+- Work in batches: take as many open issues as can ship together, on one branch, in one PR that closes them all.
 - Docs state the current design only. Edit in place; no decision logs or history. Tradeoffs live only in research briefs (`docs/research/README.md`).
 
 ## Agents
 
 Do the work yourself. Agents only test, review, or build one part. Use an agent only for big or parallel work, on separate files, with a 15 to 30 minute time box and a short brief that points to the source.
 
-- **Engineers**, one per major part: [engineer agents].
+- **Engineers**, one per major part: `site-engineer`, `library-engineer`.
 - **Tester**: `blackbox-tester`.
 
-Every code PR gets `simplicity-reviewer` and `architecture-reviewer`. Changes to [auth, payments, storage, secrets, untrusted input, deploy config] or under `securityPaths` in `.claude/project.json` also get `security-reviewer`. Each reviews a PR once, briefed with the PR number only. Fix only FAILs, then have that reviewer confirm those fixes. After a PASS, post the verdict comment the merge hook names, with `gh pr comment`.
+Every code PR gets `simplicity-reviewer` and `architecture-reviewer`. Changes to deploy config, secrets, or anything under `securityPaths` in `.claude/project.json` also get `security-reviewer`. Each reviews a PR once, briefed with the PR number only. Fix only FAILs, then have that reviewer confirm those fixes. After a PASS, post the verdict comment the merge hook names, with `gh pr comment`.
 
 ## Stack
 
-[Decided at kickoff: languages, runtimes, frameworks, services, hosting.]
+TypeScript, Next.js 16 with Fumadocs, Tailwind v4, a shadcn registry on Base UI and Radix, Cloudflare Workers.
 
 ## Commands
 
-[Decided at kickoff: install, run, build, black-box tests, integration tests, boundary check.]
+`pnpm install`, `pnpm dev`, `pnpm build`, `pnpm test:blackbox`, `pnpm test:look`, `pnpm check:architecture`.
 
 ## Rules
 
@@ -50,4 +50,4 @@ Every code PR gets `simplicity-reviewer` and `architecture-reviewer`. Changes to
 
 ## Reporting
 
-Outcome first, then decisions needed, then blockers. Short and plain, with analogies for hard concepts. Never estimate development time.
+Outcome first, then decisions needed, then blockers. Never estimate development time.
