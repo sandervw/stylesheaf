@@ -49,7 +49,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PREVIEW_URL: ${{ steps.deploy.outputs.url }}
-        run: gh pr comment "${{ github.event.number }}" --edit-last --create-if-none --body "Preview: $PREVIEW_URL"
+        run: |
+          gh pr comment "${{ github.event.number }}" --edit-last --create-if-none --body "Preview: $PREVIEW_URL"
 
       - name: Lighthouse
         env:
