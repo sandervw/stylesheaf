@@ -34,7 +34,7 @@ No other context imports another. A shell calls contexts in turn and passes plai
 
 ## 3. Domain model
 
-- **Library:** slug, name, era, inspiration URL, status (`mocking`, `signed-off`, `live`), components. Slugs are unique kebab-case. Only `live` libraries appear in the registry and the site's library list; `mocking` and `signed-off` libraries show only on their mock-up page.
+- **Library:** slug, name, era, inspiration source, status (`mocking`, `signed-off`, `live`), components. Slugs are unique kebab-case. Only `live` libraries appear in the registry and the site's library list; `mocking` and `signed-off` libraries show only on their mock-up page.
 - **Component:** shadcn name (such as `button`), whether it is primitive-backed. A primitive-backed component has both a Base UI and a Radix variant; a plain component has one source shared by both bases.
 - **Base:** `base-ui` or `radix`. A shadcn style beginning `base-` maps to `base-ui`; every other style, and no style, maps to `radix`.
 - **Registry item:** `<library>-<component>` installing to `@ui/<component>.tsx`, depending on `<library>-theme`; the theme item carries the library's CSS variables, fonts, and textures. Install command: `npx shadcn@latest add @stylesheaf/<library>-<component>`.
@@ -45,7 +45,7 @@ No database and no user data. Catalog, source, mock-ups, and look-lock snapshots
 
 ## 5. Interfaces
 
-- **Site:** `/` lists libraries; `/<library>` shows its overview; `/<library>/<component>` shows the live preview, variants, props, and install command; `/mockups/<library>` shows mock-ups and is excluded from search engines; docs search runs in the browser.
+- **Site:** `/` lists libraries; `/<library>` shows its overview; `/<library>/<component>` shows the live preview, props, and install command; `/mockups/<library>` shows mock-ups and is excluded from search engines; docs search runs in the browser.
 - **Registry:** `/r/{style}/<item>.json` in shadcn's `registry-item.json` schema, and `/r/registry.json`. A missing item returns 404.
 
 ## 6. Folder layout

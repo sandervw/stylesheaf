@@ -5,6 +5,7 @@ The ubiquitous language of Stylesheaf, one line per term, grouped by bounded con
 ## Catalog
 
 - **Aesthetic:** a historical visual style, such as Mission School, that a library is inspired by.
+- **Era:** the period an aesthetic comes from, shown beside a library's name.
 - **Inspiration source:** the CARI page that describes an aesthetic; reference only, never copied.
 - **Library:** one aesthetic's set of components and its theme, published together.
 - **Status:** where a library stands: `mocking`, `signed-off`, or `live`.
