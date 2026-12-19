@@ -10,7 +10,7 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 ## State
 
 - Kickoff done: vision, architecture, glossary, use cases UC-01 to UC-05, research briefs, and tooling are in place. No application code yet.
-- Backlog: MVP issues #1 to #6 (`mvp`), post-MVP enhancements #7 to #12.
+- Backlog: MVP issues #1 to #6 (`mvp`), post-MVP enhancements #7 to #12, and one issue per remaining library, #14 to #18.
 - stylesheaf.dev is an active Cloudflare zone in the CEO's account; no Worker exists for it yet.
 - Reference images for Mission School are local only, in `docs/inspiration/mission-school/` (gitignored).
 
@@ -22,7 +22,7 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 ## Parked
 
 - React Aria as a third base.
-- The other five libraries (Indiecraft, Ultramodern Revival, Googie Kitsch, Corporate Cyberspace, Wacky Pomo) and their order; decided after Mission School launches.
+- The order of the other five libraries (#14 to #18); decided after Mission School launches.
 - Our own MCP server.
 
 ## Gotchas
