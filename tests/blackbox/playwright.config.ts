@@ -1,6 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
-
-const LOCAL_URL = "http://localhost:8787";
+import { LOCAL_SERVER, LOCAL_URL } from "../local-site.ts";
 
 /** Black-box specs against the built site; runs fail past 90 seconds. */
 export default defineConfig({
@@ -13,5 +12,5 @@ export default defineConfig({
   projects: [{ name: "desktop", use: { ...devices["Desktop Chrome"] } }],
   webServer: process.env.BASE_URL
     ? undefined
-    : { command: "pnpm preview", url: LOCAL_URL, reuseExistingServer: !process.env.CI, cwd: "../.." },
+    : LOCAL_SERVER,
 });

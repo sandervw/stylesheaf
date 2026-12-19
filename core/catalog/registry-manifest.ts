@@ -1,5 +1,8 @@
 import type { Base } from "./library.ts";
 
+/** The production site, which also serves the registry. */
+export const SITE_URL = "https://stylesheaf.dev";
+
 export interface RegistryManifest {
   $schema: string;
   name: string;
@@ -12,7 +15,7 @@ export function registryManifest(base: Base): RegistryManifest {
   return {
     $schema: "https://ui.shadcn.com/schema/registry.json",
     name: `stylesheaf-${base}`,
-    homepage: "https://stylesheaf.dev",
+    homepage: SITE_URL,
     items: [],
   };
 }

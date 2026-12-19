@@ -1,6 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
-
-const LOCAL_URL = "http://localhost:8787";
+import { LOCAL_SERVER, LOCAL_URL } from "../local-site.ts";
 
 /** Look-lock screenshots of signed-off pages, compared on every run. */
 export default defineConfig({
@@ -8,5 +7,5 @@ export default defineConfig({
   reporter: process.env.CI ? "line" : "list",
   use: { baseURL: LOCAL_URL },
   projects: [{ name: "desktop", use: { ...devices["Desktop Chrome"] } }],
-  webServer: { command: "pnpm preview", url: LOCAL_URL, reuseExistingServer: !process.env.CI, cwd: "../.." },
+  webServer: LOCAL_SERVER,
 });
