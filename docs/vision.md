@@ -14,11 +14,11 @@ Stylesheaf is an open-source site of React and Tailwind component libraries, one
 - One aesthetic per library, fully committed.
 - Mock-up first: the CEO picks a direction from image mock-ups, then signs off the real pages on a preview link before they ship.
 
-**Not in the MVP:** the rest of the shadcn component set for Mission School, the other five libraries, our own MCP server, a Figma kit, page templates, charts, a theme generator, accounts, and payments.
+**Not in the MVP:** the rest of the shadcn component set for Mission School, the other six libraries, our own MCP server, a Figma kit, page templates, charts, a theme generator, accounts, and payments.
 
 ## Libraries
 
-Built one at a time, in this order; each is inspired by its CARI page.
+Built one at a time, in this order; each is inspired by its CARI page, and Proof by `docs/mockups/proof/`.
 
 1. [Mission School](https://cari.institute/aesthetics/mission-school)
 2. Not yet ordered:
@@ -27,3 +27,4 @@ Built one at a time, in this order; each is inspired by its CARI page.
    - [Googie Kitsch](https://cari.institute/aesthetics/googie-kitsch)
    - [Corporate Cyberspace](https://cari.institute/aesthetics/corporate-cyberspace)
    - [Wacky Pomo](https://cari.institute/aesthetics/wacky-pomo)
+   - Proof: a printer's proof marked up in red pencil

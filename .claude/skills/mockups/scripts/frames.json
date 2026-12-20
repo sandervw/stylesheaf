@@ -1,0 +1,10 @@
+{
+  "sheet": {
+    "aspect": "4:3",
+    "text": "A UI component sheet for a web design system, shown flat and straight-on like a desktop screenshot. The components sit in a tidy grid with small labels: a primary and a secondary button, a card with a title and two lines of text, a labeled text input, a textarea, a checked and an unchecked checkbox, an open select dropdown showing three options, three small badges, an alert banner, a row of three tabs, an accordion with one item open, a small modal dialog with OK and Cancel buttons, and a tooltip. All text is short, legible English placeholder words. No logos and no real brand names."
+  },
+  "page": {
+    "aspect": "3:4",
+    "text": "A full desktop web page for a React component library website called \"{library}\", shown straight-on as one tall full-page screenshot. At the top, a navigation bar with the wordmark \"{library}\", links Docs, Components and GitHub, and a small search box. Then a hero with a short headline, a one-line description, a primary button \"Get started\" and a code box showing \"npx shadcn add @stylesheaf/button\". Below that, a left sidebar listing twelve component names, and a main area showing the components in use on a realistic page: a row of buttons, a card, a short form with a text input, a textarea, checkboxes, a select and badges, an alert, tabs, an accordion, an open modal dialog and a tooltip. A simple footer at the bottom. All text is short, legible English. No other logos or brand names."
+  }
+}
