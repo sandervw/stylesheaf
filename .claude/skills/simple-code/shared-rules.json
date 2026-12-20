@@ -11,7 +11,7 @@
     "ret", "seq", "sql", "src", "srv", "str", "tmp", "txt", "usr",
     "util", "utils", "uuid", "val", "vals", "var", "vars", "xml"
   ],
-  "allowedShortNames": ["id", "url", "api", "_"],
+  "allowedShortNames": ["id", "url", "api", "cn", "_"],
   "minimumNameLength": 3,
   "coreFolder": "core",
   "typescriptSuffixes": [".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs"]

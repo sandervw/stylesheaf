@@ -25,7 +25,7 @@ No other context imports another. A shell calls contexts in turn and passes plai
 | `worker/` | Cloudflare edge | core | Serves `site/out/` and maps each registry request's `{style}` to its base's folder |
 | `registry/` | User's project | React, Tailwind, Base UI or Radix | Component and theme source that installs into a developer's project |
 
-**Rules.** dependency-cruiser with `.dependency-cruiser.cjs`. Its command is under Commands in `CLAUDE.md`. Core imports nothing outside `core/`, and never touches I/O, the clock, randomness, or global state. `registry/` imports only React, Tailwind helpers, its primitive library, and files in its own library folder. No `utils`, `helpers`, `manager`, `common`, or `data` modules.
+**Rules.** dependency-cruiser with `.dependency-cruiser.cjs`. Its command is under Commands in `CLAUDE.md`. Core imports nothing outside `core/`, and never touches I/O, the clock, randomness, or global state. `registry/` imports only React, Tailwind helpers (shadcn's `cn` from `@/lib/utils`, which the site maps to `site/lib/class-names.ts`), its primitive library, and files in its own library folder. No `utils`, `helpers`, `manager`, `common`, or `data` modules.
 
 ## 2. Data flows
 
@@ -56,6 +56,7 @@ One folder per context, one public entry point each; the rest is private.
 
 ```
 core/catalog/            index.ts is the public entry
+registry/package.json   exact pins for the packages registry items install
 registry/<library>/      theme.css, base-ui/ (Base UI and plain components), radix/ (Radix variants)
 site/                    Next.js + Fumadocs app: app/, content/, public/
 scripts/                 registry manifests

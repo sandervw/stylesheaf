@@ -1,0 +1,123 @@
+/* Mission School: torn paper scraps on a dark table, marked up in red pencil. */
+
+@theme {
+  --color-ms-table: #2b2825;
+  --color-ms-bone: #ece2cf;
+  --color-ms-page: #fcf9f2;
+  --color-ms-red: #d8604f;
+  --color-ms-teal: #84b3ad;
+  --color-ms-kraft: #c8a171;
+  --color-ms-ink: #1e1a16;
+  --color-ms-soft: #544a41;
+  --color-ms-mark: #b8352a;
+  --font-ms-type: "Courier Prime", "Courier New", ui-monospace, monospace;
+  --font-ms-hand: "Caveat", "Comic Sans MS", cursive;
+}
+
+:root {
+  --ms-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .08 0 0 0 0 .06 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --ms-tear-1: polygon(0 4px, 6% 1px, 14% 3px, 23% 0, 35% 2px, 47% 0, 58% 3px, 70% 1px, 81% 3px, 92% 0, 100% 2px, calc(100% - 2px) 24%, 100% 47%, calc(100% - 3px) 71%, 100% calc(100% - 3px), 90% 100%, 78% calc(100% - 3px), 66% 100%, 52% calc(100% - 2px), 40% 100%, 27% calc(100% - 3px), 15% 100%, 4% calc(100% - 2px), 0 100%, 2px 72%, 0 48%, 3px 24%);
+  --ms-tear-2: polygon(2px 0, 11% 3px, 19% 0, 31% 2px, 44% 0, 52% 4px, 63% 1px, 77% 3px, 88% 0, calc(100% - 3px) 2px, 100% 31%, calc(100% - 2px) 58%, 100% 83%, calc(100% - 2px) 100%, 86% calc(100% - 2px), 73% 100%, 61% calc(100% - 4px), 49% 100%, 35% calc(100% - 2px), 22% 100%, 9% calc(100% - 3px), 0 calc(100% - 1px), 3px 66%, 0 39%, 2px 14%);
+  --ms-tear-3: polygon(0 1px, 8% 3px, 17% 0, 29% 3px, 38% 1px, 50% 3px, 61% 0, 74% 2px, 85% 0, 96% 3px, 100% 0, calc(100% - 3px) 36%, 100% 64%, calc(100% - 2px) calc(100% - 2px), 93% 100%, 82% calc(100% - 2px), 69% 100%, 57% calc(100% - 3px), 45% 100%, 32% calc(100% - 2px), 19% 100%, 7% calc(100% - 3px), 0 100%, 2px 61%, 0 33%);
+}
+
+/* A paper scrap: torn edges, grain, and a soft shadow behind the content.
+   Needs a positioned element and a paper colour class, since the colour inherits. */
+@utility ms-scrap {
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--ms-texture, var(--ms-grain)), var(--ms-paper, var(--color-ms-bone));
+    box-shadow: var(--ms-edge, none);
+    clip-path: var(--ms-tear, var(--ms-tear-1));
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 4px 5px 3px;
+    z-index: -2;
+    box-shadow: var(--ms-shadow, 0 5px 12px rgb(0 0 0 / 0.38));
+  }
+}
+
+/* Flat paper pasted down: torn edges and grain, no shadow; for elements without pseudo-elements. */
+@utility ms-flat {
+  background: var(--ms-grain), var(--ms-paper, var(--color-ms-page));
+  box-shadow: inset 0 1px 4px rgb(0 0 0 / 0.22);
+  clip-path: var(--ms-tear, var(--ms-tear-2));
+}
+
+@utility ms-paper-bone { --ms-paper: var(--color-ms-bone); }
+@utility ms-paper-page { --ms-paper: var(--color-ms-page); }
+@utility ms-paper-red { --ms-paper: var(--color-ms-red); }
+@utility ms-paper-teal { --ms-paper: var(--color-ms-teal); }
+@utility ms-paper-kraft { --ms-paper: var(--color-ms-kraft); }
+@utility ms-paper-ink { --ms-paper: var(--color-ms-ink); }
+@utility ms-paper-none { --ms-paper: transparent; --ms-texture: none; --ms-shadow: none; }
+
+@utility ms-tear-2 { --ms-tear: var(--ms-tear-2); }
+@utility ms-tear-3 { --ms-tear: var(--ms-tear-3); }
+
+/* The dark table everything sits on. */
+@utility ms-table {
+  background: var(--ms-grain), var(--color-ms-table);
+}
+
+/* Red-pencil marks for states; the colour is --color-ms-mark. */
+@utility ms-mark-circle {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -7px -10px;
+    pointer-events: none;
+    background: var(--color-ms-mark);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M9 23C10 9 40 4 62 5c24 1 35 9 32 19-4 11-39 14-64 11C12 32 4 26 12 15c4-5 14-7 22-8' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  }
+}
+
+@utility ms-mark-error {
+  background-image:
+    linear-gradient(var(--color-ms-mark), var(--color-ms-mark)),
+    linear-gradient(var(--color-ms-mark), var(--color-ms-mark)),
+    var(--ms-grain);
+  background-size: 90% 2px, 84% 2px, auto;
+  background-position: 5% calc(100% - 9px), 9% calc(100% - 5px), 0 0;
+  background-repeat: no-repeat, no-repeat, repeat;
+}
+
+@utility ms-mark-line {
+  background-image: linear-gradient(var(--color-ms-mark), var(--color-ms-mark)), var(--ms-grain);
+  background-size: 92% 2px, auto;
+  background-position: 4% calc(100% - 6px), 0 0;
+  background-repeat: no-repeat, repeat;
+}
+
+/* Hand-drawn icons, coloured by currentColor. */
+@utility ms-icon-chevron {
+  display: inline-block;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3.5 6.5c2.5 2.6 4.4 4.6 6.3 6.9 2.3-2.9 4.4-5.2 6.9-7.6' fill='none' stroke='%23000' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+@utility ms-icon-close {
+  display: inline-block;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 4.2c3.6 3.9 7.4 7.7 11 11.6M15.6 4.6C11.8 8 8 11.8 4.3 15.7' fill='none' stroke='%23000' stroke-width='2.3' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+@utility ms-icon-tick {
+  display: inline-block;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2.5 10.5c1.8.9 3.4 3 4.6 5.6C9.6 9.8 13.2 4.9 18 1.6M4 11.8c1.4.8 2.5 2.3 3.3 4' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Keyboard focus: a dashed red-pencil outline. */
+@utility ms-focus {
+  &:focus-visible {
+    outline: 2px dashed var(--color-ms-mark);
+    outline-offset: 3px;
+  }
+}

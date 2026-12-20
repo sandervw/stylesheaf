@@ -10,7 +10,7 @@
     "build": "pnpm build:registry && pnpm --dir site build",
     "build:registry": "node scripts/write-manifests.ts && shadcn build .registry/base-ui.json --output site/public/r/base-ui && shadcn build .registry/radix.json --output site/public/r/radix",
     "preview": "wrangler dev --port 8787",
-    "check:architecture": "depcruise core site scripts worker tests --config .dependency-cruiser.cjs",
+    "check:architecture": "depcruise core registry site scripts worker tests --config .dependency-cruiser.cjs",
     "check:types": "tsc --noEmit",
     "test:blackbox": "playwright test --config tests/blackbox/playwright.config.ts",
     "test:look": "playwright test --config tests/look/playwright.config.ts --pass-with-no-tests"
