@@ -17,7 +17,9 @@ In `scripts/`, run with `python` after `python -m pip install --require-hashes -
 - `sheet.py <layout.json> <out.jpg> docs/inspiration/<library>`: a comparison sheet; the layout maps each group to `{"refs": ["01", ...], "images": ["<path>", ...]}`, paths relative to the layout.
 - `judge.py <image> ...`: the blind benchmark below.
 - `paper_kit.py <kit folder>`: prints Mission School's paper tiles as theme custom properties, from `texture.jpg` and `strips.jpg`.
-- `close_match.py`: scores a coded study against its crop and saves the pair (step 12).
+- `close_match.py <image> <left,top,width,height> <screenshot> <out.jpg> [plain patch]`: scores a coded study against its crop and saves the pair; with a plain patch box, it also prints fine and coarse grain strength.
+- `screens.mjs <url> <region selector> <component selector> <folder>` (run with `node` from the repo): screenshots the region at device scales 1, 1.25, 1.5, and 2, with each component's box.
+- `edge_scan.py <folder>`: lists the component box edges where a one-pixel line stands out, per scale.
 
 ## Steps
 
@@ -31,11 +33,16 @@ In `scripts/`, run with `python` after `python -m pip install --require-hashes -
 8. **Check reuse.** Anything baked into a picture becomes a prop, slot, theme variable, or optional registry item. Mock up the page with and without it.
 9. **Blind benchmark.** Generate one baseline page in the nearest known web style with the same `page` frame, then run `judge.py` on the finalists and the baseline. The script shows the images unlabelled, shuffled, with no hints, eight times. Lower familiarity and higher distinctness win; usability flags what the code must fix.
 10. **Pick.** The CEO decides. Save the chosen set to `docs/mockups/<library>/` as JPEG, with a `README.md` naming the direction, its elements, and each file. A runner-up the CEO loves can become a library issue of its own. Check off the CEO to-do and close the issue.
-11. **Code it.** Build the theme, the twelve components, and the coded mock-up page on the library's branch. Only CSS, inline SVG, and fonts carry the look. Compare full-page screenshots beside the chosen images and fix what differs.
+11. **Code it.** Build the theme, the twelve components, and the coded mock-up page on the library's branch. Only CSS, inline SVG, fonts, and images embedded in the theme carry the look. Compare full-page screenshots beside the chosen images and fix what differs.
+    - Give each effect a per-component size.
+    - Keep the theme's embedded images within a size budget the CEO knows; Mission School's is about 200KB.
+    - Stop the `site` preview before `pnpm build`; afterwards clear `site/.next` and restart it.
 12. **Close match.** Before the CEO sees the code, match one crop of a chosen image closely, then carry what it teaches to every component.
     - Pick a crop of about 500 pixels holding several components. Reproduce it at its pixel size on a noindex `/mockups/<library>/study` page, inside a `data-study` element.
     - Sample the palette from the crop.
-    - A texture or edge that code cannot draw convincingly comes from photos: generate plain source photos with `generate.py`, save them in `docs/mockups/<library>/<kit>/`, and turn them into small tiles with a script like `paper_kit.py`. The tiles ship inside the theme as data URIs.
-    - Screenshot the study element with Playwright at device scale 1, then run `close_match.py <image> <left,top,width,height> <screenshot> <out.jpg>`. Tune the theme until the remaining error is mostly layout.
-    - Check the coded page at device scales 1, 1.25, 1.5, and 2, zoomed in, for seams and stray lines.
+    - Material looks come from photos: generate plain source photos with `generate.py`, save them in `docs/mockups/<library>/<kit>/`, and turn them into tiles with a script like `paper_kit.py`. The tiles ship inside the theme as data URIs.
+    - Make texture tiles at least 768px, built from mirrored copies that keep the material's grain direction.
+    - Run `screens.mjs` on the study page with `[data-study]` as the region, then `close_match.py` on `screen-1.png`. Tune the theme until the remaining error is mostly layout.
+    - Keep each version's study screenshot. Compare grain strength with `close_match.py`, using the version the CEO liked as the image, before calling a change better.
+    - Run `screens.mjs` and `edge_scan.py` on the coded page, and zoom in on every edge it lists. A box-edge hairline on a masked layer needs a 1px `clip-path` inset. Never put `filter` or `translate` on a masked layer.
 13. **Coded review.** Start the `site` dev server with `preview_start` and open `/mockups/<library>` in the browser pane for the CEO, with the side-by-side sheet. Tune on their notes in the running server until they sign off. Then open the PR.
