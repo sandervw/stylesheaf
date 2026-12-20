@@ -48,14 +48,16 @@ function DialogOverlay({
   )
 }
 
-/** The dialog's sheet, with a close mark in the corner. */
+/** The dialog's sheet; a `character` peeks over its top edge. */
 function DialogContent({
   className,
   children,
   showCloseButton = true,
+  character,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   showCloseButton?: boolean
+  character?: React.ReactNode
 }) {
   return (
     <DialogPortal>
@@ -68,6 +70,11 @@ function DialogContent({
         )}
         {...props}
       >
+        {character && (
+          <div data-slot="dialog-character" className="pointer-events-none absolute bottom-[calc(100%-0.75rem)] left-10 w-28">
+            {character}
+          </div>
+        )}
         {children}
         {showCloseButton && (
           <DialogPrimitive.Close data-slot="dialog-close" asChild>
