@@ -33,4 +33,4 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 - Escape backslashes in the blackbox-tester's `safeFlags` regexes as `\\`.
 - `CLAUDE.md` is at the 500-word limit; cut a clause for every one added.
 - The shadcn CLI fills `{style}` with the user's full style name; `worker/index.ts` maps `base-*` styles to `/r/base-ui/` and the rest to `/r/radix/`.
-- Image generation and the mock-up benchmark use the user's OpenRouter key through their `image` skill.
+- The `mockups` scripts read the user's OpenRouter key from `OPENROUTER_IMAGES_KEY`, the `image` skill's key file, or `~/.local/share/auth.json`.

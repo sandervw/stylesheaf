@@ -6,12 +6,10 @@ import pathlib
 import random
 import statistics
 import sys
-import urllib.request
 
 from PIL import Image
 
-sys.path.insert(0, str(pathlib.Path.home() / ".claude/skills/image"))
-from generate_image import load_api_key  # noqa: E402
+from openrouter import post
 
 MODEL = "google/gemini-3.8-flash"
 RUNS = 8
@@ -35,18 +33,13 @@ def encoded(path: pathlib.Path) -> str:
     return "data:image/jpeg;base64," + base64.b64encode(buffer.getvalue()).decode()
 
 
-def ask(order: list[pathlib.Path], key: str) -> tuple[dict, float]:
+def ask(order: list[pathlib.Path]) -> tuple[dict, float]:
     """One judging run: scores by file, and the cost."""
     content = [{"type": "text", "text": QUESTION.format(count=len(order))}]
     content += [{"type": "image_url", "image_url": {"url": encoded(path)}} for path in order]
     body = {"model": MODEL, "messages": [{"role": "user", "content": content}],
             "response_format": {"type": "json_object"}, "usage": {"include": True}}
-    request = urllib.request.Request(
-        "https://openrouter.ai/api/v1/chat/completions", data=json.dumps(body).encode(),
-        headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
-    )
-    with urllib.request.urlopen(request, timeout=180) as response:
-        result = json.load(response)
+    result = post("chat/completions", body)
     text = result["choices"][0]["message"]["content"].strip().removeprefix("```json").removesuffix("```")
     scores = json.loads(text)
     by_file = {path.stem: scores[f"image_{position + 1}"] for position, path in enumerate(order)}
@@ -56,10 +49,10 @@ def ask(order: list[pathlib.Path], key: str) -> tuple[dict, float]:
 def main() -> None:
     """Judge the given images several times; print each run and the averages."""
     paths = [pathlib.Path(argument) for argument in sys.argv[1:]]
-    key, runs, total_cost = load_api_key(), [], 0.0
+    runs, total_cost = [], 0.0
     for run in range(RUNS):
         order = random.sample(paths, len(paths))
-        scores, cost = ask(order, key)
+        scores, cost = ask(order)
         runs.append(scores)
         total_cost += cost
         print(f"run {run + 1}")

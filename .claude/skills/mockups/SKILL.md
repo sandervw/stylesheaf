@@ -11,7 +11,7 @@ Work in the scratchpad, one folder per round. Report each round's image cost and
 
 ## Scripts
 
-In `scripts/`, run with `python`. Images come from the user's `image` skill (OpenRouter).
+In `scripts/`, run with `python` after `python -m pip install --require-hashes -r .claude/skills/mockups/requirements.txt`. `openrouter.py` calls OpenRouter with the user's key.
 
 - `generate.py <round> [id ...]`: makes each image in `<round>/prompts.json`, shaped `{"frame": "sheet" or "page", "library": "<name>", "images": [{"id", "style"}]}`. `sheet` is all twelve components on one page; `page` is a full showcase page (`frames.json`).
 - `sheet.py <layout.json> <out.jpg> docs/inspiration/<library>`: a comparison sheet; the layout maps each group to `{"refs": ["01", ...], "images": ["<path>", ...]}`, paths relative to the layout.
