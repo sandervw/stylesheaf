@@ -36,7 +36,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "../../../../registry/mission-school/base-ui/empty.tsx";
-import { Face, type Mood } from "../../../../registry/mission-school/base-ui/face.tsx";
+import { Face, MOODS } from "../../../../registry/mission-school/base-ui/face.tsx";
 import { Input } from "../../../../registry/mission-school/base-ui/input.tsx";
 import {
   Select,
@@ -56,7 +56,6 @@ const ROLES = [
 ];
 
 const NOTE = "font-ms-hand text-lg text-ms-mark";
-const MOODS: Mood[] = ["bored", "alarmed", "smug", "pleased", "annoyed"];
 const SEEDS = ["ada", "bea", "cyril", "dot", "ezra", "flo"];
 
 export const COMPONENT_DEMOS: Record<string, ReactNode> = {

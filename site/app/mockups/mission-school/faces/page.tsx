@@ -1,11 +1,10 @@
 /** Faces sheet: seeded faces and the five moods. */
 import type { Metadata } from "next";
-import { Face, type Mood } from "../../../../../registry/mission-school/base-ui/face.tsx";
+import { Face, MOODS } from "../../../../../registry/mission-school/base-ui/face.tsx";
 
 export const metadata: Metadata = { title: "Mission School faces", robots: { index: false, follow: false } };
 
 const SEEDS = Array.from({ length: 16 }, (_, step) => `person-${step}`);
-const MOODS: Mood[] = ["bored", "alarmed", "smug", "pleased", "annoyed"];
 
 /** The faces sheet. */
 export default function Faces() {

@@ -2,7 +2,8 @@ import * as React from "react"
 
 import { cn as classNames } from "@/lib/utils"
 
-type Mood = "bored" | "alarmed" | "smug" | "pleased" | "annoyed"
+const MOODS = ["bored", "alarmed", "smug", "pleased", "annoyed"] as const
+type Mood = (typeof MOODS)[number]
 type Pose = "bust" | "peek"
 type Hair = { back?: string; front?: string; curls?: boolean; spikes?: boolean; earrings?: boolean }
 
@@ -299,5 +300,5 @@ function Face({
   )
 }
 
-export { Face }
+export { Face, MOODS }
 export type { Mood, Pose }
