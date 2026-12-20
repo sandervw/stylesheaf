@@ -3,7 +3,7 @@
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
 import { cva, type VariantProps } from "class-variance-authority"
 
-import { cn } from "@/lib/utils"
+import { cn as classNames } from "@/lib/utils"
 
 /** Tabs: a strip of labels and the panel they switch. */
 function Tabs({
@@ -15,7 +15,7 @@ function Tabs({
     <TabsPrimitive.Root
       data-slot="tabs"
       data-orientation={orientation}
-      className={cn(
+      className={classNames(
         "group/tabs flex gap-3 data-[orientation=horizontal]:flex-col",
         className
       )}
@@ -49,7 +49,7 @@ function TabsList({
     <TabsPrimitive.List
       data-slot="tabs-list"
       data-variant={variant}
-      className={cn(tabsListVariants({ variant }), className)}
+      className={classNames(tabsListVariants({ variant }), className)}
       {...props}
     />
   )
@@ -60,7 +60,7 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
   return (
     <TabsPrimitive.Tab
       data-slot="tabs-trigger"
-      className={cn(
+      className={classNames(
         "ms-focus relative inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 px-3 py-1 font-ms-type text-sm whitespace-nowrap text-ms-soft hover:text-ms-ink disabled:pointer-events-none disabled:opacity-50 group-data-[orientation=vertical]/tabs:w-full group-data-[orientation=vertical]/tabs:justify-start aria-disabled:pointer-events-none aria-disabled:opacity-50 data-active:font-bold data-active:text-ms-ink data-active:ms-mark-circle [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
@@ -74,7 +74,7 @@ function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {
   return (
     <TabsPrimitive.Panel
       data-slot="tabs-content"
-      className={cn("ms-focus flex-1 font-ms-type text-sm text-ms-ink outline-none", className)}
+      className={classNames("ms-focus flex-1 font-ms-type text-sm text-ms-ink outline-none", className)}
       {...props}
     />
   )

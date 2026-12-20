@@ -3,7 +3,7 @@
 import * as React from "react"
 import { Select as SelectPrimitive } from "@base-ui/react/select"
 
-import { cn } from "@/lib/utils"
+import { cn as classNames } from "@/lib/utils"
 
 const Select = SelectPrimitive.Root
 
@@ -12,7 +12,7 @@ function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
   return (
     <SelectPrimitive.Group
       data-slot="select-group"
-      className={cn("scroll-my-1 py-1", className)}
+      className={classNames("scroll-my-1 py-1", className)}
       {...props}
     />
   )
@@ -23,7 +23,7 @@ function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
   return (
     <SelectPrimitive.Value
       data-slot="select-value"
-      className={cn("flex flex-1 text-left", className)}
+      className={classNames("flex flex-1 text-left", className)}
       {...props}
     />
   )
@@ -42,7 +42,7 @@ function SelectTrigger({
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       data-size={size}
-      className={cn(
+      className={classNames(
         "ms-scrap ms-paper-page ms-tear-2 ms-focus relative flex w-fit min-w-40 cursor-pointer items-center justify-between gap-3 px-3 font-ms-type text-sm whitespace-nowrap text-ms-ink select-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ms-mark-error data-placeholder:text-ms-soft data-[size=default]:h-10 data-[size=sm]:h-8 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
@@ -84,7 +84,7 @@ function SelectContent({
         <SelectPrimitive.Popup
           data-slot="select-content"
           data-align-trigger={alignItemWithTrigger}
-          className={cn(
+          className={classNames(
             "relative max-h-(--available-height) w-(--anchor-width) min-w-40 origin-(--transform-origin) overflow-x-hidden overflow-y-auto py-2 font-ms-type text-sm text-ms-ink outline-none transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0",
             className
           )}
@@ -107,7 +107,7 @@ function SelectLabel({
   return (
     <SelectPrimitive.GroupLabel
       data-slot="select-label"
-      className={cn("px-4 py-1 text-xs text-ms-soft", className)}
+      className={classNames("px-4 py-1 text-xs text-ms-soft", className)}
       {...props}
     />
   )
@@ -122,7 +122,7 @@ function SelectItem({
   return (
     <SelectPrimitive.Item
       data-slot="select-item"
-      className={cn(
+      className={classNames(
         "relative flex w-full cursor-default items-center px-4 py-1.5 outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-ms-teal/45 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
@@ -143,7 +143,7 @@ function SelectSeparator({
   return (
     <SelectPrimitive.Separator
       data-slot="select-separator"
-      className={cn("pointer-events-none mx-3 my-1 border-t-2 border-dashed border-ms-ink/25", className)}
+      className={classNames("pointer-events-none mx-3 my-1 border-t-2 border-dashed border-ms-ink/25", className)}
       {...props}
     />
   )
@@ -157,7 +157,7 @@ function SelectScrollUpButton({
   return (
     <SelectPrimitive.ScrollUpArrow
       data-slot="select-scroll-up-button"
-      className={cn(
+      className={classNames(
         "top-0 z-10 flex w-full cursor-default items-center justify-center py-1",
         className
       )}
@@ -176,7 +176,7 @@ function SelectScrollDownButton({
   return (
     <SelectPrimitive.ScrollDownArrow
       data-slot="select-scroll-down-button"
-      className={cn(
+      className={classNames(
         "bottom-0 z-10 flex w-full cursor-default items-center justify-center py-1",
         className
       )}

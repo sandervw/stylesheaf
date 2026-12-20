@@ -2,7 +2,7 @@ import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import { cva, type VariantProps } from "class-variance-authority"
 
-import { cn } from "@/lib/utils"
+import { cn as classNames } from "@/lib/utils"
 
 const badgeVariants = cva(
   "ms-scrap ms-tear-3 ms-focus relative inline-flex h-6 w-fit shrink-0 items-center justify-center gap-1 px-2.5 font-ms-type text-xs font-bold whitespace-nowrap text-ms-ink [&>svg]:pointer-events-none [&>svg]:size-3!",
@@ -34,7 +34,7 @@ function Badge({
     defaultTagName: "span",
     props: mergeProps<"span">(
       {
-        className: cn(badgeVariants({ variant }), className),
+        className: classNames(badgeVariants({ variant }), className),
       },
       props
     ),

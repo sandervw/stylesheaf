@@ -3,7 +3,7 @@
 import * as React from "react"
 import { Accordion as AccordionPrimitive } from "radix-ui"
 
-import { cn } from "@/lib/utils"
+import { cn as classNames } from "@/lib/utils"
 
 /** A stack of kraft-paper strips that open and close. */
 function Accordion({
@@ -13,7 +13,7 @@ function Accordion({
   return (
     <AccordionPrimitive.Root
       data-slot="accordion"
-      className={cn("flex w-full flex-col gap-2.5", className)}
+      className={classNames("flex w-full flex-col gap-2.5", className)}
       {...props}
     />
   )
@@ -27,7 +27,7 @@ function AccordionItem({
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
-      className={cn("ms-scrap ms-paper-kraft relative even:ms-tear-2", className)}
+      className={classNames("ms-scrap ms-paper-kraft relative even:ms-tear-2", className)}
       {...props}
     />
   )
@@ -43,7 +43,7 @@ function AccordionTrigger({
     <AccordionPrimitive.Header className="flex">
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
-        className={cn(
+        className={classNames(
           "group/accordion-trigger ms-focus relative flex flex-1 cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left font-ms-type text-sm font-bold text-ms-ink disabled:pointer-events-none disabled:opacity-50",
           className
         )}
@@ -73,7 +73,7 @@ function AccordionContent({
       {...props}
     >
       <div
-        className={cn(
+        className={classNames(
           "px-4 pb-3 [&_a]:underline [&_a]:underline-offset-3 [&_p:not(:last-child)]:mb-4",
           className
         )}

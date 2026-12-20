@@ -1,7 +1,7 @@
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
 
-import { cn } from "@/lib/utils"
+import { cn as classNames } from "@/lib/utils"
 
 const buttonVariants = cva(
   "ms-scrap ms-focus relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 font-ms-type font-bold whitespace-nowrap text-ms-ink transition-transform select-none hover:-translate-y-px active:translate-y-px disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
@@ -43,7 +43,7 @@ function Button({
   return (
     <ButtonPrimitive
       data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={classNames(buttonVariants({ variant, size, className }))}
       {...props}
     />
   )

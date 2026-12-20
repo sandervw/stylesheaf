@@ -4,7 +4,7 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { Tabs as TabsPrimitive } from "radix-ui"
 
-import { cn } from "@/lib/utils"
+import { cn as classNames } from "@/lib/utils"
 
 /** Tabs: a strip of labels and the panel they switch. */
 function Tabs({
@@ -17,7 +17,7 @@ function Tabs({
       data-slot="tabs"
       data-orientation={orientation}
       orientation={orientation}
-      className={cn(
+      className={classNames(
         "group/tabs flex gap-3 data-[orientation=horizontal]:flex-col",
         className
       )}
@@ -52,7 +52,7 @@ function TabsList({
     <TabsPrimitive.List
       data-slot="tabs-list"
       data-variant={variant}
-      className={cn(tabsListVariants({ variant }), className)}
+      className={classNames(tabsListVariants({ variant }), className)}
       {...props}
     />
   )
@@ -66,7 +66,7 @@ function TabsTrigger({
   return (
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
-      className={cn(
+      className={classNames(
         "ms-focus relative inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 px-3 py-1 font-ms-type text-sm whitespace-nowrap text-ms-soft hover:text-ms-ink disabled:pointer-events-none disabled:opacity-50 group-data-[orientation=vertical]/tabs:w-full group-data-[orientation=vertical]/tabs:justify-start data-[state=active]:font-bold data-[state=active]:text-ms-ink data-[state=active]:ms-mark-circle [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
@@ -83,7 +83,7 @@ function TabsContent({
   return (
     <TabsPrimitive.Content
       data-slot="tabs-content"
-      className={cn("ms-focus flex-1 font-ms-type text-sm text-ms-ink outline-none", className)}
+      className={classNames("ms-focus flex-1 font-ms-type text-sm text-ms-ink outline-none", className)}
       {...props}
     />
   )

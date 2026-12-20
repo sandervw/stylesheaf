@@ -3,7 +3,7 @@
 import * as React from "react"
 import { Dialog as DialogPrimitive } from "radix-ui"
 
-import { cn } from "@/lib/utils"
+import { cn as classNames } from "@/lib/utils"
 import { Button } from "./button"
 
 /** A dialog: a sheet of paper laid over the page. */
@@ -42,7 +42,7 @@ function DialogOverlay({
   return (
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
-      className={cn("fixed inset-0 isolate z-50 bg-ms-table/70", className)}
+      className={classNames("fixed inset-0 isolate z-50 bg-ms-table/70", className)}
       {...props}
     />
   )
@@ -62,7 +62,7 @@ function DialogContent({
       <DialogOverlay />
       <DialogPrimitive.Content
         data-slot="dialog-content"
-        className={cn(
+        className={classNames(
           "ms-scrap ms-paper-bone ms-tear-2 fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 p-6 font-ms-type text-sm text-ms-ink outline-none sm:max-w-md",
           className
         )}
@@ -87,7 +87,7 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="dialog-header"
-      className={cn("flex flex-col gap-2 pr-6", className)}
+      className={classNames("flex flex-col gap-2 pr-6", className)}
       {...props}
     />
   )
@@ -105,7 +105,7 @@ function DialogFooter({
   return (
     <div
       data-slot="dialog-footer"
-      className={cn(
+      className={classNames(
         "flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end",
         className
       )}
@@ -129,7 +129,7 @@ function DialogTitle({
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
-      className={cn("text-lg leading-none font-bold", className)}
+      className={classNames("text-lg leading-none font-bold", className)}
       {...props}
     />
   )
@@ -143,7 +143,7 @@ function DialogDescription({
   return (
     <DialogPrimitive.Description
       data-slot="dialog-description"
-      className={cn(
+      className={classNames(
         "text-sm text-ms-soft *:[a]:underline *:[a]:underline-offset-3",
         className
       )}

@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { cn } from "@/lib/utils"
+import { cn as classNames } from "@/lib/utils"
 
 /** A sheet of torn bone paper. */
 function Card({
@@ -12,7 +12,7 @@ function Card({
     <div
       data-slot="card"
       data-size={size}
-      className={cn(
+      className={classNames(
         "group/card ms-scrap ms-paper-bone relative flex flex-col gap-(--card-spacing) py-(--card-spacing) font-ms-type text-sm text-ms-ink [--card-spacing:--spacing(5)] data-[size=sm]:[--card-spacing:--spacing(3)]",
         className
       )}
@@ -26,7 +26,7 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-header"
-      className={cn(
+      className={classNames(
         "group/card-header @container/card-header grid auto-rows-min items-start gap-1 px-(--card-spacing) has-data-[slot=card-action]:grid-cols-[1fr_auto] has-data-[slot=card-description]:grid-rows-[auto_auto]",
         className
       )}
@@ -40,7 +40,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-title"
-      className={cn(
+      className={classNames(
         "text-lg leading-snug font-bold group-data-[size=sm]/card:text-base",
         className
       )}
@@ -54,7 +54,7 @@ function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-description"
-      className={cn("text-sm text-ms-soft", className)}
+      className={classNames("text-sm text-ms-soft", className)}
       {...props}
     />
   )
@@ -65,7 +65,7 @@ function CardAction({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-action"
-      className={cn(
+      className={classNames(
         "col-start-2 row-span-2 row-start-1 self-start justify-self-end",
         className
       )}
@@ -79,7 +79,7 @@ function CardContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-content"
-      className={cn("px-(--card-spacing)", className)}
+      className={classNames("px-(--card-spacing)", className)}
       {...props}
     />
   )
@@ -90,7 +90,7 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-footer"
-      className={cn(
+      className={classNames(
         "flex items-center gap-3 border-t-2 border-dashed border-ms-ink/25 px-(--card-spacing) pt-(--card-spacing)",
         className
       )}
