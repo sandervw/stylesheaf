@@ -1,0 +1,21 @@
+# Mission School mock-ups
+
+**Direction: Cutout.** Picked by the CEO. The coded library (#3) builds to these images.
+
+- Components are torn and scissor-cut paper scraps on a dark charcoal table, with no outlines.
+- Each scrap casts a soft paper shadow.
+- Paper colours: bone white, tomato red, dusty teal, kraft brown. Labels in typewriter and hand-lettered type.
+- States are red-pencil editor's marks: the active tab circled, a scribbled tick, the selected option bracketed, an error underlined twice. The mark colour is a theme variable, and a setting turns marks off, to states only, or full.
+- Margin notes are text the developer writes.
+- Faces are an optional add-on (#20): generated from parts by seed and mood, dropped into a `character` slot on Alert, Tooltip, Dialog, and the empty state.
+- The code keeps full text contrast and readable sizes.
+
+| File | Shows |
+|---|---|
+| `cutout.jpg` | The full showcase page, no faces: the base look |
+| `cutout-marks.jpg` | The page with red-pencil state marks and faces |
+| `cutout-faces.jpg` | The page with faces doing jobs |
+| `cutout-components.jpg` | All twelve components on one sheet |
+| `face-kit.jpg` | The face add-on's parts and moods, as a style target |
+
+The images are AI-generated from written descriptions.
