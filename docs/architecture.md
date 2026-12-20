@@ -25,13 +25,13 @@ No other context imports another. A shell calls contexts in turn and passes plai
 | `worker/` | Cloudflare edge | core | Serves `site/out/` and maps each registry request's `{style}` to its base's folder |
 | `registry/` | User's project | React, Tailwind, Base UI or Radix | Component and theme source that installs into a developer's project |
 
-**Rules.** dependency-cruiser with `.dependency-cruiser.cjs`. Its command is under Commands in `CLAUDE.md`. Core imports nothing outside `core/`, and never touches I/O, the clock, randomness, or global state. `registry/` imports only React, Tailwind helpers, its primitive library, and files in its own library folder. No `utils`, `helpers`, `manager`, `common`, or `data` modules.
+**Rules.** dependency-cruiser with `.dependency-cruiser.cjs`. Its command is under Commands in `CLAUDE.md`. Core imports nothing outside `core/`, and never touches I/O, the clock, randomness, or global state. `registry/` imports only React, Tailwind helpers (shadcn's `cn` from `@/lib/utils`, which the site maps to `site/lib/class-names.ts`), its primitive library, and files in its own library folder. No `utils`, `helpers`, `manager`, `common`, or `data` modules.
 
 ## 2. Data flows
 
 - **Build:** `scripts/` reads the catalog and writes `.registry/base-ui.json` and `.registry/radix.json`; `shadcn build` reads each with `registry/` and writes item JSON to `site/public/r/base-ui/` and `site/public/r/radix/`. `next build` then exports `site/` to `site/out/`.
 - **Install:** a developer runs the install command; the shadcn CLI resolves `@stylesheaf` from the registry index, fills `{style}` from their `components.json`, fetches `stylesheaf.dev/r/{style}/<item>.json`, which the Worker serves from its base's folder, and writes the component and theme into their project.
-- **Review:** each PR deploys a preview; the CEO picks a direction from image mock-ups, then signs off the coded pages on the preview link; look-lock snapshots are refreshed in the same PR; Lighthouse CI scores the preview; merge deploys production.
+- **Review:** each PR deploys a preview; the CEO picks a direction from image mock-ups, then signs off the coded pages in a local review before the PR; look-lock snapshots are refreshed in the same PR; Lighthouse CI scores the preview; merge deploys production.
 - **Launch:** after a library goes live, the CEO runs security, web performance, and SEO rounds on production; findings become issues.
 
 ## 3. Domain model
@@ -56,6 +56,7 @@ One folder per context, one public entry point each; the rest is private.
 
 ```
 core/catalog/            index.ts is the public entry
+registry/package.json   exact pins for the packages registry items install
 registry/<library>/      theme.css, base-ui/ (Base UI and plain components), radix/ (Radix variants)
 site/                    Next.js + Fumadocs app: app/, content/, public/
 scripts/                 registry manifests

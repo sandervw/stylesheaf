@@ -43,10 +43,10 @@ module.exports = {
     {
       name: "registry-installs-standalone",
       severity: "error",
-      comment: "A library imports only its own folder, React, Tailwind helpers, and its primitive library.",
+      comment: "A library imports only its own folder, React, Tailwind helpers (shadcn's `@/lib/utils` included), and its primitive library.",
       from: { path: "^registry/([^/]+)/" },
       to: {
-        pathNot: ["^registry/$1/", `${PACKAGE_FOLDER}(${REGISTRY_PACKAGES.join("|")})/`],
+        pathNot: ["^registry/$1/", "^@/lib/utils$", `${PACKAGE_FOLDER}(${REGISTRY_PACKAGES.join("|")})/`],
       },
     },
     {

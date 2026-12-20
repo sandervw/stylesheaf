@@ -5,5 +5,5 @@ Things only the CEO can do: accounts, logins, keys, payments, approvals. Check i
 ## Launch
 
 - [x] Pick a direction from the Mission School image mock-ups.
-- [ ] Sign off the coded Mission School pages on their preview link.
+- [x] Sign off the coded Mission School pages in the local review.
 - [ ] Run the security, web performance, and SEO rounds on stylesheaf.dev after launch.

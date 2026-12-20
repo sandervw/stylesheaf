@@ -7,7 +7,10 @@ const withMDX = createMDX();
 const config = {
   output: "export",
   reactStrictMode: true,
-  turbopack: { root: fileURLToPath(new URL("..", import.meta.url)) },
+  turbopack: {
+    root: fileURLToPath(new URL("..", import.meta.url)),
+    resolveAlias: { "@/lib/utils": "./lib/class-names.ts" },
+  },
 };
 
 export default withMDX(config);

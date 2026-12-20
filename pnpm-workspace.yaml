@@ -1,4 +1,5 @@
 packages:
+  - registry
   - site
 allowBuilds:
   esbuild: true
