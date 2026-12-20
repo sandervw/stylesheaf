@@ -28,6 +28,15 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "../../../../registry/mission-school/base-ui/dialog.tsx";
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "../../../../registry/mission-school/base-ui/empty.tsx";
+import { Face, type Mood } from "../../../../registry/mission-school/base-ui/face.tsx";
 import { Input } from "../../../../registry/mission-school/base-ui/input.tsx";
 import {
   Select,
@@ -47,6 +56,8 @@ const ROLES = [
 ];
 
 const NOTE = "font-ms-hand text-lg text-ms-mark";
+const MOODS: Mood[] = ["bored", "alarmed", "smug", "pleased", "annoyed"];
+const SEEDS = ["ada", "bea", "cyril", "dot", "ezra", "flo"];
 
 export const COMPONENT_DEMOS: Record<string, ReactNode> = {
   button: (
@@ -132,6 +143,10 @@ export const COMPONENT_DEMOS: Record<string, ReactNode> = {
         <AlertTitle>Something went wrong.</AlertTitle>
         <AlertDescription>Please check your input and try again.</AlertDescription>
       </Alert>
+      <Alert variant="destructive" character={<Face seed="ezra" mood="alarmed" />}>
+        <AlertTitle>Oh no.</AlertTitle>
+        <AlertDescription>The save did not go through.</AlertDescription>
+      </Alert>
     </div>
   ),
   tabs: (
@@ -165,7 +180,7 @@ export const COMPONENT_DEMOS: Record<string, ReactNode> = {
   dialog: (
     <Dialog>
       <DialogTrigger render={<Button variant="secondary" />}>Open dialog</DialogTrigger>
-      <DialogContent>
+      <DialogContent character={<Face seed="cyril" pose="peek" />}>
         <DialogHeader>
           <DialogTitle>Confirm action?</DialogTitle>
           <DialogDescription>This will make a change.</DialogDescription>
@@ -180,7 +195,38 @@ export const COMPONENT_DEMOS: Record<string, ReactNode> = {
   tooltip: (
     <Tooltip>
       <TooltipTrigger render={<Button variant="outline" />}>Hover me</TooltipTrigger>
-      <TooltipContent>A helpful tip.</TooltipContent>
+      <TooltipContent character={<Face seed="flo" mood="smug" />}>A helpful tip.</TooltipContent>
     </Tooltip>
+  ),
+  empty: (
+    <Empty className="w-full max-w-lg">
+      <EmptyHeader>
+        <EmptyMedia>
+          <Face seed="dot" />
+        </EmptyMedia>
+        <EmptyTitle>No homework yet</EmptyTitle>
+        <EmptyDescription>Assignments you add will show up here.</EmptyDescription>
+      </EmptyHeader>
+      <EmptyContent>
+        <Button>Add an assignment</Button>
+      </EmptyContent>
+    </Empty>
+  ),
+  face: (
+    <div className="grid w-full gap-6">
+      <div className="grid w-full grid-cols-6 gap-4">
+        {SEEDS.map((seed) => (
+          <Face key={seed} seed={seed} />
+        ))}
+      </div>
+      <div className="grid w-full grid-cols-5 gap-4">
+        {MOODS.map((mood) => (
+          <figure key={mood} className="grid justify-items-center gap-1">
+            <Face seed="bea" mood={mood} />
+            <figcaption className={NOTE}>{mood}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
   ),
 };

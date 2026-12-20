@@ -33,13 +33,14 @@ function TooltipTrigger({
   return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />
 }
 
-/** The tooltip's scrap. */
+/** The tooltip's scrap; a `character` stands beside it. */
 function TooltipContent({
   className,
   sideOffset = 8,
   children,
+  character,
   ...props
-}: React.ComponentProps<typeof TooltipPrimitive.Content>) {
+}: React.ComponentProps<typeof TooltipPrimitive.Content> & { character?: React.ReactNode }) {
   return (
     <TooltipPrimitive.Portal>
       <TooltipPrimitive.Content
@@ -51,6 +52,11 @@ function TooltipContent({
         )}
         {...props}
       >
+        {character && (
+          <span data-slot="tooltip-character" className="pointer-events-none absolute right-full bottom-0 mr-1 w-16">
+            {character}
+          </span>
+        )}
         {children}
       </TooltipPrimitive.Content>
     </TooltipPrimitive.Portal>

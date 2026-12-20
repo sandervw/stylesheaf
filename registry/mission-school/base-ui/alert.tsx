@@ -18,13 +18,15 @@ const alertVariants = cva(
   }
 )
 
-/** A torn notice; `destructive` prints it on red paper. */
+/** A torn notice; a `character` stands beside it. */
 function Alert({
   className,
   variant,
+  character,
   ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof alertVariants>) {
-  return (
+}: React.ComponentProps<"div"> &
+  VariantProps<typeof alertVariants> & { character?: React.ReactNode }) {
+  const alert = (
     <div
       data-slot="alert"
       data-variant={variant ?? "default"}
@@ -32,6 +34,15 @@ function Alert({
       className={classNames(alertVariants({ variant }), className)}
       {...props}
     />
+  )
+  if (!character) return alert
+  return (
+    <div data-slot="alert-figure" className="flex w-full items-end gap-2">
+      <div data-slot="alert-character" className="w-20 shrink-0">
+        {character}
+      </div>
+      {alert}
+    </div>
   )
 }
 

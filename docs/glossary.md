@@ -4,12 +4,12 @@ The ubiquitous language of Stylesheaf, one line per term, grouped by bounded con
 
 ## Catalog
 
-- **Aesthetic:** a historical visual style, such as Mission School, that a library is inspired by.
+- **Aesthetic:** a historical visual style that a library is inspired by.
 - **Era:** the period an aesthetic comes from, shown beside a library's name.
 - **Inspiration source:** the CARI page that describes an aesthetic; reference only, never copied.
 - **Library:** one aesthetic's set of components and its theme, published together.
 - **Status:** where a library stands: `mocking`, `signed-off`, or `live`.
-- **Component:** one UI element in a library, named as in shadcn, such as `button`.
+- **Component:** one UI element in a library, named as in shadcn.
 - **Primitive-backed component:** a component that wraps a headless primitive, so it has a variant per base.
 - **Plain component:** a component built from styled HTML, with one source for both bases.
 - **Base:** the headless primitive library a developer's project uses: `base-ui` or `radix`.
@@ -20,6 +20,8 @@ The ubiquitous language of Stylesheaf, one line per term, grouped by bounded con
 - **Registry manifest:** the `registry.json` for one base that `shadcn build` turns into registry items.
 - **Registry item:** one installable entry in the registry: a component or a theme.
 - **Install command:** the one-line shadcn command that adds a registry item to a project.
+- **Face:** Mission School's generated character; a seed picks its parts, a mood its expression.
+- **Character slot:** a component prop that places a face beside or behind the component.
 
 ## Review
 
