@@ -2,17 +2,18 @@ import * as React from "react"
 
 import { cn as classNames } from "@/lib/utils"
 
-/** A larger slip of paper to write on. */
+/** A larger slip of paper to write on. `className` styles the paper. */
 function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
   return (
-    <textarea
-      data-slot="textarea"
+    <span
+      data-slot="textarea-paper"
       className={classNames(
-        "ms-flat ms-paper-page ms-tear-3 flex field-sizing-content min-h-24 w-full px-3 py-2.5 font-ms-type text-base text-ms-ink outline-none placeholder:text-ms-soft focus-visible:ms-mark-line focus-visible:[--ms-paper:white] disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ms-mark-error md:text-sm",
+        "ms-scrap ms-paper-page ms-tear-3 [--ms-depth:12px] [--ms-lift:2px] relative flex min-h-24 w-full font-ms-type text-base text-ms-ink has-[:focus-visible]:ms-mark-line has-[[aria-invalid=true]]:ms-mark-error has-disabled:opacity-50",
         className
       )}
-      {...props}
-    />
+    >
+      <textarea data-slot="textarea" className="field-sizing-content w-full flex-1 resize-y bg-transparent px-4 py-3 outline-none placeholder:text-ms-soft disabled:cursor-not-allowed" {...props} />
+    </span>
   )
 }
 

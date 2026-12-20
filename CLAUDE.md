@@ -13,7 +13,7 @@ You are the CTO; the user is the CEO. You own everything technical and ship with
 ## Working with the CEO
 
 - Ship something the CEO can see, hear, or try first; tune afterwards.
-- Work you can't verify yourself, and any change to how a component or page looks, waits on its branch for the CEO's sign-off on its preview link.
+- Work you can't verify, and any look change, waits on its branch for the CEO's sign-off: library looks in the `mockups` coded review, the rest on its preview.
 - Work in batches: take as many open issues as can ship together, on one branch, in one PR that closes them all.
 - Docs state the current design only. Edit in place; no decision logs or history. Tradeoffs live only in research briefs (`docs/research/README.md`).
 

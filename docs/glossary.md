@@ -25,7 +25,7 @@ The ubiquitous language of Stylesheaf, one line per term, grouped by bounded con
 
 - **Direction:** the look the CEO picks for a library from its image mock-ups.
 - **Image mock-up:** a picture of a proposed look, AI-generated or a screenshot of a rough coded page, used to choose a direction.
-- **Coded mock-up:** a real page in the site showing a library's components, reviewed on a preview link.
+- **Coded mock-up:** a real page in the site showing a library's components, reviewed locally beside the image mock-ups.
 - **Preview link:** the URL where a pull request's build is deployed for review.
-- **Sign-off:** the CEO's approval of a look on a preview link.
+- **Sign-off:** the CEO's approval of a look, in a local review or on a preview link.
 - **Look lock:** screenshot comparisons of signed-off pages that fail CI when the look changes.

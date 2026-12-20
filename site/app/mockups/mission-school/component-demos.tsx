@@ -72,7 +72,7 @@ export const COMPONENT_DEMOS: Record<string, ReactNode> = {
     </Card>
   ),
   input: (
-    <div className="grid max-w-sm gap-3">
+    <div className="grid w-full max-w-sm gap-3">
       <label className="grid gap-1.5 text-sm">
         Name
         <Input placeholder="Your name" defaultValue="Ada" />
@@ -85,7 +85,7 @@ export const COMPONENT_DEMOS: Record<string, ReactNode> = {
     </div>
   ),
   textarea: (
-    <label className="grid max-w-sm gap-1.5 text-sm">
+    <label className="grid w-full max-w-sm gap-1.5 text-sm">
       Message
       <Textarea placeholder="Write a short message..." />
     </label>
@@ -123,7 +123,7 @@ export const COMPONENT_DEMOS: Record<string, ReactNode> = {
     </div>
   ),
   alert: (
-    <div className="grid max-w-lg gap-4">
+    <div className="grid w-full max-w-lg gap-4">
       <Alert>
         <AlertTitle>Heads up!</AlertTitle>
         <AlertDescription>Pencil marks show what changed.</AlertDescription>

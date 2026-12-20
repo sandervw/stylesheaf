@@ -29,7 +29,7 @@ const tabsListVariants = cva(
   {
     variants: {
       variant: {
-        default: "ms-scrap ms-paper-page ms-tear-2 px-4 py-2",
+        default: "ms-scrap ms-paper-page ms-tear-2 [--ms-depth:10px] px-4 py-2",
         line: "px-1 py-1",
       },
     },
@@ -61,7 +61,7 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
     <TabsPrimitive.Tab
       data-slot="tabs-trigger"
       className={classNames(
-        "ms-focus relative inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 px-3 py-1 font-ms-type text-sm whitespace-nowrap text-ms-soft hover:text-ms-ink disabled:pointer-events-none disabled:opacity-50 group-data-[orientation=vertical]/tabs:w-full group-data-[orientation=vertical]/tabs:justify-start aria-disabled:pointer-events-none aria-disabled:opacity-50 data-active:font-bold data-active:text-ms-ink data-active:ms-mark-circle [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "ms-focus relative inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 px-3 py-1 font-ms-type text-base whitespace-nowrap text-ms-soft hover:text-ms-ink disabled:pointer-events-none disabled:opacity-50 group-data-[orientation=vertical]/tabs:w-full group-data-[orientation=vertical]/tabs:justify-start aria-disabled:pointer-events-none aria-disabled:opacity-50 data-active:font-bold data-active:text-ms-ink data-active:ms-mark-circle [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -74,7 +74,7 @@ function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {
   return (
     <TabsPrimitive.Panel
       data-slot="tabs-content"
-      className={classNames("ms-focus flex-1 font-ms-type text-sm text-ms-ink outline-none", className)}
+      className={classNames("ms-focus flex-1 font-ms-type text-base text-ms-ink outline-none", className)}
       {...props}
     />
   )

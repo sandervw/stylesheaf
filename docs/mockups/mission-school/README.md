@@ -17,5 +17,7 @@
 | `cutout-faces.jpg` | The page with faces doing jobs |
 | `cutout-components.jpg` | All twelve components on one sheet |
 | `face-kit.jpg` | The face add-on's parts and moods, as a style target |
+| `paper-kit/texture.jpg` | A seamless paper sheet; `paper_kit.py` makes the grain tile from it |
+| `paper-kit/strips.jpg` | Torn strips on black; `paper_kit.py` makes the edge, rim, and shadow tiles from it |
 
-The images are AI-generated from written descriptions.
+The images are AI-generated from written descriptions. The study page `/mockups/mission-school/study` matches the Form card of `cutout-marks.jpg`.

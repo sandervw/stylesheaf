@@ -23,7 +23,7 @@ function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
   return (
     <SelectPrimitive.Value
       data-slot="select-value"
-      className={classNames("flex flex-1 text-left", className)}
+      className={classNames("flex flex-1 items-center text-left not-in-data-placeholder:ms-mark-brackets", className)}
       {...props}
     />
   )
@@ -43,7 +43,7 @@ function SelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       className={classNames(
-        "ms-scrap ms-paper-page ms-tear-2 ms-focus relative flex w-fit min-w-40 cursor-pointer items-center justify-between gap-3 px-3 font-ms-type text-sm whitespace-nowrap text-ms-ink select-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ms-mark-error data-placeholder:text-ms-soft data-[size=default]:h-10 data-[size=sm]:h-8 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "ms-scrap ms-paper-page ms-tear-2 ms-focus [--ms-depth:11px] relative flex w-fit min-w-40 cursor-pointer items-center justify-between gap-3 px-3 font-ms-type text-base whitespace-nowrap text-ms-ink select-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ms-mark-error data-placeholder:text-ms-soft data-[size=default]:h-11 data-[size=sm]:h-8 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -79,13 +79,13 @@ function SelectContent({
         align={align}
         alignOffset={alignOffset}
         alignItemWithTrigger={alignItemWithTrigger}
-        className="ms-scrap ms-paper-page ms-tear-3 z-50"
+        className="ms-scrap ms-paper-page ms-tear-3 z-50 px-1.5 [--ms-depth:11px]"
       >
         <SelectPrimitive.Popup
           data-slot="select-content"
           data-align-trigger={alignItemWithTrigger}
           className={classNames(
-            "relative max-h-(--available-height) w-(--anchor-width) min-w-40 origin-(--transform-origin) overflow-x-hidden overflow-y-auto py-2 font-ms-type text-sm text-ms-ink outline-none transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0",
+            "relative max-h-(--available-height) w-(--anchor-width) min-w-40 origin-(--transform-origin) overflow-x-hidden overflow-y-auto py-2 font-ms-type text-base text-ms-ink outline-none transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0",
             className
           )}
           {...props}
@@ -128,7 +128,7 @@ function SelectItem({
       )}
       {...props}
     >
-      <SelectPrimitive.ItemText className="flex flex-1 shrink-0 items-center gap-1 whitespace-nowrap in-data-selected:before:font-ms-hand in-data-selected:before:text-xl in-data-selected:before:leading-none in-data-selected:before:text-ms-mark in-data-selected:before:content-['['] in-data-selected:after:font-ms-hand in-data-selected:after:text-xl in-data-selected:after:leading-none in-data-selected:after:text-ms-mark in-data-selected:after:content-[']']">
+      <SelectPrimitive.ItemText className="flex flex-1 shrink-0 items-center whitespace-nowrap in-data-selected:ms-mark-brackets">
         {children}
       </SelectPrimitive.ItemText>
     </SelectPrimitive.Item>

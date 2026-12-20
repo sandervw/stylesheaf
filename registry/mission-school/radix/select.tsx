@@ -28,9 +28,16 @@ function SelectGroup({
 
 /** The chosen option's label in the trigger. */
 function SelectValue({
+  className,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Value>) {
-  return <SelectPrimitive.Value data-slot="select-value" {...props} />
+  return (
+    <SelectPrimitive.Value
+      data-slot="select-value"
+      className={classNames("not-in-data-placeholder:ms-mark-brackets", className)}
+      {...props}
+    />
+  )
 }
 
 /** The paper slip that opens the options. */
@@ -47,7 +54,7 @@ function SelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       className={classNames(
-        "ms-scrap ms-paper-page ms-tear-2 ms-focus relative flex w-fit min-w-40 cursor-pointer items-center justify-between gap-3 px-3 font-ms-type text-sm whitespace-nowrap text-ms-ink select-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ms-mark-error data-placeholder:text-ms-soft data-[size=default]:h-10 data-[size=sm]:h-8 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "ms-scrap ms-paper-page ms-tear-2 ms-focus [--ms-depth:11px] relative flex w-fit min-w-40 cursor-pointer items-center justify-between gap-3 px-3 font-ms-type text-base whitespace-nowrap text-ms-ink select-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ms-mark-error data-placeholder:text-ms-soft data-[size=default]:h-11 data-[size=sm]:h-8 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -74,7 +81,7 @@ function SelectContent({
         data-slot="select-content"
         data-align-trigger={position === "item-aligned"}
         className={classNames(
-          "ms-scrap ms-paper-page ms-tear-3 relative z-50 max-h-(--radix-select-content-available-height) min-w-40 origin-(--radix-select-content-transform-origin) py-2 font-ms-type text-sm text-ms-ink",
+          "ms-scrap ms-paper-page ms-tear-3 relative z-50 px-1.5 [--ms-depth:11px] max-h-(--radix-select-content-available-height) min-w-40 origin-(--radix-select-content-transform-origin) py-2 font-ms-type text-base text-ms-ink",
           position === "popper" &&
             "data-[side=bottom]:translate-y-1.5 data-[side=left]:-translate-x-1.5 data-[side=right]:translate-x-1.5 data-[side=top]:-translate-y-1.5",
           className
@@ -125,7 +132,7 @@ function SelectItem({
       )}
       {...props}
     >
-      <span className="flex flex-1 items-center gap-1 whitespace-nowrap group-data-[state=checked]/select-item:before:font-ms-hand group-data-[state=checked]/select-item:before:text-xl group-data-[state=checked]/select-item:before:leading-none group-data-[state=checked]/select-item:before:text-ms-mark group-data-[state=checked]/select-item:before:content-['['] group-data-[state=checked]/select-item:after:font-ms-hand group-data-[state=checked]/select-item:after:text-xl group-data-[state=checked]/select-item:after:leading-none group-data-[state=checked]/select-item:after:text-ms-mark group-data-[state=checked]/select-item:after:content-[']']">
+      <span className="flex flex-1 items-center whitespace-nowrap group-data-[state=checked]/select-item:ms-mark-brackets">
         <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
       </span>
     </SelectPrimitive.Item>

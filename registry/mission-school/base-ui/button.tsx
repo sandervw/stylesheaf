@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn as classNames } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "ms-scrap ms-focus relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 font-ms-type font-bold whitespace-nowrap text-ms-ink transition-transform select-none hover:-translate-y-px active:translate-y-px disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "ms-scrap ms-focus relative inline-flex [--ms-depth:12px] shrink-0 cursor-pointer items-center justify-center gap-2 font-ms-type font-bold whitespace-nowrap text-ms-ink transition-transform select-none hover:-translate-y-px active:translate-y-px disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -16,9 +16,9 @@ const buttonVariants = cva(
         link: "ms-paper-none underline decoration-ms-mark decoration-2 underline-offset-4",
       },
       size: {
-        default: "h-10 px-5 text-sm",
-        xs: "h-7 px-2.5 text-xs",
-        sm: "h-8 px-3.5 text-xs",
+        default: "h-11 px-6 text-base",
+        xs: "h-7 px-2.5 text-sm",
+        sm: "h-8 px-3.5 text-sm",
         lg: "h-12 px-7 text-base",
         icon: "size-10",
         "icon-xs": "size-7",

@@ -20,7 +20,7 @@ function AccordionItem({ className, ...props }: AccordionPrimitive.Item.Props) {
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
-      className={classNames("ms-scrap ms-paper-kraft relative even:ms-tear-2", className)}
+      className={classNames("ms-scrap ms-paper-kraft relative [--ms-depth:12px] even:ms-tear-2", className)}
       {...props}
     />
   )
@@ -37,7 +37,7 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={classNames(
-          "group/accordion-trigger ms-focus relative flex flex-1 cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left font-ms-type text-sm font-bold text-ms-ink aria-disabled:pointer-events-none aria-disabled:opacity-50",
+          "group/accordion-trigger ms-focus relative flex flex-1 cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left font-ms-type text-base font-bold text-ms-ink aria-disabled:pointer-events-none aria-disabled:opacity-50",
           className
         )}
         {...props}
@@ -62,7 +62,7 @@ function AccordionContent({
   return (
     <AccordionPrimitive.Panel
       data-slot="accordion-content"
-      className="h-(--accordion-panel-height) overflow-hidden font-ms-type text-sm text-ms-ink transition-[height] duration-200 data-ending-style:h-0 data-starting-style:h-0"
+      className="h-(--accordion-panel-height) overflow-hidden font-ms-type text-base text-ms-ink transition-[height] duration-200 data-ending-style:h-0 data-starting-style:h-0"
       {...props}
     >
       <div

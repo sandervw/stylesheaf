@@ -12,7 +12,7 @@ Stylesheaf is an open-source site of React and Tailwind component libraries, one
 - Inspired by, never copied: our own designs, no assets taken from the sources.
 - Drop-in: components keep shadcn's names and props.
 - One aesthetic per library, fully committed.
-- Mock-up first: the CEO picks a direction from image mock-ups, then signs off the real pages on a preview link before they ship.
+- Mock-up first: the CEO picks a direction from image mock-ups, then signs off the real pages in a local review before they ship.
 
 **Not in the MVP:** the rest of the shadcn component set for Mission School, the other six libraries, our own MCP server, a Figma kit, page templates, charts, a theme generator, accounts, and payments.
 

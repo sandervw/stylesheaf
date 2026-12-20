@@ -31,3 +31,4 @@ playwright-report/
 docs/inspiration/
 site/.source/
 site/next-env.d.ts
+site/AGENTS.md

@@ -13,7 +13,7 @@ function Card({
       data-slot="card"
       data-size={size}
       className={classNames(
-        "group/card ms-scrap ms-paper-bone relative flex flex-col gap-(--card-spacing) py-(--card-spacing) font-ms-type text-sm text-ms-ink [--card-spacing:--spacing(5)] data-[size=sm]:[--card-spacing:--spacing(3)]",
+        "group/card ms-scrap ms-paper-bone relative [--ms-depth:16px] flex flex-col gap-(--card-spacing) py-(--card-spacing) font-ms-type text-base text-ms-ink [--card-spacing:--spacing(5)] data-[size=sm]:[--card-spacing:--spacing(3)]",
         className
       )}
       {...props}
@@ -54,7 +54,7 @@ function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-description"
-      className={classNames("text-sm text-ms-soft", className)}
+      className={classNames("text-base text-ms-soft", className)}
       {...props}
     />
   )
@@ -91,7 +91,7 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-footer"
       className={classNames(
-        "flex items-center gap-3 border-t-2 border-dashed border-ms-ink/25 px-(--card-spacing) pt-(--card-spacing)",
+        "flex items-center gap-3 px-(--card-spacing)",
         className
       )}
       {...props}

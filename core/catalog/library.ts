@@ -39,7 +39,7 @@ const LIBRARIES: readonly Library[] = [
     name: "Mission School",
     era: "1990s",
     inspirationSource: "https://cari.institute/aesthetics/mission-school",
-    status: "mocking",
+    status: "signed-off",
     components: SHADCN_TWELVE,
   },
 ];

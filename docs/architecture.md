@@ -31,7 +31,7 @@ No other context imports another. A shell calls contexts in turn and passes plai
 
 - **Build:** `scripts/` reads the catalog and writes `.registry/base-ui.json` and `.registry/radix.json`; `shadcn build` reads each with `registry/` and writes item JSON to `site/public/r/base-ui/` and `site/public/r/radix/`. `next build` then exports `site/` to `site/out/`.
 - **Install:** a developer runs the install command; the shadcn CLI resolves `@stylesheaf` from the registry index, fills `{style}` from their `components.json`, fetches `stylesheaf.dev/r/{style}/<item>.json`, which the Worker serves from its base's folder, and writes the component and theme into their project.
-- **Review:** each PR deploys a preview; the CEO picks a direction from image mock-ups, then signs off the coded pages on the preview link; look-lock snapshots are refreshed in the same PR; Lighthouse CI scores the preview; merge deploys production.
+- **Review:** each PR deploys a preview; the CEO picks a direction from image mock-ups, then signs off the coded pages in a local review before the PR; look-lock snapshots are refreshed in the same PR; Lighthouse CI scores the preview; merge deploys production.
 - **Launch:** after a library goes live, the CEO runs security, web performance, and SEO rounds on production; findings become issues.
 
 ## 3. Domain model
