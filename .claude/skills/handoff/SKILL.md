@@ -10,14 +10,14 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 ## State
 
 - The scaffold is live at stylesheaf.dev: Next.js and Fumadocs static export behind a Worker that maps each registry style to its base. PR previews deploy to `pr-<n>-stylesheaf.sam-vanwilligen.workers.dev`.
-- Mission School's direction is Cutout (`docs/mockups/mission-school/README.md`). No library code yet.
-- Backlog: MVP issues #3 to #6 (`mvp`); enhancements #7 to #12 and the faces add-on #20; one issue per remaining library, #14 to #18 and Proof #21.
+- Mission School is signed off: theme, twelve components, and the noindex pages `/mockups/mission-school` and `/mockups/mission-school/study` are live. Its paper tiles come from `paper_kit.py` in the `mockups` skill, reading `docs/mockups/mission-school/paper-kit/`.
+- Backlog: MVP issues #4 to #6 (`mvp`); enhancements #7 to #12 and the faces add-on #20; one issue per remaining library, #14 to #18 and Proof #21.
 - Reference images are local only, in `docs/inspiration/<library>/` (gitignored).
 
 ## Next
 
-1. #3 Mission School theme, twelve components, and coded mock-up, built to the Cutout images.
-2. #4 Showcase site, then #5 and #6.
+1. #4 Showcase site: home, library and component pages, search.
+2. #5 Install from the registry and the look lock, then #6 Launch Mission School.
 
 ## Parked
 
@@ -33,4 +33,6 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 - Escape backslashes in the blackbox-tester's `safeFlags` regexes as `\\`.
 - `CLAUDE.md` is at the 500-word limit; cut a clause for every one added.
 - The shadcn CLI fills `{style}` with the user's full style name; `worker/index.ts` maps `base-*` styles to `/r/base-ui/` and the rest to `/r/radix/`.
+- `pnpm build` overwrites the running dev server's `.next`; stop the `site` preview, clear `site/.next`, and restart it after a build.
+- Chrome draws a faint line at the box edge of a masked layer; scrap layers clip 1px with `clip-path`. A CSS `filter` or `translate` on a masked layer leaks past its mask.
 - The `mockups` scripts read the user's OpenRouter key from `OPENROUTER_IMAGES_KEY`, the `image` skill's key file, or `~/.local/share/auth.json`.
