@@ -6,11 +6,10 @@ from pathlib import Path
 
 import numpy
 from PIL import Image
-from scipy import ndimage
+from scipy import interpolate, ndimage
 
 SCALE = 2
 STEP = 0.3
-WIDTH = 4.2
 SEED = 7
 
 
@@ -51,11 +50,11 @@ def with_tremor(points: numpy.ndarray, generator: numpy.random.Generator) -> num
     return points + normal * 0.45 * smooth_noise(len(points), generator, 40)[:, None]
 
 
-def stamped(shape: tuple[int, int], points: numpy.ndarray, pressure: numpy.ndarray) -> numpy.ndarray:
+def stamped(shape: tuple[int, int], points: numpy.ndarray, pressure: numpy.ndarray, width: float) -> numpy.ndarray:
     """Pressure a soft pencil tip leaves along the path."""
     heat = numpy.zeros(shape)
     for (across, down), weight in zip(points * SCALE, pressure):
-        radius = WIDTH * SCALE / 2 * (0.55 + 0.45 * weight)
+        radius = width * SCALE / 2 * (0.55 + 0.45 * weight)
         left, top = int(across - radius - 1), int(down - radius - 1)
         rows, columns = numpy.mgrid[top : top + int(2 * radius) + 3, left : left + int(2 * radius) + 3]
         inside = (rows >= 0) & (rows < shape[0]) & (columns >= 0) & (columns < shape[1])
@@ -72,7 +71,7 @@ def graphite(heat: numpy.ndarray, tooth: numpy.ndarray) -> numpy.ndarray:
     return caught * (0.35 + 0.65 * heat)
 
 
-def mark(size: tuple[float, float], paths: list[tuple[numpy.ndarray, float]], seed: int) -> numpy.ndarray:
+def mark(size: tuple[float, float], paths: list[tuple[numpy.ndarray, float]], width: float, seed: int) -> numpy.ndarray:
     """A mark made of pencil passes; overlapping passes darken."""
     generator = numpy.random.default_rng(seed)
     shape = (int(size[1] * SCALE), int(size[0] * SCALE))
@@ -80,7 +79,7 @@ def mark(size: tuple[float, float], paths: list[tuple[numpy.ndarray, float]], se
     clear = numpy.ones(shape)
     for points, lift in paths:
         path = with_tremor(resampled(points), generator)
-        clear *= 1 - graphite(stamped(shape, path, pressure_curve(len(path), generator, lift)), tooth)
+        clear *= 1 - graphite(stamped(shape, path, pressure_curve(len(path), generator, lift), width), tooth)
     return 1 - clear
 
 
@@ -98,6 +97,13 @@ def line(*corners: tuple[float, float]) -> numpy.ndarray:
     return numpy.array(corners, dtype=float)
 
 
+def curve(*knots: tuple[float, float]) -> numpy.ndarray:
+    """A smooth path through the given knots."""
+    points = numpy.array(knots, dtype=float)
+    spline, _ = interpolate.splprep(points.T, s=0, k=min(3, len(points) - 1))
+    return numpy.array(interpolate.splev(numpy.linspace(0, 1, 200), spline)).T
+
+
 MARKS = {
     "circle": ((150, 56), [(ellipse((75, 29), (66, 21), (0.58, 1.70), -3), 0.18)]),
     "tick": ((34, 34), [(line((4, 17), (8, 21.5), (12, 28), (17, 18), (24, 9), (31, 3)), 0.22)]),
@@ -105,7 +111,20 @@ MARKS = {
     "bracket-right": ((10, 22), [(line((1.2, 2), (6.3, 2.3), (6.8, 11), (6.5, 19.8), (1.1, 20.1)), 0.25)]),
     "stroke-a": ((300, 10), [(line((3, 6), (150, 4.6), (297, 4.2)), 0.3)]),
     "stroke-b": ((300, 10), [(line((5, 4.5), (160, 5.4), (294, 6)), 0.35)]),
-    "stroke-v": ((10, 120), [(line((5, 3), (4.4, 60), (5.2, 117)), 0.3)]),
+    "dele": ((44, 38), [(curve((2, 20), (16, 19.5), (27, 16), (36, 8), (33, 3.5), (26, 7), (22, 17), (15, 33)), 0.25)]),
+    "arrow": ((40, 22), [(curve((38, 3), (24, 6), (12, 12), (3, 16)), 0.15), (line((12, 6), (3, 16), (14, 18)), 0.2)]),
+    "caret": ((20, 18), [(line((3, 15.5), (9.5, 3.5), (16.5, 15)), 0.2)]),
+    "dots": ((27, 8), [(line((place - 1, 3.4), (place + 1, 3.6), (place - 0.7, 4.6), (place + 0.9, 4.7), (place, 4)), 0.02) for place in (4.5, 13.5, 22.5)]),
+    "stet": ((46, 28), [
+        (curve((10, 11), (6.5, 10), (5, 13), (8, 16), (8, 20), (3, 20.5)), 0.2),
+        (curve((16.5, 5), (14.5, 14), (14.5, 20), (18, 20)), 0.2), (line((12, 10.5), (20, 9)), 0.3),
+        (curve((21, 15.5), (27, 13.5), (25.5, 10), (21.5, 14), (23, 19.5), (29, 17.5)), 0.2),
+        (curve((36, 3.5), (33.5, 13), (33.5, 19), (38, 18)), 0.2), (line((30.5, 9), (41, 7)), 0.3),
+    ]),
+    "ok": ((44, 32), [
+        (ellipse((13, 17), (8, 10), (0.7, 1.72), 14), 0.2),
+        (line((28, 5), (27, 17), (27, 28)), 0.25), (line((39.5, 5), (28, 17)), 0.3), (line((29.5, 15.5), (41, 26)), 0.25),
+    ]),
 }
 
 
@@ -128,9 +147,9 @@ def data_url(alpha: numpy.ndarray, colour: str) -> str:
     return "url(data:image/webp;base64," + base64.b64encode(buffer.getvalue()).decode() + ")"
 
 
-def main(prefix: str, colour: str, preview: Path | None) -> None:
+def main(prefix: str, colour: str, width: float, preview: Path | None) -> None:
     """Print each mark as a custom property; optionally save previews."""
-    images = {name: mark(size, paths, SEED + index) for index, (name, (size, paths)) in enumerate(MARKS.items())}
+    images = {name: mark(size, paths, width, SEED + index) for index, (name, (size, paths)) in enumerate(MARKS.items())}
     images["grain"] = (grain_tile(128, SEED) * 15).round() / 15
     for name, alpha in images.items():
         print(f"  --{prefix}-pencil-{name}: {data_url(alpha, colour)};")
@@ -139,5 +158,5 @@ def main(prefix: str, colour: str, preview: Path | None) -> None:
 
 
 if __name__ == "__main__":
-    prefix, colour, preview = (sys.argv[1:] + ["#ffffff", ""][len(sys.argv) - 2 :])[:3]
-    main(prefix, colour, Path(preview) if preview else None)
+    prefix, colour, width, preview = (sys.argv[1:] + ["#ffffff", "4.2", ""][len(sys.argv) - 2 :])[:4]
+    main(prefix, colour, float(width), Path(preview) if preview else None)

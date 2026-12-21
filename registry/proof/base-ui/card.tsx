@@ -13,7 +13,7 @@ function Card({
       data-slot="card"
       data-size={size}
       className={classNames(
-        "group/card pf-frame pf-crop relative flex flex-col gap-(--card-spacing) py-(--card-spacing) pf-type text-base [--card-spacing:--spacing(5)] data-[size=sm]:[--card-spacing:--spacing(3)]",
+        "group/card pf-frame relative flex flex-col gap-(--card-spacing) py-(--card-spacing) pf-type text-base [--card-spacing:--spacing(5)] data-[size=sm]:[--card-spacing:--spacing(3)]",
         className
       )}
       {...props}
@@ -41,7 +41,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-title"
       className={classNames(
-        "pf-label text-lg leading-snug group-data-[size=sm]/card:text-base",
+        "pf-label text-2xl leading-snug group-data-[size=sm]/card:text-base",
         className
       )}
       {...props}

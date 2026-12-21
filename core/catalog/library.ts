@@ -54,7 +54,7 @@ const LIBRARIES: readonly Library[] = [
     components: [
       ...SHADCN_TWELVE,
       { name: "empty", primitiveBacked: false },
-      { name: "face", primitiveBacked: false },
+      { name: "progress", primitiveBacked: true },
     ],
   },
 ];

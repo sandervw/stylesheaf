@@ -14,7 +14,7 @@ function Checkbox({
     <CheckboxPrimitive.Root
       data-slot="checkbox"
       className={classNames(
-        "peer pf-frame relative flex size-5 shrink-0 cursor-pointer items-center justify-center focus-visible:pf-focus-box disabled:cursor-not-allowed disabled:opacity-45 aria-invalid:pf-mark-error",
+        "peer pf-frame relative flex size-6.5 shrink-0 cursor-pointer items-center justify-center focus-visible:pf-aim disabled:cursor-not-allowed disabled:pf-tint aria-invalid:pf-mark-error",
         className
       )}
       {...props}

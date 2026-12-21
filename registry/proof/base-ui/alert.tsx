@@ -18,15 +18,14 @@ const alertVariants = cva(
   }
 )
 
-/** An inked notice; a `character` stands beside it. */
+/** An inked notice. */
 function Alert({
   className,
   variant,
-  character,
   ...props
 }: React.ComponentProps<"div"> &
-  VariantProps<typeof alertVariants> & { character?: React.ReactNode }) {
-  const alert = (
+  VariantProps<typeof alertVariants>) {
+  return (
     <div
       data-slot="alert"
       data-variant={variant ?? "default"}
@@ -34,15 +33,6 @@ function Alert({
       className={classNames(alertVariants({ variant }), className)}
       {...props}
     />
-  )
-  if (!character) return alert
-  return (
-    <div data-slot="alert-figure" className="flex w-full items-end gap-2">
-      <div data-slot="alert-character" className="w-20 shrink-0">
-        {character}
-      </div>
-      {alert}
-    </div>
   )
 }
 
@@ -52,7 +42,7 @@ function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="alert-title"
       className={classNames(
-        "pf-label relative w-fit text-sm group-has-[>svg]/alert:col-start-2 group-data-[variant=destructive]/alert:pf-mark-error [&_a]:underline [&_a]:underline-offset-3",
+        "pf-label relative w-fit text-[17px] group-has-[>svg]/alert:col-start-2 group-data-[variant=destructive]/alert:pf-mark-error [&_a]:underline [&_a]:underline-offset-3",
         className
       )}
       {...props}

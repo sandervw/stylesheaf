@@ -40,7 +40,7 @@ const emptyMediaVariants = cva("mb-2 flex shrink-0 items-center justify-center",
   },
 })
 
-/** The character slot: a `Face`, an icon, or any picture. */
+/** The empty state's picture: a mark, an icon, or any image. */
 function EmptyMedia({
   className,
   variant = "default",

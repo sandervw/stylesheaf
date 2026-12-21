@@ -3,7 +3,6 @@ import type { StaticImageData } from "next/image";
 import { libraryBySlug } from "../../../../core/catalog/index.ts";
 import proofComponents from "../../../../docs/mockups/proof/proof-components.jpg";
 import proofPage from "../../../../docs/mockups/proof/proof-page.jpg";
-import proofPageFaces from "../../../../docs/mockups/proof/proof-page-faces.jpg";
 import { Button } from "../../../../registry/proof/base-ui/button.tsx";
 import { Input } from "../../../../registry/proof/base-ui/input.tsx";
 import { COMPONENT_DEMOS } from "./component-demos.tsx";
@@ -15,7 +14,6 @@ export const metadata: Metadata = {
 
 const IMAGE_MOCKUPS: { image: StaticImageData; caption: string }[] = [
   { image: proofPage, caption: "Press: the base look" },
-  { image: proofPageFaces, caption: "Press: with faces" },
   { image: proofComponents, caption: "Press: all twelve components" },
 ];
 
@@ -74,10 +72,10 @@ function ImageMockups() {
 function NavBar() {
   return (
     <nav className="pf-frame flex flex-wrap items-center gap-6 px-5 py-3">
-      <span className="border-r-2 border-pf-ink pr-5 text-2xl font-bold">{library.name}</span>
-      <a className="pf-label text-sm" href="#components">Docs</a>
-      <a className="pf-label text-sm" href="#components">Components</a>
-      <a className="pf-label text-sm" href="https://github.com/sandervw/stylesheaf">GitHub</a>
+      <span className="border-r-2 border-pf-ink pr-6 text-4xl font-[800] tracking-tight">{library.name}</span>
+      <a className="pf-label text-[17px]" href="#components">Docs</a>
+      <a className="pf-label text-[17px]" href="#components">Components</a>
+      <a className="pf-label text-[17px]" href="https://github.com/sandervw/stylesheaf">GitHub</a>
       <Input aria-label="Search" placeholder="Search..." className="ml-auto h-9 w-52" />
     </nav>
   );
@@ -86,14 +84,21 @@ function NavBar() {
 /** The opening banner of the coded page. */
 function Hero() {
   return (
-    <header className="pf-frame pf-crop relative grid gap-4 px-10 py-10">
-      <h1 className="max-w-2xl text-5xl leading-tight font-bold">Build interfaces with Proof.</h1>
-      <p className="pf-label max-w-xl text-sm text-pf-soft">A bold, practical React component library.</p>
+    <header className="pf-frame pf-crop relative grid gap-4 px-6 py-10 sm:px-10">
+      <h1 className="text-5xl leading-none sm:text-6xl font-[800] tracking-tight">Build interfaces with Proof.</h1>
+      <p className="pf-label max-w-2xl text-xl tracking-[0.07em]">A bold, practical React component library.</p>
       <div className="flex flex-wrap items-center gap-4">
         <Button size="lg">Get started</Button>
-        <code className="pf-frame px-4 py-2.5 text-sm">npx shadcn@latest add @stylesheaf/proof-button</code>
+        <code className="pf-frame flex min-h-14 items-center px-6 py-2 text-base sm:text-lg">npx shadcn@latest add @stylesheaf/proof-button</code>
       </div>
-      <p className="pf-pencil font-pf-hand absolute top-6 right-8 -rotate-6 text-3xl">clear and short.</p>
+      <p className="pf-pencil absolute top-12 right-10 hidden xl:flex -rotate-12 gap-2 font-pf-hand text-2xl leading-7 uppercase">
+        <span aria-hidden className="pf-mark-arrow" />
+        <span>
+          clear
+          <br />
+          and short.
+        </span>
+      </p>
     </header>
   );
 }
@@ -102,8 +107,8 @@ function Hero() {
 function SideBar() {
   return (
     <aside className="pf-frame relative h-fit p-5">
-      <h2 className="pf-label mb-3 text-sm">Components</h2>
-      <ol className="grid gap-1.5 text-sm">
+      <h2 className="pf-label pf-rule relative mb-5 pb-3 text-xl">Components</h2>
+      <ol className="grid gap-3.5 text-[17px]">
         {library.components.map((component, place) => (
           <li key={component.name} className="pf-label">
             <a href={`#${component.name}`}>
@@ -112,7 +117,7 @@ function SideBar() {
           </li>
         ))}
       </ol>
-      <p className="pf-pencil font-pf-hand mt-4 -rotate-3 text-2xl">nice coverage ({library.components.length}).</p>
+      <p className="pf-pencil mt-8 w-fit -rotate-12 max-md:-rotate-3 font-pf-hand text-2xl uppercase">nice coverage ({library.components.length}).</p>
     </aside>
   );
 }
@@ -128,15 +133,15 @@ function CodedMockup() {
       </div>
       <NavBar />
       <Hero />
-      <div className="grid gap-8 md:grid-cols-[14rem_1fr]">
+      <div className="grid gap-8 md:grid-cols-[14rem_minmax(0,1fr)]">
         <SideBar />
-        <main id="components" className="pf-frame relative grid gap-14 p-10">
+        <main id="components" className="pf-frame relative grid grid-cols-1 gap-12 p-4 sm:p-8 xl:grid-cols-2">
           {library.components.map((component) => (
-            <section key={component.name} id={component.name} aria-labelledby={`${component.name}-heading`} className="pf-crop relative grid justify-items-start gap-4 p-4">
-              <h2 id={`${component.name}-heading`} className="pf-label text-sm">
+            <section key={component.name} id={component.name} aria-labelledby={`${component.name}-heading`} className={`grid content-start gap-4 ${component.name === "button" ? "xl:col-span-2" : ""}`}>
+              <h2 id={`${component.name}-heading`} className="pf-label text-xl">
                 {title(component.name)}
               </h2>
-              {COMPONENT_DEMOS[component.name]}
+              <div className="pf-crop relative grid justify-items-start p-3">{COMPONENT_DEMOS[component.name]}</div>
             </section>
           ))}
         </main>

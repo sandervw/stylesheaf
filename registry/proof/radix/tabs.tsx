@@ -67,7 +67,7 @@ function TabsTrigger({
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
       className={classNames(
-        "relative inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 px-4 py-2 pf-type pf-label text-sm whitespace-nowrap text-pf-soft not-last:border-r-2 border-pf-ink hover:text-pf-ink focus-visible:pf-focus-box disabled:pointer-events-none disabled:opacity-45 group-data-[orientation=vertical]/tabs:w-full group-data-[orientation=vertical]/tabs:justify-start data-[state=active]:text-pf-ink data-[state=active]:pf-mark-circle [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 px-3 py-2.5 sm:px-5 pf-type pf-label text-[17px] whitespace-nowrap text-pf-soft not-last:border-r-2 border-pf-ink hover:text-pf-ink focus-visible:pf-aim disabled:pointer-events-none disabled:opacity-45 group-data-[orientation=vertical]/tabs:w-full group-data-[orientation=vertical]/tabs:justify-start data-[state=active]:text-pf-ink data-[state=active]:pf-mark-circle [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -83,7 +83,7 @@ function TabsContent({
   return (
     <TabsPrimitive.Content
       data-slot="tabs-content"
-      className={classNames("relative flex-1 pf-type text-base outline-none focus-visible:pf-focus-box", className)}
+      className={classNames("relative flex-1 pf-type text-base outline-none focus-visible:pf-aim", className)}
       {...props}
     />
   )

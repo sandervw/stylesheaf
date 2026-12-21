@@ -44,7 +44,7 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={classNames(
-          "group/accordion-trigger relative flex flex-1 cursor-pointer items-center justify-start gap-3 px-4 py-3 text-left pf-type pf-label text-sm focus-visible:pf-focus-box disabled:pointer-events-none disabled:opacity-45",
+          "group/accordion-trigger relative flex flex-1 cursor-pointer items-center justify-start gap-3 px-4 py-3 text-left pf-type pf-label text-[17px] focus-visible:pf-aim disabled:pointer-events-none disabled:opacity-45",
           className
         )}
         {...props}

@@ -4,41 +4,51 @@ import { Slot } from "radix-ui"
 
 import { cn as classNames } from "@/lib/utils"
 
+/** A frame shown only while disabled or busy. */
+const UNFRAMED = "pf-frame not-disabled:not-aria-busy:before:hidden"
+
 const buttonVariants = cva(
-  "pf-type pf-label relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap select-none active:translate-y-px focus-visible:pf-focus-box disabled:pointer-events-none disabled:opacity-45 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "pf-type pf-label relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap select-none hover:z-1 focus-visible:z-1 focus-visible:pf-aim disabled:pointer-events-none disabled:pf-tint aria-busy:pf-busy [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default: "pf-solid text-pf-paper",
-        secondary: "pf-solid [--pf-colour:color-mix(in_oklab,var(--color-pf-ink)_16%,transparent)]",
-        outline: "pf-frame",
-        ghost: "hover:pf-frame",
-        destructive: "pf-frame text-pf-mark",
-        link: "underline decoration-2 underline-offset-4",
+        default: "pf-solid pf-ink-pull text-pf-paper",
+        secondary: "pf-frame pf-ink-roll",
+        outline: "pf-frame pf-ink-roll",
+        ghost: UNFRAMED,
+        destructive: "pf-frame pf-mark-dele",
+        link: `${UNFRAMED} underline decoration-2 underline-offset-4`,
       },
       size: {
-        default: "h-11 px-6 text-sm",
+        default: "h-11 px-7 text-[17px]",
         xs: "h-7 px-2.5 text-xs",
-        sm: "h-8 px-3.5 text-xs",
-        lg: "h-12 px-7 text-base",
+        sm: "h-9 px-5 text-sm",
+        lg: "h-14 px-8 text-xl",
         icon: "size-10",
         "icon-xs": "size-7",
         "icon-sm": "size-8",
         "icon-lg": "size-12",
       },
+      mark: {
+        none: "",
+        stet: "pf-mark-stet",
+        ok: "pf-mark-ok",
+      },
     },
     defaultVariants: {
       variant: "default",
       size: "default",
+      mark: "none",
     },
   }
 )
 
-/** A press-printed button; `asChild` renders the child element instead. */
+/** A press-printed button; `mark` adds an editor's note. */
 function Button({
   className,
   variant = "default",
   size = "default",
+  mark = "none",
   asChild = false,
   ...props
 }: React.ComponentProps<"button"> &
@@ -51,7 +61,7 @@ function Button({
       data-slot="button"
       data-variant={variant}
       data-size={size}
-      className={classNames(buttonVariants({ variant, size, className }))}
+      className={classNames(buttonVariants({ variant, size, mark, className }))}
       {...props}
     />
   )

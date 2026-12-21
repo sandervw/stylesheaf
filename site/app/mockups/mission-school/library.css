@@ -1,0 +1,9 @@
+@import '@fontsource/courier-prime/400.css';
+@import '@fontsource/courier-prime/700.css';
+@import '@fontsource/caveat/600.css';
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@import '../../../../registry/mission-school/theme.css';
+
+@source '../../../../registry/mission-school';
+@source '.';

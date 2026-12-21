@@ -29,7 +29,7 @@ function TooltipTrigger({ ...props }: TooltipPrimitive.Trigger.Props) {
   return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />
 }
 
-/** The tooltip's note; a `character` stands beside it. */
+/** The tooltip's note. */
 function TooltipContent({
   className,
   side = "top",
@@ -37,9 +37,8 @@ function TooltipContent({
   align = "center",
   alignOffset = 0,
   children,
-  character,
   ...props
-}: TooltipPrimitive.Popup.Props & { character?: React.ReactNode } &
+}: TooltipPrimitive.Popup.Props &
   Pick<
     TooltipPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset"
@@ -61,11 +60,6 @@ function TooltipContent({
           )}
           {...props}
         >
-          {character && (
-            <span data-slot="tooltip-character" className="pointer-events-none absolute right-full bottom-0 mr-1 w-16">
-              {character}
-            </span>
-          )}
           {children}
         </TooltipPrimitive.Popup>
       </TooltipPrimitive.Positioner>
