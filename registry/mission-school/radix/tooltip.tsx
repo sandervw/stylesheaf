@@ -47,7 +47,7 @@ function TooltipContent({
         data-slot="tooltip-content"
         sideOffset={sideOffset}
         className={classNames(
-          "ms-scrap ms-paper-teal ms-tear-3 [--ms-depth:9px] relative z-50 inline-flex w-fit max-w-xs origin-(--radix-tooltip-content-transform-origin) items-center gap-1.5 px-3 py-2 font-ms-type text-sm font-bold text-ms-ink",
+          "ms-scrap ms-paper-teal ms-tear-3 [--ms-depth:5px] relative z-50 inline-flex w-fit max-w-xs origin-(--radix-tooltip-content-transform-origin) items-center gap-1.5 px-3 py-2 font-ms-type text-sm font-bold text-ms-ink",
           className
         )}
         {...props}

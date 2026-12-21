@@ -8,7 +8,7 @@ function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
     <span
       data-slot="textarea-paper"
       className={classNames(
-        "ms-scrap ms-paper-page ms-tear-3 [--ms-depth:12px] [--ms-lift:2px] relative flex min-h-24 w-full font-ms-type text-base text-ms-ink has-[:focus-visible]:ms-mark-line has-[[aria-invalid=true]]:ms-mark-error has-disabled:opacity-50",
+        "ms-scrap ms-paper-page ms-tear-3 [--ms-depth:4px] relative flex min-h-24 w-full font-ms-type text-base text-ms-ink has-[:focus-visible]:ms-mark-line has-[[aria-invalid=true]]:ms-mark-error has-disabled:opacity-50",
         className
       )}
     >

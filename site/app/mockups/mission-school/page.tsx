@@ -54,7 +54,7 @@ function ImageMockups() {
 /** The top bar of the coded page. */
 function NavBar() {
   return (
-    <nav className="ms-scrap ms-paper-bone relative flex flex-wrap items-center gap-6 px-5 py-4 [--ms-depth:18px]">
+    <nav className="ms-scrap ms-paper-bone relative flex flex-wrap items-center gap-6 px-5 py-4 [--ms-depth:8px]">
       <span className="text-xl font-bold">{library.name}</span>
       <a href="#components">Docs</a>
       <a href="#components">Components</a>
@@ -67,14 +67,14 @@ function NavBar() {
 /** The opening banner of the coded page. */
 function Hero() {
   return (
-    <header className="ms-scrap ms-paper-red ms-tear-2 relative grid gap-4 px-10 py-12 [--ms-depth:30px]">
+    <header className="ms-scrap ms-paper-red ms-tear-2 relative grid gap-4 px-10 py-12 [--ms-depth:14px]">
       <h1 className="max-w-xl font-ms-hand text-6xl leading-none font-semibold">React components for real projects.</h1>
       <p className="max-w-xl">A small, practical component library, cut from paper and marked up in pencil.</p>
       <div className="flex flex-wrap items-center gap-4">
         <Button variant="secondary" size="lg">
           Get started
         </Button>
-        <code className="ms-scrap ms-paper-page relative px-4 py-2.5 text-sm [--ms-depth:9px]">
+        <code className="ms-scrap ms-paper-page relative px-4 py-2.5 text-sm [--ms-depth:4px]">
           npx shadcn@latest add @stylesheaf/mission-school-button
         </code>
       </div>
@@ -85,7 +85,7 @@ function Hero() {
 /** The component list down the side. */
 function SideBar() {
   return (
-    <aside className="ms-scrap ms-paper-kraft ms-tear-3 relative h-fit p-5 [--ms-depth:24px]">
+    <aside className="ms-scrap ms-paper-kraft ms-tear-3 relative h-fit p-5 [--ms-depth:12px]">
       <h2 className="mb-3 font-bold">Components</h2>
       <ul className="grid gap-1.5 text-sm">
         {library.components.map((component) => (
@@ -106,7 +106,7 @@ function CodedMockup() {
       <Hero />
       <div className="grid gap-8 md:grid-cols-[13rem_1fr]">
         <SideBar />
-        <main id="components" className="ms-scrap ms-paper-bone relative grid gap-12 p-10 [--ms-depth:30px]">
+        <main id="components" className="ms-scrap ms-paper-bone relative grid gap-12 p-10 [--ms-depth:14px]">
           {library.components.map((component) => (
             <section key={component.name} id={component.name} aria-labelledby={`${component.name}-heading`} className="grid justify-items-start gap-4">
               <h2 id={`${component.name}-heading`} className="font-ms-hand text-3xl">
@@ -128,7 +128,7 @@ function CodedMockup() {
 /** Mission School's mock-ups: the picked images, then the coded page. */
 export default function MissionSchoolMockups() {
   return (
-    <div className="ms-table grid min-h-screen gap-16 px-6 py-10 font-ms-type text-ms-ink md:px-12">
+    <div className="ms-table grid min-h-screen grid-cols-[minmax(0,1fr)] gap-16 px-6 py-10 font-ms-type text-ms-ink md:px-12">
       <ImageMockups />
       <CodedMockup />
     </div>

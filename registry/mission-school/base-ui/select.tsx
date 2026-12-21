@@ -43,7 +43,7 @@ function SelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       className={classNames(
-        "ms-scrap ms-paper-page ms-tear-2 ms-focus [--ms-depth:11px] relative flex w-fit min-w-40 cursor-pointer items-center justify-between gap-3 px-3 font-ms-type text-base whitespace-nowrap text-ms-ink select-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ms-mark-error data-placeholder:text-ms-soft data-[size=default]:h-11 data-[size=sm]:h-8 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "ms-scrap ms-paper-page ms-tear-2 ms-focus [--ms-depth:4px] relative flex w-fit min-w-40 cursor-pointer items-center justify-between gap-3 px-3 font-ms-type text-base whitespace-nowrap text-ms-ink select-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ms-mark-error data-placeholder:text-ms-soft data-[size=default]:h-11 data-[size=sm]:h-8 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -79,7 +79,7 @@ function SelectContent({
         align={align}
         alignOffset={alignOffset}
         alignItemWithTrigger={alignItemWithTrigger}
-        className="ms-scrap ms-paper-page ms-tear-3 z-50 px-1.5 [--ms-depth:11px]"
+        className="ms-scrap ms-paper-page ms-tear-3 z-50 px-1.5 [--ms-depth:4px]"
       >
         <SelectPrimitive.Popup
           data-slot="select-content"

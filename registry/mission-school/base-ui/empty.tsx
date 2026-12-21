@@ -32,7 +32,7 @@ const emptyMediaVariants = cva("mb-2 flex shrink-0 items-center justify-center",
   variants: {
     variant: {
       default: "w-28",
-      icon: "ms-scrap ms-paper-bone size-12 [--ms-depth:6px] [&_svg:not([class*='size-'])]:size-6",
+      icon: "ms-scrap ms-paper-bone size-12 [--ms-depth:5px] [&_svg:not([class*='size-'])]:size-6",
     },
   },
   defaultVariants: {

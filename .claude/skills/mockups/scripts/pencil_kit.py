@@ -3,6 +3,7 @@ import base64
 import io
 import sys
 from pathlib import Path
+from typing import NamedTuple
 
 import numpy
 from PIL import Image
@@ -11,6 +12,13 @@ from scipy import interpolate, ndimage
 SCALE = 2
 STEP = 0.3
 SEED = 7
+
+
+class Pencil(NamedTuple):
+    """How the pencil draws: tip width and lightest pressure."""
+
+    width: float
+    lightest: float
 
 
 def paper_tooth(shape: tuple[int, int], generator: numpy.random.Generator) -> numpy.ndarray:
@@ -27,13 +35,13 @@ def smooth_noise(count: int, generator: numpy.random.Generator, spread: float) -
     return noise / (numpy.abs(noise).max() + 1e-6)
 
 
-def pressure_curve(count: int, generator: numpy.random.Generator, lift: float) -> numpy.ndarray:
+def pressure_curve(count: int, generator: numpy.random.Generator, lift: float, lightest: float) -> numpy.ndarray:
     """Pressure along a stroke: a quick press, a wander, a long lift."""
     place = numpy.linspace(0, 1, count)
     press = numpy.clip(place / 0.08, 0, 1) ** 0.7
     release = numpy.clip((1 - place) / lift, 0, 1) ** 1.4
     wander = 0.85 + 0.15 * smooth_noise(count, generator, count / 6)
-    return 0.45 + 0.55 * press * release * wander
+    return lightest + (1 - lightest) * press * release * wander
 
 
 def resampled(points: numpy.ndarray) -> numpy.ndarray:
@@ -71,7 +79,7 @@ def graphite(heat: numpy.ndarray, tooth: numpy.ndarray) -> numpy.ndarray:
     return caught * (0.35 + 0.65 * heat)
 
 
-def mark(size: tuple[float, float], paths: list[tuple[numpy.ndarray, float]], width: float, seed: int) -> numpy.ndarray:
+def mark(size: tuple[float, float], paths: list[tuple[numpy.ndarray, float]], pencil: Pencil, seed: int) -> numpy.ndarray:
     """A mark made of pencil passes; overlapping passes darken."""
     generator = numpy.random.default_rng(seed)
     shape = (int(size[1] * SCALE), int(size[0] * SCALE))
@@ -79,7 +87,7 @@ def mark(size: tuple[float, float], paths: list[tuple[numpy.ndarray, float]], wi
     clear = numpy.ones(shape)
     for points, lift in paths:
         path = with_tremor(resampled(points), generator)
-        clear *= 1 - graphite(stamped(shape, path, pressure_curve(len(path), generator, lift), width), tooth)
+        clear *= 1 - graphite(stamped(shape, path, pressure_curve(len(path), generator, lift, pencil.lightest), pencil.width), tooth)
     return 1 - clear
 
 
@@ -147,9 +155,9 @@ def data_url(alpha: numpy.ndarray, colour: str) -> str:
     return "url(data:image/webp;base64," + base64.b64encode(buffer.getvalue()).decode() + ")"
 
 
-def main(prefix: str, colour: str, width: float, preview: Path | None) -> None:
+def main(prefix: str, colour: str, pencil: Pencil, preview: Path | None) -> None:
     """Print each mark as a custom property; optionally save previews."""
-    images = {name: mark(size, paths, width, SEED + index) for index, (name, (size, paths)) in enumerate(MARKS.items())}
+    images = {name: mark(size, paths, pencil, SEED + index) for index, (name, (size, paths)) in enumerate(MARKS.items())}
     images["grain"] = (grain_tile(128, SEED) * 15).round() / 15
     for name, alpha in images.items():
         print(f"  --{prefix}-pencil-{name}: {data_url(alpha, colour)};")
@@ -158,5 +166,5 @@ def main(prefix: str, colour: str, width: float, preview: Path | None) -> None:
 
 
 if __name__ == "__main__":
-    prefix, colour, width, preview = (sys.argv[1:] + ["#ffffff", "4.2", ""][len(sys.argv) - 2 :])[:4]
-    main(prefix, colour, float(width), Path(preview) if preview else None)
+    prefix, colour, width, lightest, preview = (sys.argv[1:] + ["#ffffff", "4.2", "0.45", ""][len(sys.argv) - 2 :])[:5]
+    main(prefix, colour, Pencil(float(width), float(lightest)), Path(preview) if preview else None)
