@@ -3,6 +3,9 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn as classNames } from "@/lib/utils"
 
+/** A frame shown only while disabled or busy. */
+const UNFRAMED = "pf-frame not-disabled:not-aria-busy:before:hidden"
+
 const buttonVariants = cva(
   "pf-type pf-label relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap select-none hover:z-1 focus-visible:z-1 focus-visible:pf-aim disabled:pointer-events-none disabled:pf-tint aria-busy:pf-busy [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
@@ -11,9 +14,9 @@ const buttonVariants = cva(
         default: "pf-solid pf-ink-pull text-pf-paper",
         secondary: "pf-frame pf-ink-roll",
         outline: "pf-frame pf-ink-roll",
-        ghost: "hover:pf-frame",
+        ghost: UNFRAMED,
         destructive: "pf-frame pf-mark-dele",
-        link: "underline decoration-2 underline-offset-4",
+        link: `${UNFRAMED} underline decoration-2 underline-offset-4`,
       },
       size: {
         default: "h-11 px-7 text-[17px]",

@@ -28,9 +28,9 @@ INK = (
 )
 
 
-def svg(body: str) -> str:
-    """A size-free SVG data URL; it draws at the box's size."""
-    document = f"<svg xmlns='http://www.w3.org/2000/svg'>{body}</svg>"
+def svg(body: str, size: str = "") -> str:
+    """An SVG data URL; without a size it fills the box."""
+    document = f"<svg xmlns='http://www.w3.org/2000/svg'{size}>{body}</svg>"
     return 'url("data:image/svg+xml,' + quote(document, safe="/:=' ") + '")'
 
 
@@ -66,8 +66,7 @@ def aim_marks() -> str:
     side, inset = 3 * SLICE, AIM / 2
     corner = f"<path d='M{inset} {ARM}V{inset}H{ARM}'/>"
     turns = "".join(f"<g transform='rotate({turn} {side / 2} {side / 2})'>{corner}</g>" for turn in (0, 90, 180, 270))
-    document = f"<svg xmlns='http://www.w3.org/2000/svg' width='{side}' height='{side}'><g fill='none' stroke='#000' stroke-width='{AIM}'>{turns}</g></svg>"
-    return 'url("data:image/svg+xml,' + quote(document, safe="/:=' ") + '")'
+    return svg(f"<g fill='none' stroke='#000' stroke-width='{AIM}'>{turns}</g>", f" width='{side}' height='{side}'")
 
 
 def ink_heights(size: tuple[int, int], layers: list[tuple[float, float]], seed: int) -> numpy.ndarray:

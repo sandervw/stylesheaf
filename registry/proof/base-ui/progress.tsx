@@ -9,6 +9,7 @@ import { cn as classNames } from "@/lib/utils"
 function Progress({
   className,
   value = null,
+  min = 0,
   max = 100,
   ...props
 }: Partial<ProgressPrimitive.Root.Props> & { className?: string }) {
@@ -17,9 +18,9 @@ function Progress({
     value === null ? "pf-busy" : "pf-progress",
     className
   )
-  const style = { "--pf-fill": (value ?? 0) / max } as React.CSSProperties
+  const style = { "--pf-fill": ((value ?? min) - min) / (max - min) } as React.CSSProperties
   return (
-    <ProgressPrimitive.Root data-slot="progress" value={value} max={max} className="w-full" {...props}>
+    <ProgressPrimitive.Root data-slot="progress" value={value} min={min} max={max} className="w-full" {...props}>
       <ProgressPrimitive.Track data-slot="progress-track" className={track} style={style} />
     </ProgressPrimitive.Root>
   )
