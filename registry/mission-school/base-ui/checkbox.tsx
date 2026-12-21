@@ -17,9 +17,9 @@ function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
     >
       <CheckboxPrimitive.Indicator
         data-slot="checkbox-indicator"
-        className="grid place-content-center text-ms-mark"
+        className="grid place-content-center"
       >
-        <span aria-hidden className="ms-icon-tick size-6 -translate-y-1 translate-x-0.5" />
+        <span aria-hidden className="ms-mark-tick size-12 translate-x-[7px] -translate-y-[7px]" />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   )

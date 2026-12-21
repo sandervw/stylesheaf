@@ -17,7 +17,7 @@ In `scripts/`, run with `python` after `python -m pip install --require-hashes -
 - `sheet.py <layout.json> <out.jpg> docs/inspiration/<library>`: a comparison sheet; the layout maps each group to `{"refs": ["01", ...], "images": ["<path>", ...]}`, paths relative to the layout.
 - `judge.py <image> ...`: the blind benchmark below.
 - `paper_kit.py <kit folder>`: prints Mission School's paper tiles as theme custom properties, from `texture.jpg` and `strips.jpg`.
-- `pencil_kit.py <prefix> [preview folder]`: prints red-pencil marks and a text grain as mask custom properties, drawn with pressure and paper tooth.
+- `pencil_kit.py <prefix> [colour] [preview folder]`: prints red-pencil marks and a text grain as custom properties, drawn with pressure and paper tooth, in the given colour.
 - `press_kit.py <prefix>`: prints Proof's inked frames, pills, rules, and crop marks as size-free SVG masks.
 - `kit_splice.py <theme.css> <kit.css>`: replaces the theme's generated `:root` block with fresh kit output.
 - `close_match.py <image> <left,top,width,height> <screenshot> <out.jpg> [plain patch]`: scores a coded study against its crop and saves the pair; with a plain patch box, it also prints fine and coarse grain strength.
@@ -48,5 +48,6 @@ In `scripts/`, run with `python` after `python -m pip install --require-hashes -
     - Run `screens.mjs` on the study page with `[data-study]` as the region, then `close_match.py` on `screen-1.png`. Tune the theme until the remaining error is mostly layout.
     - Keep each version's study screenshot. Compare grain strength with `close_match.py`, using the version the CEO liked as the image, before calling a change better.
     - Draw hand marks with `pencil_kit.py`, each at the size it renders.
+    - Keep inked lines as clean vectors; displacement filters leave one-pixel jogs.
     - Run `screens.mjs` and `edge_scan.py` on the coded page, and zoom in on every edge it lists. A box-edge hairline on a masked layer needs a 1px `clip-path` inset. Never put `filter` or `translate` on a masked layer.
 13. **Coded review.** Start the `site` dev server with `preview_start` and open `/mockups/<library>` in the browser pane for the CEO, with the side-by-side sheet. Tune on their notes in the running server until they sign off. Then open the PR.

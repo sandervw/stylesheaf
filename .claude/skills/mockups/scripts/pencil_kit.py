@@ -118,25 +118,26 @@ def grain_tile(size: int, seed: int) -> numpy.ndarray:
     return graphite(pressure, paper_tooth(shape, generator))
 
 
-def data_url(alpha: numpy.ndarray) -> str:
-    """The mask as a WebP data URL, white with alpha."""
+def data_url(alpha: numpy.ndarray, colour: str) -> str:
+    """The mark as a WebP data URL in one colour, with alpha."""
     pixels = numpy.zeros((*alpha.shape, 4), dtype=numpy.uint8)
-    pixels[..., :3] = 255
+    pixels[..., :3] = [int(colour[place : place + 2], 16) for place in (1, 3, 5)]
     pixels[..., 3] = (alpha.clip(0, 1) * 255).round()
     buffer = io.BytesIO()
     Image.fromarray(pixels).save(buffer, "WEBP", lossless=True, method=6)
     return "url(data:image/webp;base64," + base64.b64encode(buffer.getvalue()).decode() + ")"
 
 
-def main(prefix: str, preview: Path | None) -> None:
+def main(prefix: str, colour: str, preview: Path | None) -> None:
     """Print each mark as a custom property; optionally save previews."""
     images = {name: mark(size, paths, SEED + index) for index, (name, (size, paths)) in enumerate(MARKS.items())}
     images["grain"] = (grain_tile(128, SEED) * 15).round() / 15
     for name, alpha in images.items():
-        print(f"  --{prefix}-pencil-{name}: {data_url(alpha)};")
+        print(f"  --{prefix}-pencil-{name}: {data_url(alpha, colour)};")
         if preview:
             Image.fromarray((255 - alpha.clip(0, 1) * 255).astype(numpy.uint8)).save(preview / f"{name}.png")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], Path(sys.argv[2]) if len(sys.argv) > 2 else None)
+    prefix, colour, preview = (sys.argv[1:] + ["#ffffff", ""][len(sys.argv) - 2 :])[:3]
+    main(prefix, colour, Path(preview) if preview else None)

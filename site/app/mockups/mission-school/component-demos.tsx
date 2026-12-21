@@ -55,7 +55,7 @@ const ROLES = [
   { label: "Visitor", value: "visitor" },
 ];
 
-const NOTE = "font-ms-hand text-lg text-ms-mark";
+const NOTE = "font-ms-hand text-lg ms-pencil";
 const SEEDS = ["ada", "bea", "cyril", "dot", "ezra", "flo"];
 
 export const COMPONENT_DEMOS: Record<string, ReactNode> = {

@@ -8,15 +8,14 @@ HAIRLINE = 0.8
 CROP = 9
 PILL = 15
 
-ROUGH = (
+INK = (
     "<filter id='i' filterUnits='userSpaceOnUse' x='0' y='0' width='100%' height='100%'>"
-    "<feTurbulence type='fractalNoise' baseFrequency='0.018' numOctaves='2' seed='3' result='w'/>"
-    "<feDisplacementMap in='SourceGraphic' in2='w' scale='2.6' xChannelSelector='R' yChannelSelector='G' result='a'/>"
-    "<feTurbulence type='fractalNoise' baseFrequency='0.8' seed='5' result='r'/>"
-    "<feDisplacementMap in='a' in2='r' scale='1.3' xChannelSelector='R' yChannelSelector='G' result='b'/>"
     "<feTurbulence type='fractalNoise' baseFrequency='1.3' seed='9' result='s'/>"
-    "<feColorMatrix in='s' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16 13.6' result='salt'/>"
-    "<feComposite in='b' in2='salt' operator='in'/>"
+    "<feColorMatrix in='s' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -24 21.4' result='salt'/>"
+    "<feMorphology in='SourceGraphic' operator='erode' radius='1.6' result='core'/>"
+    "<feComposite in='SourceGraphic' in2='core' operator='out' result='edge'/>"
+    "<feMerge result='keep'><feMergeNode in='salt'/><feMergeNode in='edge'/></feMerge>"
+    "<feComposite in='SourceGraphic' in2='keep' operator='in'/>"
     "</filter>"
 )
 
@@ -32,13 +31,13 @@ def band(radius: float, *, solid: bool) -> str:
     outer = f"<rect width='100%' height='100%' rx='{radius}' fill='{'#fff' if solid else 'none'}' stroke='#fff' stroke-width='{2 * (DEPTH + WEIGHT)}'/>"
     inner = f"<rect width='100%' height='100%' rx='{radius}' fill='none' stroke='#000' stroke-width='{2 * DEPTH}'/>"
     shape = f"<mask id='m'>{outer}{inner}</mask><clipPath id='c'><rect width='100%' height='100%' rx='{radius}'/></clipPath>"
-    return svg(f"{ROUGH}{shape}<g filter='url(#i)'><rect width='100%' height='100%' mask='url(#m)' clip-path='url(#c)'/></g>")
+    return svg(f"{INK}{shape}<g filter='url(#i)'><rect width='100%' height='100%' mask='url(#m)' clip-path='url(#c)'/></g>")
 
 
 def rule(*, vertical: bool) -> str:
     """An inked rule down the middle of the box."""
     ends = "x1='50%' x2='50%' y1='0' y2='100%'" if vertical else "x1='0' x2='100%' y1='50%' y2='50%'"
-    return svg(f"{ROUGH}<g filter='url(#i)'><line {ends} stroke='#000' stroke-width='{WEIGHT}'/></g>")
+    return svg(f"{INK}<g filter='url(#i)'><line {ends} stroke='#000' stroke-width='{WEIGHT}'/></g>")
 
 
 def crop_marks() -> str:
