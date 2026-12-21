@@ -30,7 +30,7 @@ export default function Study() {
           <span className="pf-mark-brackets flex items-center">Dark</span>
           <span className="pf-icon-triangle size-4" />
         </span>
-        <span className="pf-note absolute top-[282px] left-[318px] -rotate-6 text-[26px] leading-tight">show
+        <span className="pf-pencil font-pf-hand absolute top-[282px] left-[318px] -rotate-6 text-[26px] leading-tight">show
           <br />
           selection.
         </span>

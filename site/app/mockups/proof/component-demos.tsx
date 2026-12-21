@@ -55,7 +55,7 @@ const ROLES = [
   { label: "Visitor", value: "visitor" },
 ];
 
-const NOTE = "pf-note text-2xl";
+const NOTE = "pf-pencil font-pf-hand text-2xl";
 const SEEDS = ["ada", "bea", "cyril", "dot", "ezra", "flo"];
 
 export const COMPONENT_DEMOS: Record<string, ReactNode> = {

@@ -93,7 +93,7 @@ function Hero() {
         <Button size="lg">Get started</Button>
         <code className="pf-frame px-4 py-2.5 text-sm">npx shadcn@latest add @stylesheaf/proof-button</code>
       </div>
-      <p className="pf-note absolute top-6 right-8 -rotate-6 text-3xl">clear and short.</p>
+      <p className="pf-pencil font-pf-hand absolute top-6 right-8 -rotate-6 text-3xl">clear and short.</p>
     </header>
   );
 }
@@ -112,7 +112,7 @@ function SideBar() {
           </li>
         ))}
       </ol>
-      <p className="pf-note mt-4 -rotate-3 text-2xl">nice coverage ({library.components.length}).</p>
+      <p className="pf-pencil font-pf-hand mt-4 -rotate-3 text-2xl">nice coverage ({library.components.length}).</p>
     </aside>
   );
 }

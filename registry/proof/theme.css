@@ -101,14 +101,6 @@
   mask: var(--pf-pencil-grain) 0 0 / 128px 128px repeat;
 }
 
-/* A margin note in red pencil. */
-@utility pf-note {
-  font-family: var(--font-pf-hand);
-  color: var(--color-pf-mark);
-  text-shadow: none;
-  mask: var(--pf-pencil-grain) 0 0 / 128px 128px repeat;
-}
-
 /* Red-pencil marks for states; the colour is --color-pf-mark. */
 @utility pf-mark-circle {
   &::before {
