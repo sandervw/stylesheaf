@@ -31,6 +31,8 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 ## Gotchas
 
 - `gh pr merge` is blocked by `.claude/hooks/require_reviews.py` until each required review has a PASS comment on the PR.
+- `pnpm test:blackbox` serves the last build in `site/out`; run `pnpm build` first.
+- Each library's theme and fonts load from `library.css` in its own mock-up folder; `global.css` holds only the site's styles.
 - When CI runs the black-box suite slower than your machine, split the suite across runners; never raise the worker count.
 - An unquoted `: ` in an agent `description` breaks loading. Agent, skill, and hook changes need a session restart.
 - Escape backslashes in the blackbox-tester's `safeFlags` regexes as `\\`.

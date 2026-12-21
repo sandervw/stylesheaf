@@ -1,0 +1,8 @@
+@import '@fontsource-variable/literata/opsz.css';
+@import '@fontsource/kalam/400.css';
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@import '../../../../registry/proof/theme.css';
+
+@source '../../../../registry/proof';
+@source '.';
