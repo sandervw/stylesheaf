@@ -1,15 +1,18 @@
 # Proof mock-ups
 
-The starting point for the Proof library (#21), from the Mission School rounds. Its own mock-up rounds pick the direction.
+Direction: **Press**. A printer's press proof on clean paper, marked up in red pencil.
 
-- A quiet off-white page laid out like a printer's proof.
-- Components drawn in wobbly, hand-inked lines of varying weight; no shadows.
-- States are red-pencil editor's marks, used sparingly; typewriter labels.
+- Bright off-white paper with almost no texture.
+- Bold black letterpress ink: heavy ruled borders, solid black primary buttons, a bold old-style serif with small-caps labels.
+- Hairline crop marks at each component's corners; a registration target and a grey colour bar in the page margins.
+- No shadows.
+- States are red-pencil editor's marks, used sparingly: a circled tab, a ticked box, a bracketed option, a double-underlined error, a few margin notes. Marks vary in pressure and weight.
+- Optional faces: deadpan mid-century characters in black ink line art, beside the alert and in the empty state.
 
 | File | Shows |
 |---|---|
-| `proof.jpg` | The full showcase page, no faces |
-| `proof-faces.jpg` | The page with faces in the alert and empty state |
+| `proof-page.jpg` | The full showcase page |
+| `proof-page-faces.jpg` | The page with faces in the alert and empty state |
 | `proof-components.jpg` | All twelve components on one sheet |
 
 The images are AI-generated from written descriptions.

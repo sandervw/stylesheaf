@@ -1,0 +1,180 @@
+/* Proof: a printer's press proof in black ink, marked up in red pencil. */
+
+@theme {
+  --color-pf-paper: #fcfbf9;
+  --color-pf-ink: #141210;
+  --color-pf-soft: #5e5952;
+  --color-pf-grey: #a59f96;
+  --color-pf-mark: #bd3540;
+  --font-pf-type: "Libre Caslon Text", Georgia, serif;
+  --font-pf-hand: "Patrick Hand SC", "Comic Sans MS", cursive;
+}
+
+/* Generated: press_kit.py pf, then pencil_kit.py pf, in the mockups skill. */
+:root {
+  --pf-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='i' filterUnits='userSpaceOnUse' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' seed='9' result='s'/%3E%3CfeColorMatrix in='s' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -24 21.4' result='salt'/%3E%3CfeMorphology in='SourceGraphic' operator='erode' radius='1.6' result='core'/%3E%3CfeComposite in='SourceGraphic' in2='core' operator='out' result='edge'/%3E%3CfeMerge result='keep'%3E%3CfeMergeNode in='salt'/%3E%3CfeMergeNode in='edge'/%3E%3C/feMerge%3E%3CfeComposite in='SourceGraphic' in2='keep' operator='in'/%3E%3C/filter%3E%3Cmask id='m'%3E%3Crect width='100%25' height='100%25' rx='2' fill='none' stroke='%23fff' stroke-width='11.6'/%3E%3Crect width='100%25' height='100%25' rx='2' fill='none' stroke='%23000' stroke-width='6'/%3E%3C/mask%3E%3CclipPath id='c'%3E%3Crect width='100%25' height='100%25' rx='2'/%3E%3C/clipPath%3E%3Cg filter='url%28%23i%29'%3E%3Crect width='100%25' height='100%25' mask='url%28%23m%29' clip-path='url%28%23c%29'/%3E%3C/g%3E%3C/svg%3E");
+  --pf-frame-solid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='i' filterUnits='userSpaceOnUse' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' seed='9' result='s'/%3E%3CfeColorMatrix in='s' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -24 21.4' result='salt'/%3E%3CfeMorphology in='SourceGraphic' operator='erode' radius='1.6' result='core'/%3E%3CfeComposite in='SourceGraphic' in2='core' operator='out' result='edge'/%3E%3CfeMerge result='keep'%3E%3CfeMergeNode in='salt'/%3E%3CfeMergeNode in='edge'/%3E%3C/feMerge%3E%3CfeComposite in='SourceGraphic' in2='keep' operator='in'/%3E%3C/filter%3E%3Cmask id='m'%3E%3Crect width='100%25' height='100%25' rx='2' fill='%23fff' stroke='%23fff' stroke-width='11.6'/%3E%3Crect width='100%25' height='100%25' rx='2' fill='none' stroke='%23000' stroke-width='6'/%3E%3C/mask%3E%3CclipPath id='c'%3E%3Crect width='100%25' height='100%25' rx='2'/%3E%3C/clipPath%3E%3Cg filter='url%28%23i%29'%3E%3Crect width='100%25' height='100%25' mask='url%28%23m%29' clip-path='url%28%23c%29'/%3E%3C/g%3E%3C/svg%3E");
+  --pf-pill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='i' filterUnits='userSpaceOnUse' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' seed='9' result='s'/%3E%3CfeColorMatrix in='s' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -24 21.4' result='salt'/%3E%3CfeMorphology in='SourceGraphic' operator='erode' radius='1.6' result='core'/%3E%3CfeComposite in='SourceGraphic' in2='core' operator='out' result='edge'/%3E%3CfeMerge result='keep'%3E%3CfeMergeNode in='salt'/%3E%3CfeMergeNode in='edge'/%3E%3C/feMerge%3E%3CfeComposite in='SourceGraphic' in2='keep' operator='in'/%3E%3C/filter%3E%3Cmask id='m'%3E%3Crect width='100%25' height='100%25' rx='15' fill='none' stroke='%23fff' stroke-width='11.6'/%3E%3Crect width='100%25' height='100%25' rx='15' fill='none' stroke='%23000' stroke-width='6'/%3E%3C/mask%3E%3CclipPath id='c'%3E%3Crect width='100%25' height='100%25' rx='15'/%3E%3C/clipPath%3E%3Cg filter='url%28%23i%29'%3E%3Crect width='100%25' height='100%25' mask='url%28%23m%29' clip-path='url%28%23c%29'/%3E%3C/g%3E%3C/svg%3E");
+  --pf-pill-solid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='i' filterUnits='userSpaceOnUse' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' seed='9' result='s'/%3E%3CfeColorMatrix in='s' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -24 21.4' result='salt'/%3E%3CfeMorphology in='SourceGraphic' operator='erode' radius='1.6' result='core'/%3E%3CfeComposite in='SourceGraphic' in2='core' operator='out' result='edge'/%3E%3CfeMerge result='keep'%3E%3CfeMergeNode in='salt'/%3E%3CfeMergeNode in='edge'/%3E%3C/feMerge%3E%3CfeComposite in='SourceGraphic' in2='keep' operator='in'/%3E%3C/filter%3E%3Cmask id='m'%3E%3Crect width='100%25' height='100%25' rx='15' fill='%23fff' stroke='%23fff' stroke-width='11.6'/%3E%3Crect width='100%25' height='100%25' rx='15' fill='none' stroke='%23000' stroke-width='6'/%3E%3C/mask%3E%3CclipPath id='c'%3E%3Crect width='100%25' height='100%25' rx='15'/%3E%3C/clipPath%3E%3Cg filter='url%28%23i%29'%3E%3Crect width='100%25' height='100%25' mask='url%28%23m%29' clip-path='url%28%23c%29'/%3E%3C/g%3E%3C/svg%3E");
+  --pf-rule-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='i' filterUnits='userSpaceOnUse' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' seed='9' result='s'/%3E%3CfeColorMatrix in='s' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -24 21.4' result='salt'/%3E%3CfeMorphology in='SourceGraphic' operator='erode' radius='1.6' result='core'/%3E%3CfeComposite in='SourceGraphic' in2='core' operator='out' result='edge'/%3E%3CfeMerge result='keep'%3E%3CfeMergeNode in='salt'/%3E%3CfeMergeNode in='edge'/%3E%3C/feMerge%3E%3CfeComposite in='SourceGraphic' in2='keep' operator='in'/%3E%3C/filter%3E%3Cg filter='url%28%23i%29'%3E%3Cline x1='0' x2='100%25' y1='50%25' y2='50%25' stroke='%23000' stroke-width='2.8'/%3E%3C/g%3E%3C/svg%3E");
+  --pf-rule-y: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='i' filterUnits='userSpaceOnUse' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' seed='9' result='s'/%3E%3CfeColorMatrix in='s' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -24 21.4' result='salt'/%3E%3CfeMorphology in='SourceGraphic' operator='erode' radius='1.6' result='core'/%3E%3CfeComposite in='SourceGraphic' in2='core' operator='out' result='edge'/%3E%3CfeMerge result='keep'%3E%3CfeMergeNode in='salt'/%3E%3CfeMergeNode in='edge'/%3E%3C/feMerge%3E%3CfeComposite in='SourceGraphic' in2='keep' operator='in'/%3E%3C/filter%3E%3Cg filter='url%28%23i%29'%3E%3Cline x1='50%25' x2='50%25' y1='0' y2='100%25' stroke='%23000' stroke-width='2.8'/%3E%3C/g%3E%3C/svg%3E");
+  --pf-crop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cg stroke='%23000' stroke-width='0.8' fill='none'%3E%3Csvg x='0' y='0' overflow='visible'%3E%3Cpath d='M0 14h9M14 0v9'/%3E%3C/svg%3E%3Csvg x='0' y='100%25' overflow='visible'%3E%3Cpath d='M0 -14h9M14 0v-9'/%3E%3C/svg%3E%3Csvg x='100%25' y='0' overflow='visible'%3E%3Cpath d='M0 14h-9M-14 0v9'/%3E%3C/svg%3E%3Csvg x='100%25' y='100%25' overflow='visible'%3E%3Cpath d='M0 -14h-9M-14 0v-9'/%3E%3C/svg%3E%3C/g%3E%3C/svg%3E");
+  --pf-pencil-circle: url(data:image/webp;base64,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);
+  --pf-pencil-tick: url(data:image/webp;base64,UklGRgoDAABXRUJQVlA4TP4CAAAvQ8AQEDVAbiPJkTT+O00s+lZVnn5lRUgSALCQpN6Tbdu2bdu7N+Nk27Y9tm22xkYhVXFS+AMDt40UZRmOZzq6L/SXmazz2Ogw+rQV6p8nWUzy1qbLU2eE+JDFD1FmXJ7W9GhPDxHi60D8apKkdK0IY7KtkmVKl5LdZptU+Q6Y4qcMybom8UKx0q3z1jtrYbIY6jyvAJ8yhY7rFOxZrVSI+2pUCihToGOup5NEDZpXo3rV/EoMDvat1UahateiQRWvsOQRggxmaVrVCwpxKogAiC5I06zCb/uCxX8mimMQld/L5KpKBowVZarTJVkU0SEUW5AaNWkZ1EVQBKRJ1CGHaWIpTPgUmS7kinn+agEgZEG60OSqzyroILIQXSCqEIpoIIxAgMZkcVUqhQkjEEO7r0FsEqGdASEwgyJZtyDGqAcgBGZSvY5KrgGaQbh7O0NW+JUyzxk0WTaAwfaa9TJCGDBShnY3R57SMa9eFWZnlH7YJEvnCazyR1GdeAkldOgYtYND5qtUQFXl+WDKc46HwwwFU/bLr0aTVi28vpv7DMUAjCJMiolDiBLQqB0AV42/z6CA6MJ0OVOGY4kizQBCLKru2d0A8C5AGTQ/9UyCsyxU2kM81Q6iGAy4O4fxkgCCw10S8f4R0gEYQyGqkMHKS2UIi1sOCRvxAI0giiEMXk8n3dEwtejJBPQAAMEK00UPBxAtGJvbxdTeYR+I4iioypthr7aXjrO5JRE9PkJH8EUAydZMS4N/0DkBDjh3eVqbeUEML6TZ53F5sUvJ2cNaXnsuT4XSEZxAGa6bOa9RflNw9jlE4uWpdBAjcJgWETppMMnhsjFN9l8eOkIsBioyKZJVoKxjnHJ8ATGSQABhBkTQFcTZHDYOakMIEof4PQvJti0wefwVxMiiDLFWprTfO5TFYRMI0YXVepsLIGeKhbfL9CUYhAyBSfaWRSJa7HkWyYb9FWWxWxySfcJhcorFLkoL/9NIgHECh9J/Vj6oBaH1M40FPkmQdpOa/6NU);
+  --pf-pencil-bracket-left: url(data:image/webp;base64,UklGRvYBAABXRUJQVlA4TOoBAAAvE8AKEDU4iCQ3bMqf9E5kVU9BipBz27axZ7Zd2WX+gFlmpLKdKlU6f7ZtI7Zt2/b1vQ9elYrctm3YPU5J+4lthQe/zUWNb9p1Fcleix6o0OkCuHO9rhxbVMbuj8/OYAzfxRYFnVg20GlyjZHIrWCuHVg0IP5RWe7IlCVjgEPLHsp9dAEYiUAXJxZ2accsz7YwAGAEDrkCQMCFLQv6W5Ng9AEtsNWsxVu+QvpNGaZAjFjAJH9OPIewSLRYUMAQrzF67K2DGI661st1DqldqLjSFsLsBMIXcSkhcA4/ofnuosAuAv8OKc4DH1yh+EIOec68c40SOGTL45m4FmYr7s30gBiBg+ZEzw7CSQuKCleswkRhPmNsBSbIOKg+diQyARkJ3EdIFALSH3hUDjYeWEHJVBJiMrCMUqhkxHRgCaPQLGpG4EiaZYz6wcynDqfSHq4wkITT0B0uORBDFMKXQApBS78k/wPzJFoGOrIt5QkdAz3ZriczkzgNHS1h00Mmc35hEoWMWvDLF+9UfoT9fRnnEAK7tGzGuAFdQn9GuyweP+w5c+nckQ1Lpo3q0ynhw+bx3Ip9hw7M6rBsxph+nVrU+630Ea7Bhh27tqxbMGlYjzaN/voprR24q9PaWTZnTJ9Yf3z2WqWbrH5G);
+  --pf-pencil-bracket-right: url(data:image/webp;base64,UklGRgoCAABXRUJQVlA4TP0BAAAvE8AKEFUwiiQpDP5N9wOysbBwEXIAACwkKWfbtm3btn1XPTvbtu3Ktu2zbU4ySjKz3QT0TGkBVv3L2E3dOrXa6Jfv3rh3skeeW3pNW8Q88N776ufBHTd1GLOAxRNKnJlrydNNkt1aTVrEEQd+CNoH+b654a3NhsxDODyBODCK4PRSX6C12gVP/TNs3qIlDAjBJBRveIGds0rb3WDGUJC9nkIICSWYOHxzhC55iOZFZ4UQ8htLfDJOG4xhmLkPIhQXAZVmloEImQKBxGfFwGQKFCsmY2XxwD+rWeKjQHE0M0rGD6wzhw0QSBfFWZM5qBtPIqPX7cw2/3EouVd3Vj+xCAnFG/zhC7QZy7h6C8KD4k2zjSR4BxJRBGfC2YiKOwdjTke1GhwExhlRnzmIISIw1mBzzzAEBB4DP9zAEBAi5P8PXx8BJkK6mWSub6AukZkfBx3UIup+3U2b8EiM3wetfCI1/t1BBvSfcsTeMYiITP1dIFboJQSjA/kT0ax/IAEuxtcFWsYiJdJp6Trjhvu+WYBwNe8V5QU42+2CuFL1wHPvfPVHuwlzFswad2+BynJNS0vDM2989lOrboPGTRjT7/oC5cKwbe3z1me/VLqs36BhA1odX6BcF6BObYEy5WWTvVI16NH7/HVzgZYJN6k027JS6pnTUm32y+sFdgA=);
+  --pf-pencil-stroke-a: url(data:image/webp;base64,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);
+  --pf-pencil-stroke-b: url(data:image/webp;base64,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);
+  --pf-pencil-stroke-v: url(data:image/webp;base64,UklGRl4FAABXRUJQVlA4TFEFAAAvE8A7EJXQjiTJakUd/53ODzZm9j4MGIkVrEBAhAQBAMg26mzbtm3bts62bds2aluzbZbhzBdMQP1fi/DSD59UZxh76T8crK98Eyz9REF7j8oiYGJjvVOu4RHgf1NeEWvRPFJE2nXea8oebXp1r6lNv0EDuoQnfNRr2OhPnx8J3wwaN3ka8jvhl1FTZkwP/2NMYFdzFu7VR2YhVkhmSMjeKA5XHN08BeXLP/UJF8iA4EGKlfCcEmJxvnATWkGWrJyDIKELatX6M51O6Ldsw9Z2upswvB62be46EvY+tuwcq3beMZetHi+bu7aKG3uOz727GONm3MpixOw619u2DUtOx+w20SCOOWjCyn28T8IY9YV1i5VEWt8dTFp+3xs0Y2p/39YGTsJ0Azu1vQ/IN2Npe1udiAkzjYrz2M9je8CJWlhJeWTx2FYQy4T7j7XDMoh1wtPH6rGTV9K7hYmMH+N5LAEzZhcARxLmxvpYmsJyq8XJNgNZ14fSy4T5aXl9yDxL3HPfB4W/XfxJHOAOog/wuc+P3zGv7995zo9fMW+OhuTYfoAeSz8yJV0YxLw5QM/z+/5hOhSplAwQ+oAu3xIWgNABunyNOXw0fIm52SBJeLMBoQNI4kTCPAAyx7u6iIx5uy02n2KreQBkAjYfY9WqJGYXn+fvl/OH8vebR+ZoMOpwHdXDXEJe46ARY9XyLlbGGh4njF6g33X8YZL3Barr/k+Z7PG6M6hmQXVlZJs2DKrX7VXsuV8LuTF372sxY9Xi0oVhzLvFpf8P0+P+Nxz9DHfxJ+H9cYF/F2LibOAmqDaOhLwuexe3u+wH4F/izWJmysKE9JmAg0uMZmOrZB/0Bv/E1nAjA4TMsX0TJI36V0AH8H13qR46UyDoAL5TAzpAb3ldfMqAhsUi9SVhHrjwLWGuQSdhFvg8FESVhBvPAybzMeFzw++EewtyfxNujueBfPyPSTMGfCzND6eYEqONirtlePHiFLMHtoEYk6W7gRzjqL/hXELfeE4ohegYNb0LSvQYZz0NjFjdXXQ1sBI6Gt4nHGvgJESYX+AmaAMWXBO0FrOSXBp8EihzWBqTMPYhbgkMFVFjpRFDbFXcri5eXwstCbyWypjnLdUx5xvaxMZQG1oq7k5DUELdBTkHGZsEFsW0OACCYwwxGzpi0lo6qYckorcEhLi0dAkK0W/pZhkqFHLwA6HEqTgyGWj+KLw7QqwQSAA/4MepLcQd1sI1Jqm2P0yYoX/mPgBKEq2x8sfs9/Uxj5vw0zTJ53sT0QjR8cPU9iU161fFmZk4SDYzvtOIFbzZ7UDkX3HnjZoxd5vknvBEr8vv3QS7RDm6I5zGcTP2OI5tauBkUH11z4SRF4OYPP3Dq9MwFveYJ3rnaczQl37MIz36tRo1gFlx93U5pMZ+V11nGXNSx9c72XwqqUSbPoPOc8tIJ9Zr4Csjo5BQj/5Lt9cJVfj366ULLbFh69Tr7eZ4olxzQ734HZVnQqJ7sApke88v4bG2bVtRGSSYO6rj0IpCPSGRsQrtWlArKZK7PFfR3pkqse5jck15eJ5ElWWB5iI7JqniX1VCUpKqSkmGFayKP0xHbHwC2Tkf8QbuN+XKhYejLoWBcymtNPrnVXk0LJk5IaiYXApFUMJeFAws1chsErWhX5vsSjv+8rjyP7bV0aU/TM+ni3DmxSMnyXvO1dElLh24w9nd4UZCPHL1IMB2kL36f6e4KYT3z4UMG9h9n/Iy5T/cOTmm5gnrL62UUJ9Ui6g8rfp3MquS6Y+HmaqafnvUxcUc4+m3jFw5NtzJUWXlhYwcr/p/BAA=);
+  --pf-pencil-grain: url(data:image/webp;base64,UklGRjIDAABXRUJQVlA4TCUDAAAv/8A/ECcw//M//4/YjQcAAPXaesM20kwqiFGB+aEDgR2Q/Tc1Egl9xmftv43o/wTE6pjLIXkpRF/1kD1Oevzv//9eARzKcC7LcS3KsXhIciwrcqwfehziHNtyoA6JhxaXh1QpUOfykHzocHlQ52mQAXUuD1/MocHlQZ3Lw71PyOXh6fldR314ei4PT8/vg5CmCYQPx7+hozYkN3mbtfnjA+eT8asm76UKudbUJR51+Tdha9YANAVIP1nVYv9AWXJZ/vjwfTR5l7Z3FOUJJi9fkilA4kvebxoUWMPuqz7feW01NXdraPL+3HJIsIW3CKy2fzJNR7q+VX0QYPJW28mPqgY729bxC4OsP28ADdmHhF9sm5gG21qWgAXT086W25mpeC3YxX51lHJ+3o/uDZi2hsyK/Abg5wt4bx1izpsOWzIY0E5grbRY2TeouzbIsJa0XJJfNNxrTdHPe+WypLjITIGW3JL88UVSW3lp+nPxA/xt1XnO6wLAC5KA36v1miLJ3uqyi3J5cUO7aFeHkr+4NivPc2zlheoiZ9VafZ5kF8sSXgupZcUtpsFXbMFONuuKlZsL88cXS02Tr2yajEhrOnytLewSzTnp4sxO8knmNZuf3M0xVztXLLQNY5ubXJ7WuMbOpIoLwy7Z3Kfys1sJRsJkiiTjmqlMvmUNux/SiWIPdCNndiLfSfyU2XkioZHNdCLfsiomT6y9AJTReXypYf+DZqeJpczbxh2Tx8vqNFHW7DRe1qSJujqNb1kZs7PE1vKnTRqvq7NEXZPG6+osUdek8bo6S9Q1abyuzhIfEgyTxuvqLFHXpPG6Okt8xqCYNF5XZ4m6Jo3X1VniE4Jk0ri8qKvT+AcMkkkTdXUa54tqoqzJ42X1ukY1UdbkcbooJ8rqPE43yomqJpGzxfMIusHSiZwt6gl9zjZIJlMsxHcUBbm8YBsFOVkUFGeHMCcbBcVJ8Fbk8gLAQTQqCj+CeRB0PnJ9oW/cF08n9I27en3x7YTAcU9XEPrGLaHxji5i3BDquorQN9JCZ1YXMnJ6KM0JqSOja4mMEDv2Qu5W1zM2eqgEAA==);
+}
+
+/* Inked shapes: an SVG mask drawn at the element's size, in ink colour. */
+@layer components {
+  .pf-frame, .pf-solid, .pf-pill, .pf-pill-solid { position: relative; isolation: isolate; }
+  .pf-frame::before, .pf-solid::before, .pf-pill::before, .pf-pill-solid::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--pf-colour, var(--color-pf-ink));
+    mask: var(--pf-shape) 0 0 / 100% 100% no-repeat;
+  }
+  .pf-frame { --pf-shape: var(--pf-frame); }
+  .pf-solid { --pf-shape: var(--pf-frame-solid); }
+  .pf-pill { --pf-shape: var(--pf-pill); }
+  .pf-pill-solid { --pf-shape: var(--pf-pill-solid); }
+}
+
+/* Ink-spread type, as pressed into paper. */
+@utility pf-type {
+  font-family: var(--font-pf-type);
+  color: var(--color-pf-ink);
+  text-shadow: 0 0 0.5px currentColor;
+}
+
+/* Small caps for labels and buttons. */
+@utility pf-label {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* An inked rule along the bottom edge. */
+@utility pf-rule {
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 6px;
+    pointer-events: none;
+    background: var(--color-pf-ink);
+    mask: var(--pf-rule-x) 0 0 / 100% 100% no-repeat;
+  }
+}
+
+/* Hairline crop marks outside the corners. */
+@utility pf-crop {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -14px;
+    pointer-events: none;
+    background: var(--color-pf-ink);
+    opacity: 0.75;
+    mask: var(--pf-crop) 0 0 / 100% 100% no-repeat;
+  }
+}
+
+/* The proof sheet everything is printed on. */
+@utility pf-paper {
+  background-color: var(--color-pf-paper);
+}
+
+/* Red pencil: grainy text with pressure swells. */
+@utility pf-pencil {
+  color: var(--color-pf-mark);
+  text-shadow: none;
+  mask: var(--pf-pencil-grain) 0 0 / 128px 128px repeat;
+}
+
+/* Red-pencil marks for states; the colour is --color-pf-mark. */
+@utility pf-mark-circle {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -9px -14px -7px;
+    pointer-events: none;
+    background: var(--color-pf-mark);
+    mask: var(--pf-pencil-circle) 0 0 / 100% 100% no-repeat;
+  }
+}
+
+/* An error: two quick strokes under the element. */
+@utility pf-mark-error {
+  &::after {
+    content: "";
+    position: absolute;
+    left: -2px;
+    right: -6px;
+    bottom: -13px;
+    height: 13px;
+    pointer-events: none;
+    background: var(--color-pf-mark);
+    mask: var(--pf-pencil-stroke-a) 0 0 / 100% 10px no-repeat, var(--pf-pencil-stroke-b) 5px 4px / calc(100% - 9px) 10px no-repeat;
+  }
+}
+
+/* A pencil box drawn around the control, for keyboard focus. */
+@utility pf-focus-box {
+  outline: none;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -8px -9px;
+    pointer-events: none;
+    background: var(--color-pf-mark);
+    mask:
+      var(--pf-pencil-stroke-a) 0 0 / 100% 10px no-repeat,
+      var(--pf-pencil-stroke-b) 0 100% / 100% 10px no-repeat,
+      var(--pf-pencil-stroke-v) 0 0 / 10px 100% no-repeat,
+      var(--pf-pencil-stroke-v) 100% 0 / 10px 100% no-repeat;
+  }
+}
+
+/* The chosen value, bracketed in red pencil. */
+@utility pf-mark-brackets {
+  &::before, &::after {
+    content: "";
+    display: inline-block;
+    width: 0.62em;
+    height: 1.375em;
+    flex: none;
+    background: var(--color-pf-mark);
+  }
+  &::before { margin-right: 0.25em; mask: var(--pf-pencil-bracket-left) center / 100% 100% no-repeat; }
+  &::after { margin-left: 0.25em; mask: var(--pf-pencil-bracket-right) center / 100% 100% no-repeat; }
+}
+
+/* A red-pencil tick, sized by the element. */
+@utility pf-mark-tick {
+  display: inline-block;
+  background: var(--color-pf-mark);
+  mask: var(--pf-pencil-tick) center / contain no-repeat;
+}
+
+/* Printed icons, coloured by currentColor. */
+@utility pf-icon-triangle {
+  display: inline-block;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 6h14l-7 9z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+@utility pf-icon-close {
+  display: inline-block;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 4.5l11 11M15.5 4.5l-11 11' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E") center / contain no-repeat;
+}
