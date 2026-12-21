@@ -13,7 +13,7 @@ export interface Library {
   slug: string;
   name: string;
   era: string;
-  inspirationSource: string;
+  inspirationSource?: string;
   status: LibraryStatus;
   components: readonly Component[];
 }
@@ -40,6 +40,17 @@ const LIBRARIES: readonly Library[] = [
     era: "1990s",
     inspirationSource: "https://cari.institute/aesthetics/mission-school",
     status: "signed-off",
+    components: [
+      ...SHADCN_TWELVE,
+      { name: "empty", primitiveBacked: false },
+      { name: "face", primitiveBacked: false },
+    ],
+  },
+  {
+    slug: "proof",
+    name: "Proof",
+    era: "1950s",
+    status: "mocking",
     components: [
       ...SHADCN_TWELVE,
       { name: "empty", primitiveBacked: false },
