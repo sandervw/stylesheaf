@@ -26,7 +26,7 @@ function DialogClose({ ...props }: DialogPrimitive.Close.Props) {
   return <DialogPrimitive.Close data-slot="dialog-close" {...props} />
 }
 
-/** The dark table showing behind the dialog. */
+/** The rest of the page, paled as if trimmed off. */
 function DialogOverlay({
   className,
   ...props
@@ -43,16 +43,14 @@ function DialogOverlay({
   )
 }
 
-/** The dialog's sheet; a `character` peeks over its top edge. */
+/** The dialog's sheet, held in trim lines. */
 function DialogContent({
   className,
   children,
   showCloseButton = true,
-  character,
   ...props
 }: DialogPrimitive.Popup.Props & {
   showCloseButton?: boolean
-  character?: React.ReactNode
 }) {
   return (
     <DialogPortal>
@@ -60,16 +58,11 @@ function DialogContent({
       <DialogPrimitive.Popup
         data-slot="dialog-content"
         className={classNames(
-          "pf-frame pf-crop pf-paper fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 p-6 pf-type text-base outline-none transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 sm:max-w-md",
+          "pf-frame pf-trim pf-paper fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 p-6 pf-type text-base outline-none transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 sm:max-w-md",
           className
         )}
         {...props}
       >
-        {character && (
-          <div data-slot="dialog-character" className="pointer-events-none absolute bottom-[calc(100%-0.75rem)] left-10 w-28">
-            {character}
-          </div>
-        )}
         {children}
         {showCloseButton && (
           <DialogPrimitive.Close
@@ -122,7 +115,7 @@ function DialogFooter({
     >
       {children}
       {showCloseButton && (
-        <DialogPrimitive.Close render={<Button variant="outline" />}>
+        <DialogPrimitive.Close render={<Button variant="outline" mark="stet" />}>
           Close
         </DialogPrimitive.Close>
       )}

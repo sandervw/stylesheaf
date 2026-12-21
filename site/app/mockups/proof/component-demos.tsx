@@ -36,7 +36,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "../../../../registry/proof/base-ui/empty.tsx";
-import { Face, MOODS } from "../../../../registry/proof/base-ui/face.tsx";
+import { Progress } from "../../../../registry/proof/base-ui/progress.tsx";
 import { Input } from "../../../../registry/proof/base-ui/input.tsx";
 import {
   Select,
@@ -55,8 +55,7 @@ const ROLES = [
   { label: "Visitor", value: "visitor" },
 ];
 
-const NOTE = "pf-pencil font-pf-hand text-2xl";
-const SEEDS = ["ada", "bea", "cyril", "dot", "ezra", "flo"];
+const NOTE = "pf-pencil font-pf-hand text-xl uppercase";
 
 export const COMPONENT_DEMOS: Record<string, ReactNode> = {
   button: (
@@ -67,6 +66,7 @@ export const COMPONENT_DEMOS: Record<string, ReactNode> = {
       <Button variant="ghost">Ghost</Button>
       <Button variant="destructive">Delete</Button>
       <Button disabled>Disabled</Button>
+      <Button aria-busy>Loading</Button>
     </div>
   ),
   card: (
@@ -83,11 +83,11 @@ export const COMPONENT_DEMOS: Record<string, ReactNode> = {
   ),
   input: (
     <div className="grid w-full max-w-sm gap-3">
-      <label className="grid gap-1.5 text-sm">
+      <label className="grid gap-2 pf-label text-[17px]">
         Name
         <Input placeholder="Your name" defaultValue="Ada" />
       </label>
-      <label className="grid gap-1.5 text-sm">
+      <label className="grid gap-2 pf-label text-[17px]">
         Email
         <Input aria-invalid defaultValue="ada@" />
         <span className={NOTE}>needs a full address</span>
@@ -95,13 +95,13 @@ export const COMPONENT_DEMOS: Record<string, ReactNode> = {
     </div>
   ),
   textarea: (
-    <label className="grid w-full max-w-sm gap-1.5 text-sm">
+    <label className="grid w-full max-w-sm gap-2 pf-label text-[17px]">
       Message
       <Textarea placeholder="Write a short message..." />
     </label>
   ),
   checkbox: (
-    <div className="flex flex-wrap gap-6 text-sm">
+    <div className="flex flex-wrap gap-6 pf-label text-[17px]">
       <label className="flex items-center gap-2.5">
         <Checkbox defaultChecked /> I agree to the terms
       </label>
@@ -142,10 +142,6 @@ export const COMPONENT_DEMOS: Record<string, ReactNode> = {
         <AlertTitle>Something went wrong.</AlertTitle>
         <AlertDescription>Please check your input and try again.</AlertDescription>
       </Alert>
-      <Alert variant="destructive" character={<Face seed="ezra" mood="alarmed" />}>
-        <AlertTitle>Oh no.</AlertTitle>
-        <AlertDescription>The save did not go through.</AlertDescription>
-      </Alert>
     </div>
   ),
   tabs: (
@@ -179,14 +175,14 @@ export const COMPONENT_DEMOS: Record<string, ReactNode> = {
   dialog: (
     <Dialog>
       <DialogTrigger render={<Button variant="secondary" />}>Open dialog</DialogTrigger>
-      <DialogContent character={<Face seed="cyril" pose="peek" />}>
+      <DialogContent>
         <DialogHeader>
           <DialogTitle>Confirm action?</DialogTitle>
           <DialogDescription>This will make a change.</DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
-          <DialogClose render={<Button />}>Confirm</DialogClose>
+          <DialogClose render={<Button variant="outline" mark="stet" />}>Cancel</DialogClose>
+          <DialogClose render={<Button mark="ok" />}>Confirm</DialogClose>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -194,14 +190,22 @@ export const COMPONENT_DEMOS: Record<string, ReactNode> = {
   tooltip: (
     <Tooltip>
       <TooltipTrigger render={<Button variant="outline" />}>Hover me</TooltipTrigger>
-      <TooltipContent character={<Face seed="flo" mood="smug" />}>A helpful tip.</TooltipContent>
+      <TooltipContent>A helpful tip.</TooltipContent>
     </Tooltip>
+  ),
+  progress: (
+    <div className="grid w-full max-w-md gap-5">
+      <Progress aria-label="Upload" value={60} />
+      <Progress aria-label="Checking" />
+    </div>
   ),
   empty: (
     <Empty className="w-full max-w-lg">
       <EmptyHeader>
         <EmptyMedia>
-          <Face seed="dot" />
+          <span aria-hidden className="pf-crop relative my-4 block size-14">
+            <span className="pf-mark-caret absolute bottom-2 left-1" />
+          </span>
         </EmptyMedia>
         <EmptyTitle>No homework yet</EmptyTitle>
         <EmptyDescription>Assignments you add will show up here.</EmptyDescription>
@@ -210,22 +214,5 @@ export const COMPONENT_DEMOS: Record<string, ReactNode> = {
         <Button>Add an assignment</Button>
       </EmptyContent>
     </Empty>
-  ),
-  face: (
-    <div className="grid w-full gap-6">
-      <div className="grid w-full grid-cols-6 gap-4">
-        {SEEDS.map((seed) => (
-          <Face key={seed} seed={seed} />
-        ))}
-      </div>
-      <div className="grid w-full grid-cols-5 gap-4">
-        {MOODS.map((mood) => (
-          <figure key={mood} className="grid justify-items-center gap-1">
-            <Face seed="bea" mood={mood} />
-            <figcaption className={NOTE}>{mood}</figcaption>
-          </figure>
-        ))}
-      </div>
-    </div>
   ),
 };
