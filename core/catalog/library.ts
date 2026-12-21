@@ -50,7 +50,7 @@ const LIBRARIES: readonly Library[] = [
     slug: "proof",
     name: "Proof",
     era: "1950s",
-    status: "mocking",
+    status: "signed-off",
     components: [
       ...SHADCN_TWELVE,
       { name: "empty", primitiveBacked: false },
