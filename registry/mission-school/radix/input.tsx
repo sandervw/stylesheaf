@@ -8,7 +8,7 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
     <span
       data-slot="input-paper"
       className={classNames(
-        "ms-scrap ms-paper-page [--ms-depth:11px] [--ms-lift:2px] relative flex h-11 w-full min-w-0 font-ms-type text-base text-ms-ink has-[:focus-visible]:ms-mark-line has-[[aria-invalid=true]]:ms-mark-error has-disabled:opacity-50",
+        "ms-scrap ms-paper-page [--ms-depth:4px] relative flex h-11 w-full min-w-0 font-ms-type text-base text-ms-ink has-[:focus-visible]:ms-mark-line has-[[aria-invalid=true]]:ms-mark-error has-disabled:opacity-50",
         className
       )}
     >

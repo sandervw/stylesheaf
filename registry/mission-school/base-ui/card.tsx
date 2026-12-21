@@ -13,7 +13,7 @@ function Card({
       data-slot="card"
       data-size={size}
       className={classNames(
-        "group/card ms-scrap ms-paper-bone relative [--ms-depth:16px] flex flex-col gap-(--card-spacing) py-(--card-spacing) font-ms-type text-base text-ms-ink [--card-spacing:--spacing(5)] data-[size=sm]:[--card-spacing:--spacing(3)]",
+        "group/card ms-scrap ms-paper-bone relative [--ms-depth:10px] flex flex-col gap-(--card-spacing) py-(--card-spacing) font-ms-type text-base text-ms-ink [--card-spacing:--spacing(5)] data-[size=sm]:[--card-spacing:--spacing(3)]",
         className
       )}
       {...props}

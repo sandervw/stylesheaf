@@ -10,7 +10,7 @@ const SEEDS = Array.from({ length: 16 }, (_, step) => `person-${step}`);
 export default function Faces() {
   return (
     <main className="ms-table min-h-screen p-8 font-ms-type text-ms-ink">
-      <div className="ms-scrap ms-paper-bone grid max-w-5xl gap-8 p-10 [--ms-depth:24px]" data-faces>
+      <div className="ms-scrap ms-paper-bone grid max-w-5xl gap-8 p-10 [--ms-depth:12px]" data-faces>
         <section aria-label="Seeds" className="grid grid-cols-8 gap-x-4 gap-y-6">
           {SEEDS.map((seed) => (
             <Face key={seed} seed={seed} className="w-full" />

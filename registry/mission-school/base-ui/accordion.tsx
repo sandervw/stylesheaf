@@ -20,7 +20,7 @@ function AccordionItem({ className, ...props }: AccordionPrimitive.Item.Props) {
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
-      className={classNames("ms-scrap ms-paper-kraft relative [--ms-depth:12px] even:ms-tear-2", className)}
+      className={classNames("ms-scrap ms-paper-kraft relative [--ms-depth:8px] even:ms-tear-2", className)}
       {...props}
     />
   )

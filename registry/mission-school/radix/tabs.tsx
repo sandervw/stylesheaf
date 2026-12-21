@@ -31,7 +31,7 @@ const tabsListVariants = cva(
   {
     variants: {
       variant: {
-        default: "ms-scrap ms-paper-page ms-tear-2 [--ms-depth:10px] px-4 py-2",
+        default: "ms-scrap ms-paper-page ms-tear-2 [--ms-depth:5px] px-4 py-2",
         line: "px-1 py-1",
       },
     },

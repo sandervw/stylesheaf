@@ -16,8 +16,8 @@ In `scripts/`, run with `python` after `python -m pip install --require-hashes -
 - `generate.py <round> [id ...]`: makes each image in `<round>/prompts.json`, shaped `{"frame": "sheet" or "page", "library": "<name>", "images": [{"id", "style"}]}`. `sheet` is all twelve components on one page; `page` is a full showcase page (`frames.json`).
 - `sheet.py <layout.json> <out.jpg> docs/inspiration/<library>`: a comparison sheet; the layout maps each group to `{"refs": ["01", ...], "images": ["<path>", ...]}`, paths relative to the layout.
 - `judge.py <image> ...`: the blind benchmark below.
-- `paper_kit.py <kit folder>`: prints Mission School's paper tiles as theme custom properties, from `texture.jpg` and `strips.jpg`.
-- `pencil_kit.py <prefix> [colour] [stroke width] [preview folder]`: prints red-pencil marks and a text grain as custom properties, drawn with pressure and paper tooth. Mission School uses the default width, Proof 2.9.
+- `paper_kit.py <kit folder>`: prints Mission School's torn edges, top rim, shadow shapes, and paper grain as theme custom properties, from `texture.jpg` and `strips.jpg`.
+- `pencil_kit.py <prefix> [colour] [stroke width] [lightest pressure] [preview folder]`: prints red-pencil marks and a text grain as custom properties, drawn with pressure and paper tooth. Both libraries use width 2.9; Mission School's lightest pressure is 0.75, Proof's the default.
 - `press_kit.py <prefix>`: prints Proof's frames, pills, rules, crop marks, focus marks, and ink textures as masks.
 - `kit_splice.py <theme.css> <kit.css>`: replaces the theme's generated `:root` block with fresh kit output.
 - `close_match.py <image> <left,top,width,height> <screenshot> <out.jpg> [plain patch]`: scores a coded study against its crop and saves the pair; with a plain patch box, it also prints fine and coarse grain strength.
@@ -38,21 +38,28 @@ In `scripts/`, run with `python` after `python -m pip install --require-hashes -
 10. **Pick.** The CEO decides. Save the chosen set to `docs/mockups/<library>/` as JPEG, with a `README.md` naming the direction, its elements, and each file. A runner-up the CEO loves can become a library issue of its own. Check off the CEO to-do and close the issue.
 11. **Code it.** Build the theme, the twelve components, and the coded mock-up page on the library's branch. Only CSS, inline SVG, fonts, and images embedded in the theme carry the look. Compare full-page screenshots beside the chosen images and fix what differs.
     - Give each effect a per-component size.
-    - Keep the theme's embedded images within a size budget the CEO knows; Mission School's is about 200KB.
+    - Keep the theme's embedded images within a size budget the CEO knows; Mission School's is about 70KB.
     - Stop the `site` preview before `pnpm build`; afterwards clear `site/.next` and restart it.
-12. **Close match.** Before the CEO sees the code, match one crop of a chosen image closely, then carry what it teaches to every component.
-    - Pick a crop of about 500 pixels holding several components. Reproduce it at its pixel size on a noindex `/mockups/<library>/study` page, inside a `data-study` element.
+12. **Agent recreation.** Before tuning the library, have agents recreate the chosen image as closely as they can.
+    - Pick crops of about 500 pixels that hold several components. Use one agent for a plain look. For a material look, run two at once, each in its own scratch folder: one on surface, edges, and shadows, one on type, ink, and marks.
+    - Tell each agent it may use any layout, CSS, or SVG and need not use our components. Forbid canvas, copied pixels, and changes to the repo.
+    - Give each agent the crops, the source photos, the screenshot and scoring scripts, the current library's score, and the flat-colour score. Score by mean RGB difference: under 10 is the target, under 5 is good, under 2 is best.
+    - Ask for two things: the scored replica, and a `recipe.html` that gets the look with reusable CSS only, on live text at any size.
+    - Ask for measurements as tables: colours, grain strength by detail size, shadow darkness by distance, ink edge profile, stroke widths, tear depth by element size. Ask also for what failed, what is not reusable, and what was not checked.
+    - Re-render and re-score every page yourself, search it for canvas and copied images, and look at the recipe beside the image.
+    - Port the measured values into the kit scripts and theme. Leave out traced outlines, per-letter nudges, and hand-placed lines.
+13. **Close match.** Match one crop with the library's own components, then carry what it teaches to every component.
+    - Reproduce one of the agents' crops at its pixel size on a noindex `/mockups/<library>/study` page, inside a `data-study` element, with the scraps or lines around it. Align the layout first, then record the score to improve on.
     - Score blank paper against the crop first, as the baseline to beat.
-    - Have an agent rebuild the crop in free-form HTML, with no canvas and no copied pixels. Re-render and re-score its page yourself.
-    - Take its measured font, weight, tracking, line width, and colours into the theme. Leave out per-letter nudges and tilted lines.
     - Material looks come from photos: generate plain source photos with `generate.py`, save them in `docs/mockups/<library>/<kit>/`, and turn them into tiles with a script like `paper_kit.py`. The tiles ship inside the theme as data URIs.
-    - Make texture tiles at least 768px, built from mirrored copies that keep the material's grain direction.
+    - Make one 512px grain tile at the photo's own scale, with folds removed. Layer it at four unrelated sizes with `soft-light`, under a paper-colour layer in `color` blend.
+    - Measure the shadow's darkness by distance from the edge, and the ink's edge profile, before adding blur or glow.
     - Run `screens.mjs` on the study page with `[data-study]` as the region, then `close_match.py` on `screen-1.png`. Score each region at small shifts too: a large drop means misplaced, a small one means the wrong font, weight, or colour.
     - Keep each version's study screenshot. Compare grain strength with `close_match.py`, using the version the CEO liked as the image, before calling a change better.
     - Draw hand marks with `pencil_kit.py`, each at the size it renders.
     - Keep inked lines as clean vectors; displacement filters leave one-pixel jogs.
-    - Run `screens.mjs` and `edge_scan.py` on the coded page, and zoom in on every edge it lists. A box-edge hairline on a masked layer needs a 1px `clip-path` inset. Never put `filter` or `translate` on a masked layer.
-13. **Reactions.** Give each interaction idea one job. Show the CEO an image of each before coding.
+    - Run `screens.mjs` and `edge_scan.py` on the coded page, and zoom in on every edge it lists. A box-edge hairline on a masked layer needs a 1px `clip-path` inset. Never put `filter` or `translate` on a masked layer; cast shadows from a second, unmasked shape behind it.
+14. **Reactions.** Give each interaction idea one job. Show the CEO an image of each before coding.
     - Match those images like the main crop. For random texture, compare coverage and speck size.
     - Capture frames of every state with real mouse and keyboard input, and check that labels stay readable mid-animation.
-14. **Coded review.** Start the `site` dev server with `preview_start` and open `/mockups/<library>` in the browser pane for the CEO, with the side-by-side sheet. Tune on their notes in the running server until they sign off. Then open the PR.
+15. **Coded review.** Start the `site` dev server with `preview_start` and open `/mockups/<library>` in the browser pane for the CEO, with the side-by-side sheet. Tune on their notes in the running server until they sign off. Then open the PR.
