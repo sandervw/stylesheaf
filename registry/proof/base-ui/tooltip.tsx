@@ -1,6 +1,5 @@
 "use client"
 
-import type * as React from "react"
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
 
 import { cn as classNames } from "@/lib/utils"

@@ -79,4 +79,4 @@ Before showing the CEO any new or changed page:
 14. **Reactions.** Give each interaction idea one job. Show the CEO an image of each before coding.
     - Match those images like the main crop. For random texture, compare coverage and speck size.
     - Capture frames of every state with real mouse and keyboard input, and check that labels stay readable mid-animation.
-15. **Coded review.** Start the `site` dev server with `preview_start` and open `/mockups/<library>` in the browser pane for the CEO, with the side-by-side sheet. Tune on their notes in the running server until they sign off. Then open the PR.
+15. **Coded review.** Start the `site` dev server with `preview_start` and open `/mockups/<library>` in the browser pane for the CEO, with the side-by-side sheet. Tune on their notes in the running server until they sign off. Then open the PR. Check the differences in its failed CI run's `look-lock` artifact, then commit that artifact's `tests/look/signed-off/`.

@@ -1,5 +1,9 @@
 /* Mission School: torn paper scraps on a dark table, marked up in red pencil. */
 
+@import "@fontsource/courier-prime/400.css";
+@import "@fontsource/courier-prime/700.css";
+@import "@fontsource/caveat/600.css";
+
 @theme {
   --color-ms-table: #262528;
   --color-ms-bone: #d6c8be;

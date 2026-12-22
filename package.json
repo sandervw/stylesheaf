@@ -9,11 +9,11 @@
     "dev": "pnpm --dir site dev",
     "build": "pnpm build:registry && pnpm --dir site build",
     "build:registry": "node scripts/write-manifests.ts && shadcn build .registry/base-ui.json --output site/public/r/base-ui && shadcn build .registry/radix.json --output site/public/r/radix",
-    "preview": "wrangler dev --port 8787",
+    "preview": "wrangler dev --port 8787 --infer-origin-from-routes=false",
     "check:architecture": "depcruise core registry site scripts worker tests --config .dependency-cruiser.cjs",
     "check:types": "tsc --noEmit",
     "test:blackbox": "playwright test --config tests/blackbox/playwright.config.ts",
-    "test:look": "playwright test --config tests/look/playwright.config.ts --pass-with-no-tests"
+    "test:look": "playwright test --config tests/look/playwright.config.ts"
   },
   "devDependencies": {
     "@lhci/cli": "0.18.0",
@@ -21,6 +21,7 @@
     "@types/node": "26.6.12",
     "dependency-cruiser": "18.9.1",
     "eslint": "10.17.0",
+    "postcss": "8.5.35",
     "shadcn": "4.24.1",
     "typescript": "6.0.3",
     "typescript-eslint": "8.76.0",

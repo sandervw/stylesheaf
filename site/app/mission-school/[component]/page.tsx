@@ -21,7 +21,7 @@ export { everyComponent as generateStaticParams, metadataAt as generateMetadata 
 
 /** One component: live preview, install command, and props per base. */
 export default async function ComponentPage(address: ComponentAddress) {
-  const { name, title, description, command, variants } = await contentAt(address);
+  const { name, title, description, commands, variants } = await contentAt(address);
   return (
     <>
       <header className={`${SHEET} grid gap-6`}>
@@ -31,7 +31,11 @@ export default async function ComponentPage(address: ComponentAddress) {
             <InlineCode text={description} />
           </p>
         </div>
-        <InstallCommand command={command} />
+        <div className="grid gap-5">
+          {commands.map((install) => (
+            <InstallCommand key={install.baseName} {...install} />
+          ))}
+        </div>
       </header>
       <section aria-label="Preview" className="ms-scrap ms-paper-bone ms-tear-2 relative grid min-h-64 min-w-0 place-items-center p-7 md:p-12 [--ms-depth:14px]">
         {COMPONENT_DEMOS[name]}

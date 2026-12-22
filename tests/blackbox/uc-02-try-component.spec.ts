@@ -28,9 +28,10 @@ test("UC-02 Try a component", async ({ page, context }) => {
   // The copy control puts the exact install command shown on the clipboard.
   await page.goto("/mission-school/button");
   await expect(props.getByRole("rowheader", { name: "variant", exact: true })).toBeVisible();
-  const command = page.getByRole("main").getByText(/shadcn.* add /);
-  await expect(command).toHaveText(/@stylesheaf\/mission-school-button$/);
+  await expect(page.getByRole("group", { name: "Radix" }).getByText(/shadcn.* add .*mission-school-button/)).toBeVisible();
+  const install = page.getByRole("group", { name: "Base UI" });
+  const command = install.getByText(/shadcn.* add .*mission-school-button/);
   const shown = await command.innerText();
-  await page.getByRole("main").getByRole("button", { name: "Copy" }).click();
+  await install.getByRole("button", { name: "Copy" }).click();
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(shown);
 });

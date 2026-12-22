@@ -26,6 +26,7 @@ test-results/
 playwright-report/
 .lighthouseci/
 *.tsbuildinfo
+tests/fixtures/*/dist/
 
 # Reference images from inspiration sources: local only, never published
 docs/inspiration/

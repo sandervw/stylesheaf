@@ -28,13 +28,11 @@ function SelectGroup({
 
 /** The chosen option's label in the trigger. */
 function SelectValue({
-  className,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Value>) {
   return (
     <SelectPrimitive.Value
       data-slot="select-value"
-      className={classNames("not-in-data-placeholder:pf-mark-brackets", className)}
       {...props}
     />
   )
@@ -54,7 +52,7 @@ function SelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       className={classNames(
-        "pf-frame relative flex w-fit min-w-40 cursor-pointer items-center justify-between gap-3 px-3 pf-type text-base whitespace-nowrap select-none focus-visible:pf-aim disabled:cursor-not-allowed disabled:pf-tint aria-invalid:pf-mark-error data-placeholder:text-pf-grey data-[size=default]:h-11 data-[size=sm]:h-8 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "pf-frame relative flex w-fit min-w-40 cursor-pointer items-center justify-between gap-3 px-3 pf-type text-base whitespace-nowrap select-none focus-visible:pf-aim disabled:cursor-not-allowed disabled:pf-tint aria-invalid:pf-mark-error data-placeholder:text-pf-grey data-[size=default]:h-11 data-[size=sm]:h-8 not-data-placeholder:*:data-[slot=select-value]:pf-mark-brackets *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}

@@ -200,6 +200,9 @@ importers:
       eslint:
         specifier: 10.17.0
         version: 10.17.0(jiti@2.7.0)(supports-color@10.2.2)
+      postcss:
+        specifier: 8.5.35
+        version: 8.5.35
       shadcn:
         specifier: 4.24.1
         version: 4.24.1(supports-color@10.2.2)
@@ -218,6 +221,18 @@ importers:
       '@base-ui/react':
         specifier: 1.10.0
         version: 1.10.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@fontsource-variable/literata':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource/caveat':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource/courier-prime':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource/kalam':
+        specifier: 5.3.1
+        version: 5.3.1
       class-variance-authority:
         specifier: 0.7.1
         version: 0.7.1
@@ -246,18 +261,6 @@ importers:
 
   site:
     dependencies:
-      '@fontsource-variable/literata':
-        specifier: 5.3.1
-        version: 5.3.1
-      '@fontsource/caveat':
-        specifier: 5.3.1
-        version: 5.3.1
-      '@fontsource/courier-prime':
-        specifier: 5.3.1
-        version: 5.3.1
-      '@fontsource/kalam':
-        specifier: 5.3.1
-        version: 5.3.1
       clsx:
         specifier: 2.1.1
         version: 2.1.1

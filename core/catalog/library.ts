@@ -2,6 +2,9 @@ export type Base = "base-ui" | "radix";
 
 export const BASES: readonly Base[] = ["base-ui", "radix"];
 
+/** Each base as its own project spells it. */
+export const BASE_NAMES: Record<Base, string> = { "base-ui": "Base UI", radix: "Radix" };
+
 export type LibraryStatus = "mocking" | "signed-off" | "live";
 
 export interface Component {
@@ -99,9 +102,4 @@ export function componentTitle(component: Component): string {
 /** The bases a component has its own source for. */
 export function basesOf(component: Component): readonly Base[] {
   return component.primitiveBacked ? BASES : ["base-ui"];
-}
-
-/** The shadcn command that adds a component to a project. */
-export function installCommand(library: Library, component: Component): string {
-  return `npx shadcn@latest add @stylesheaf/${library.slug}-${component.name}`;
 }

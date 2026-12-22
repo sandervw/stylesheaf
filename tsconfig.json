@@ -13,5 +13,6 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["core", "scripts", "worker", "tests"]
+  "include": ["core", "scripts", "worker", "tests"],
+  "exclude": ["tests/fixtures"]
 }
