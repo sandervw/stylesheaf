@@ -6,9 +6,9 @@ import type { Part, Property } from "../../lib/component-parts.ts";
 const BASE_NAMES: Record<Base, string> = { "base-ui": "Base UI", radix: "Radix" };
 const CELL = "border-b border-ms-ink/25 py-3 pr-5 align-top";
 
-/** Text with its backticked words set as code, and links as words. */
+/** Text with backticked words as code, and links and keys as words. */
 export function InlineCode({ text }: { text: string }) {
-  const pieces = text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").split("`");
+  const pieces = text.replace(/\[([^\]]+)\]\([^)]+\)|<\/?kbd>/g, "$1").split("`");
   return pieces.map((piece, place) => (place % 2 === 1 ? <code key={place} className="font-bold">{piece}</code> : piece));
 }
 

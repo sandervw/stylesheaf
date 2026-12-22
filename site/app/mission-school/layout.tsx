@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import "../mockups/mission-school/library.css";
+import { GITHUB_URL } from "../../lib/layout.shared.tsx";
 import { ComponentList } from "./component-list.tsx";
 import { SearchSlip } from "./search-slip.tsx";
 
@@ -13,7 +14,7 @@ function NavBar() {
       <a href="/install" className="ms-focus relative hover:underline">
         Install
       </a>
-      <a href="https://github.com/sandervw/stylesheaf" className="ms-focus relative hover:underline">
+      <a href={GITHUB_URL} className="ms-focus relative hover:underline">
         GitHub
       </a>
       <SearchSlip />

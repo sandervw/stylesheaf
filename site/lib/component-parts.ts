@@ -23,6 +23,10 @@ const REGISTRY_FOLDER = path.join(SITE_FOLDER, "..", "registry");
 const ELEMENT_TYPES = /\/(@types\/react|typescript\/lib)\//;
 /** Props every part takes, named once on the page instead. */
 const COMMON_PROPS = ["className", "style"];
+/** Doc tags naming a default: Base UI's, then Radix's. */
+const DEFAULT_TAGS = ["default", "defaultValue"];
+/** One function type in needless parentheses, never a union of several. */
+const WRAPPED_FUNCTION = /^\(((?:(?!\) \| \().)*=> \w+)\)$/;
 
 const programs = new Map<string, typescript.Program>();
 
@@ -64,7 +68,7 @@ function typeText(checker: typescript.TypeChecker, property: typescript.Symbol, 
   return (isReadable ? onlyText : checker.typeToString(type, place, typescript.TypeFormatFlags.NoTruncation))
     .replace(/\s+/g, " ")
     .replace(/ \| undefined$/, "")
-    .replace(/^\((.*=> \w+)\)$/, "$1");
+    .replace(WRAPPED_FUNCTION, "$1");
 }
 
 /** Whether a prop is the component's own, not one every element takes. */
@@ -86,7 +90,7 @@ function partOf(checker: typescript.TypeChecker, exported: typescript.Symbol, so
     name: symbol.name,
     description: typescript.displayPartsToString(symbol.getDocumentationComment(checker)),
     props: props.filter(isOwnProperty).map((property) => {
-      const documented = property.getJsDocTags(checker).find((tag) => tag.name === "default");
+      const documented = property.getJsDocTags(checker).find((tag) => DEFAULT_TAGS.includes(tag.name));
       return {
         name: property.name,
         type: typeText(checker, property, source),
