@@ -35,7 +35,7 @@ function ImageMockups() {
       <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {IMAGE_MOCKUPS.map(({ image, caption }) => (
           <figure key={caption} className="ms-scrap ms-paper-bone relative grid gap-2 p-3">
-            <a href={image.src}>
+            <a href={image.src} className="block ms-focus">
               <img src={image.src} width={image.width} height={image.height} alt={caption} loading="lazy" className="h-72 w-full object-cover object-top" />
             </a>
             <figcaption className="text-sm font-bold">{caption}</figcaption>
@@ -51,9 +51,9 @@ function NavBar() {
   return (
     <nav className="ms-scrap ms-paper-bone relative flex flex-wrap items-center gap-6 px-5 py-4 [--ms-depth:8px]">
       <span className="text-xl font-bold">{library.name}</span>
-      <a href="#components">Docs</a>
-      <a href="#components">Components</a>
-      <a href="https://github.com/sandervw/stylesheaf">GitHub</a>
+      <a href="#components" className="ms-focus hover:ms-mark-underline">Docs</a>
+      <a href="#components" className="ms-focus hover:ms-mark-underline">Components</a>
+      <a href="https://github.com/sandervw/stylesheaf" className="ms-focus hover:ms-mark-underline">GitHub</a>
       <Input aria-label="Search" placeholder="Search..." className="ml-auto w-48" />
     </nav>
   );
@@ -85,7 +85,7 @@ function SideBar() {
       <ul className="grid gap-1.5 text-sm">
         {library.components.map((component) => (
           <li key={component.name}>
-            <a href={`#${component.name}`}>{componentTitle(component)}</a>
+            <a href={`#${component.name}`} className="ms-focus hover:ms-mark-underline">{componentTitle(component)}</a>
           </li>
         ))}
       </ul>

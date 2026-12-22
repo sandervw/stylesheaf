@@ -142,7 +142,7 @@ export const COMPONENT_DEMOS: Record<string, ReactNode> = {
       </Alert>
       <Alert variant="destructive">
         <AlertTitle>Something went wrong.</AlertTitle>
-        <AlertDescription>Please check your input and try again.</AlertDescription>
+        <AlertDescription>Please check your input and <a href="#alert">try again</a>.</AlertDescription>
       </Alert>
       <Alert variant="destructive" character={<Face seed="ezra" mood="alarmed" />}>
         <AlertTitle>Oh no.</AlertTitle>

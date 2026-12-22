@@ -19,7 +19,7 @@ const LIST_LOOK: ComponentListLook = {
 function NavBar() {
   return (
     <nav aria-label="Site" className="ms-scrap ms-paper-bone relative flex flex-wrap items-center gap-x-6 gap-y-3 px-6 py-4 [--ms-depth:8px]">
-      <a href="/" className="ms-focus relative font-ms-hand text-3xl leading-none">
+      <a href="/" className="ms-focus relative font-ms-hand text-3xl leading-none hover:ms-mark-underline">
         Stylesheaf
       </a>
       <a href="/install" className="ms-focus relative hover:ms-mark-underline">

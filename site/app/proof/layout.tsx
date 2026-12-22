@@ -13,8 +13,8 @@ const NAV_LINK = "pf-label relative text-[17px] hover:pf-mark-underline focus-vi
 /** A numbered list; the open page's component is circled in pencil. */
 const LIST_LOOK: ComponentListLook = {
   frame: "pf-frame relative h-fit p-5 max-md:order-last",
-  home: "pf-label pf-rule relative mb-5 block pb-3 text-xl focus-visible:pf-aim",
-  list: "grid gap-3.5 text-[17px] pf-label [counter-reset:place] max-md:grid-cols-2 *:gap-3 *:[counter-increment:place] *:before:w-[1.7em] *:before:content-[counter(place,decimal-leading-zero)_'.']",
+  home: "pf-label relative text-xl hover:pf-mark-underline focus-visible:pf-aim",
+  list: "mt-3 grid gap-3.5 border-t-2 border-pf-ink pt-5 text-[17px] pf-label [counter-reset:place] max-md:grid-cols-2 *:gap-3 *:[counter-increment:place] *:before:w-[1.7em] *:before:content-[counter(place,decimal-leading-zero)_'.']",
   link: "relative hover:pf-mark-underline focus-visible:pf-aim aria-[current=page]:pf-mark-circle",
 };
 
@@ -25,7 +25,7 @@ export const metadata: Metadata = library.status === "live" ? {} : { robots: { i
 function NavBar() {
   return (
     <nav aria-label="Site" className="pf-frame flex flex-wrap items-center gap-x-6 gap-y-3 px-5 py-3">
-      <a href="/" className="border-pf-ink text-4xl font-[800] tracking-tight focus-visible:pf-aim sm:border-r-2 sm:pr-6">
+      <a href="/" className="border-pf-ink text-4xl font-[800] tracking-tight hover:pf-mark-underline focus-visible:pf-aim sm:border-r-2 sm:pr-6">
         Stylesheaf
       </a>
       <a href="/install" className={NAV_LINK}>

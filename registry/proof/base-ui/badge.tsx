@@ -14,7 +14,7 @@ const badgeVariants = cva(
         destructive: "text-pf-mark",
         outline: "",
         ghost: "before:hidden",
-        link: "underline underline-offset-4 before:hidden",
+        link: "before:hidden pf-mark-underline [--pf-underline-place:calc(50%+0.7em)]",
       },
     },
     defaultVariants: {

@@ -30,7 +30,7 @@ function ImageMockups() {
       <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {IMAGE_MOCKUPS.map(({ image, caption }) => (
           <figure key={caption} className="pf-frame grid gap-2 p-3">
-            <a href={image.src}>
+            <a href={image.src} className="block focus-visible:pf-aim">
               <img src={image.src} width={image.width} height={image.height} alt={caption} loading="lazy" className="h-72 w-full object-cover object-top" />
             </a>
             <figcaption className="pf-label text-xs">{caption}</figcaption>
@@ -46,9 +46,9 @@ function NavBar() {
   return (
     <nav className="pf-frame flex flex-wrap items-center gap-6 px-5 py-3">
       <span className="border-r-2 border-pf-ink pr-6 text-4xl font-[800] tracking-tight">{library.name}</span>
-      <a className="pf-label text-[17px]" href="#components">Docs</a>
-      <a className="pf-label text-[17px]" href="#components">Components</a>
-      <a className="pf-label text-[17px]" href="https://github.com/sandervw/stylesheaf">GitHub</a>
+      <a className="pf-label text-[17px] focus-visible:pf-aim hover:pf-mark-underline" href="#components">Docs</a>
+      <a className="pf-label text-[17px] focus-visible:pf-aim hover:pf-mark-underline" href="#components">Components</a>
+      <a className="pf-label text-[17px] focus-visible:pf-aim hover:pf-mark-underline" href="https://github.com/sandervw/stylesheaf">GitHub</a>
       <Input aria-label="Search" placeholder="Search..." className="ml-auto h-9 w-52" />
     </nav>
   );
@@ -84,7 +84,7 @@ function SideBar() {
       <ol className="grid gap-3.5 text-[17px]">
         {library.components.map((component, place) => (
           <li key={component.name} className="pf-label">
-            <a href={`#${component.name}`}>
+            <a href={`#${component.name}`} className="focus-visible:pf-aim hover:pf-mark-underline">
               {String(place + 1).padStart(2, "0")}. {componentTitle(component)}
             </a>
           </li>
