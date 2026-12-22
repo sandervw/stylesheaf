@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "../mockups/proof/library.css";
-import { libraryBySlug } from "../../../core/catalog/index.ts";
+import { isLive, libraryBySlug } from "../../../core/catalog/index.ts";
 import { ComponentList, type ComponentListLook } from "../../components/component-list.tsx";
 import { GITHUB_URL } from "../../lib/layout.shared.tsx";
 import { ColourBar, Registration } from "./printer-marks.tsx";
@@ -19,7 +19,7 @@ const LIST_LOOK: ComponentListLook = {
 };
 
 /** Search engines stay out until the library is live. */
-export const metadata: Metadata = library.status === "live" ? {} : { robots: { index: false, follow: false } };
+export const metadata: Metadata = isLive(library) ? {} : { robots: { index: false, follow: false } };
 
 /** The inked bar across the top. */
 function NavBar() {
