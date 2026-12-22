@@ -73,7 +73,7 @@ function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
     <p
       data-slot="empty-description"
       className={classNames(
-        "text-ms-soft [&>a]:ms-mark-underline",
+        "text-ms-soft [&>a]:ms-mark-underline [&>a]:ms-focus",
         className
       )}
       {...props}

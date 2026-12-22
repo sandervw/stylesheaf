@@ -7,3 +7,9 @@
 @source '../../../../registry/proof';
 @source '.';
 @source '../slice-sheet.tsx';
+@source '../../proof';
+
+/* The sheet also shows behind the scrollbar's strip. */
+:is(html, body):has(.pf-paper) {
+  background: var(--color-pf-paper);
+}

@@ -143,7 +143,7 @@ function DialogDescription({
     <DialogPrimitive.Description
       data-slot="dialog-description"
       className={classNames(
-        "text-base text-pf-soft *:[a]:underline *:[a]:underline-offset-3",
+        "text-base text-pf-soft *:[a]:pf-mark-underline *:[a]:[--pf-aim-size:8px] *:[a]:focus-visible:pf-aim",
         className
       )}
       {...props}

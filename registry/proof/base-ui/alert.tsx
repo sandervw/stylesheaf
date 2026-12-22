@@ -42,7 +42,7 @@ function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="alert-title"
       className={classNames(
-        "pf-label relative w-fit text-[17px] group-has-[>svg]/alert:col-start-2 group-data-[variant=destructive]/alert:pf-mark-error [&_a]:underline [&_a]:underline-offset-3",
+        "pf-label relative w-fit text-[17px] group-has-[>svg]/alert:col-start-2 group-data-[variant=destructive]/alert:pf-mark-error [&_a]:pf-mark-underline [&_a]:[--pf-aim-size:8px] [&_a]:focus-visible:pf-aim",
         className
       )}
       {...props}
@@ -59,7 +59,7 @@ function AlertDescription({
     <div
       data-slot="alert-description"
       className={classNames(
-        "text-base text-balance text-pf-soft group-has-[>svg]/alert:col-start-2 group-data-[variant=destructive]/alert:mt-2 md:text-pretty [&_a]:underline [&_a]:underline-offset-3 [&_p:not(:last-child)]:mb-4",
+        "text-base text-balance text-pf-soft group-has-[>svg]/alert:col-start-2 group-data-[variant=destructive]/alert:mt-2 md:text-pretty [&_a]:pf-mark-underline [&_a]:[--pf-aim-size:8px] [&_a]:focus-visible:pf-aim [&_p:not(:last-child)]:mb-4",
         className
       )}
       {...props}

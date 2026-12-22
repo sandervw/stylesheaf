@@ -6,6 +6,7 @@ export {
   basesOf,
   componentTitle,
   installCommand,
+  isLive,
   libraryBySlug,
   liveLibraries,
   signedOffLibraries,

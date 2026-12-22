@@ -17,7 +17,7 @@ const buttonVariants = cva(
         outline: "pf-frame pf-ink-roll",
         ghost: UNFRAMED,
         destructive: "pf-frame pf-mark-dele",
-        link: `${UNFRAMED} underline decoration-2 underline-offset-4`,
+        link: `${UNFRAMED} pf-mark-underline [--pf-underline-place:calc(50%+0.7em)]`,
       },
       size: {
         default: "h-11 px-7 text-[17px]",

@@ -13,13 +13,13 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 - Mission School is signed off: theme, twelve components, and the noindex pages `/mockups/mission-school` and `/mockups/mission-school/study` are live. Its torn edges, shadows, and grain come from `paper_kit.py` in the `mockups` skill, reading `docs/mockups/mission-school/paper-kit/`.
 - Mission School's faces add-on is signed off: `face`, `empty`, and a `character` slot on Alert, Tooltip, and Dialog; sheet at `/mockups/mission-school/faces`.
 - Proof (#21) is signed off: theme, fourteen components with print-shop reactions, and noindex pages under `/mockups/proof`. Its ink masks come from `press_kit.py`; both libraries' red-pencil marks come from `pencil_kit.py`.
-- The showcase site has the home page's slices, Mission School's library and component pages, and search. Mission School is `live` in the catalog; its install commands need #5.
+- The showcase site has the home page's slices, Mission School's library and component pages, and search. Mission School is `live` in the catalog; its install commands need #5. Proof's library and component pages are at `/proof`, unlisted and closed to search engines until it is `live`.
 - Backlog: MVP issues #5 and #6 (`mvp`); enhancements #7 to #12; one issue per remaining library, #14 to #18 and Proof #21.
 - Reference images are local only, in `docs/inspiration/<library>/` (gitignored).
 
 ## Next
 
-1. #5 Install from the registry and the look lock, then #6 Launch Mission School. Build Proof's library and component pages; it goes live with them, which closes #21.
+1. #5 Install from the registry and the look lock, then #6 Launch Mission School. Proof goes live with them: set its catalog status to `live`, which closes #21.
 
 ## Parked
 

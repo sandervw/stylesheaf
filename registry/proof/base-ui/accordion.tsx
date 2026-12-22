@@ -67,7 +67,7 @@ function AccordionContent({
     >
       <div
         className={classNames(
-          "px-4 pb-3 pl-10 [&_a]:underline [&_a]:underline-offset-3 [&_p:not(:last-child)]:mb-4",
+          "px-4 pb-3 pl-10 [&_a]:pf-mark-underline [&_a]:[--pf-aim-size:8px] [&_a]:focus-visible:pf-aim [&_p:not(:last-child)]:mb-4",
           className
         )}
       >

@@ -5,6 +5,7 @@ import proofComponents from "../../../../docs/mockups/proof/proof-components.jpg
 import proofPage from "../../../../docs/mockups/proof/proof-page.jpg";
 import { Button } from "../../../../registry/proof/base-ui/button.tsx";
 import { Input } from "../../../../registry/proof/base-ui/input.tsx";
+import { ColourBar, Registration } from "../../proof/printer-marks.tsx";
 import { COMPONENT_DEMOS } from "./component-demos.tsx";
 
 export const metadata: Metadata = {
@@ -17,30 +18,7 @@ const IMAGE_MOCKUPS: { image: StaticImageData; caption: string }[] = [
   { image: proofComponents, caption: "Press: all twelve components" },
 ];
 
-const GREYS = [0.06, 0.14, 0.24, 0.36, 0.5, 0.64, 0.8, 0.95];
-
 const library = libraryBySlug("proof");
-
-/** A printer's registration target. */
-function Registration() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden className="size-6 text-pf-ink">
-      <circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" strokeWidth="1" />
-      <path d="M12 0v24M0 12h24" stroke="currentColor" strokeWidth="0.8" />
-    </svg>
-  );
-}
-
-/** A printer's grey step bar. */
-function ColourBar() {
-  return (
-    <div aria-hidden className="flex border border-pf-ink/60">
-      {GREYS.map((grey) => (
-        <span key={grey} className="h-3 w-5" style={{ background: `rgb(27 24 21 / ${grey})` }} />
-      ))}
-    </div>
-  );
-}
 
 /** The direction the CEO picked, as images. */
 function ImageMockups() {
@@ -52,7 +30,7 @@ function ImageMockups() {
       <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {IMAGE_MOCKUPS.map(({ image, caption }) => (
           <figure key={caption} className="pf-frame grid gap-2 p-3">
-            <a href={image.src}>
+            <a href={image.src} className="block focus-visible:pf-aim">
               <img src={image.src} width={image.width} height={image.height} alt={caption} loading="lazy" className="h-72 w-full object-cover object-top" />
             </a>
             <figcaption className="pf-label text-xs">{caption}</figcaption>
@@ -68,9 +46,9 @@ function NavBar() {
   return (
     <nav className="pf-frame flex flex-wrap items-center gap-6 px-5 py-3">
       <span className="border-r-2 border-pf-ink pr-6 text-4xl font-[800] tracking-tight">{library.name}</span>
-      <a className="pf-label text-[17px]" href="#components">Docs</a>
-      <a className="pf-label text-[17px]" href="#components">Components</a>
-      <a className="pf-label text-[17px]" href="https://github.com/sandervw/stylesheaf">GitHub</a>
+      <a className="pf-label text-[17px] focus-visible:pf-aim hover:pf-mark-underline" href="#components">Docs</a>
+      <a className="pf-label text-[17px] focus-visible:pf-aim hover:pf-mark-underline" href="#components">Components</a>
+      <a className="pf-label text-[17px] focus-visible:pf-aim hover:pf-mark-underline" href="https://github.com/sandervw/stylesheaf">GitHub</a>
       <Input aria-label="Search" placeholder="Search..." className="ml-auto h-9 w-52" />
     </nav>
   );
@@ -106,7 +84,7 @@ function SideBar() {
       <ol className="grid gap-3.5 text-[17px]">
         {library.components.map((component, place) => (
           <li key={component.name} className="pf-label">
-            <a href={`#${component.name}`}>
+            <a href={`#${component.name}`} className="focus-visible:pf-aim hover:pf-mark-underline">
               {String(place + 1).padStart(2, "0")}. {componentTitle(component)}
             </a>
           </li>

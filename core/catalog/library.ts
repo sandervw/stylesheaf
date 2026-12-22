@@ -62,9 +62,14 @@ const LIBRARIES: readonly Library[] = [
   },
 ];
 
+/** Whether a library is listed, searchable, and open to search engines. */
+export function isLive(library: Library): boolean {
+  return library.status === "live";
+}
+
 /** The libraries shown on the site and served by the registry. */
 export function liveLibraries(): Library[] {
-  return LIBRARIES.filter((library) => library.status === "live");
+  return LIBRARIES.filter(isLive);
 }
 
 /** The libraries whose look the CEO has approved, live or not. */
