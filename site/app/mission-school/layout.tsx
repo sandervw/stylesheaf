@@ -11,10 +11,10 @@ function NavBar() {
       <a href="/" className="ms-focus relative font-ms-hand text-3xl leading-none">
         Stylesheaf
       </a>
-      <a href="/install" className="ms-focus relative hover:underline">
+      <a href="/install" className="ms-focus relative hover:ms-mark-underline">
         Install
       </a>
-      <a href={GITHUB_URL} className="ms-focus relative hover:underline">
+      <a href={GITHUB_URL} className="ms-focus relative hover:ms-mark-underline">
         GitHub
       </a>
       <SearchSlip />
