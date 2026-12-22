@@ -1,4 +1,4 @@
-import { type Base, type Component, componentTitle, type Library } from "./library.ts";
+import { type Base, basesOf, type Component, componentTitle, type Library } from "./library.ts";
 import { componentItemName, itemUrl, SITE_URL, themeItemName } from "./registry-item.ts";
 
 /** A stylesheet as nested objects, keyed by selector, at-rule, or property. */
@@ -50,7 +50,8 @@ function packagesOf(specifiers: readonly string[]): string[] {
 
 /** Where a component's source for one base lives in this repository. */
 export function sourcePath(library: Library, component: Component, base: Base): string {
-  const folder = component.primitiveBacked ? base : "base-ui";
+  const ownBases = basesOf(component);
+  const folder = ownBases.includes(base) ? base : ownBases[0];
   return `registry/${library.slug}/${folder}/${component.name}.tsx`;
 }
 
@@ -89,9 +90,9 @@ function themeItem({ library, theme }: LibrarySource): RegistryItem {
 /** The item for one component, with its theme and sibling components. */
 function componentItem({ library, imports }: LibrarySource, component: Component, base: Base): RegistryItem {
   const specifiers = imports[component.name];
-  const siblings = specifiers.filter((specifier) => specifier.startsWith("./")).map((specifier) => `${library.slug}-${specifier.slice(2)}`);
+  const siblings = specifiers.filter((specifier) => specifier.startsWith("./")).map((specifier) => componentItemName(library, specifier.slice(2)));
   return {
-    name: componentItemName(library, component),
+    name: componentItemName(library, component.name),
     type: "registry:ui",
     title: `${library.name} ${componentTitle(component)}`,
     description: library.description,

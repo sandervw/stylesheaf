@@ -61,7 +61,8 @@ test("UC-03 Install a component", async ({ page, context, baseURL }) => {
   await Promise.all(
     PROJECTS.map(async ({ base, folder, linkSource }) => {
       const shown = await page.getByRole("group", { name: base }).getByText(/shadcn.* add /).innerText();
-      const command = shown.replace(PUBLISHED_URL, baseURL!);
+      // The fixture's locked CLI stands in for the latest one.
+      const command = shown.replace(PUBLISHED_URL, baseURL!).replace("npx shadcn@latest", "npx --no shadcn");
       const project = mkdtempSync(path.join(tmpdir(), `uc-03-${folder}-`));
       cpSync(path.join(FIXTURES, folder), project, { recursive: true });
       await run("npm ci --no-audit --no-fund", project);

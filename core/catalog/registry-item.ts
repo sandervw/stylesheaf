@@ -4,8 +4,8 @@ import type { Base, Component, Library } from "./library.ts";
 export const SITE_URL = "https://stylesheaf.dev";
 
 /** The registry item that installs a component. */
-export function componentItemName(library: Library, component: Component): string {
-  return `${library.slug}-${component.name}`;
+export function componentItemName(library: Library, componentName: string): string {
+  return `${library.slug}-${componentName}`;
 }
 
 /** The registry item that installs a library's theme. */
@@ -20,5 +20,5 @@ export function itemUrl(itemName: string, base: Base): string {
 
 /** The shadcn command that adds a component to one base's project. */
 export function installCommand(library: Library, component: Component, base: Base): string {
-  return `npx shadcn@latest add ${itemUrl(componentItemName(library, component), base)}`;
+  return `npx shadcn@latest add ${itemUrl(componentItemName(library, component.name), base)}`;
 }
