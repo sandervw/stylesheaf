@@ -7,7 +7,7 @@
   "engines": { "node": ">=24" },
   "scripts": {
     "dev": "pnpm --dir site dev",
-    "build": "pnpm build:registry && pnpm --dir site build",
+    "build": "pnpm build:registry && pnpm --dir site build && node scripts/write-content-policies.ts",
     "build:registry": "node scripts/write-manifests.ts && shadcn build .registry/base-ui.json --output site/public/r/base-ui && shadcn build .registry/radix.json --output site/public/r/radix",
     "preview": "wrangler dev --port 8787 --infer-origin-from-routes=false",
     "check:architecture": "depcruise core registry site scripts worker tests --config .dependency-cruiser.cjs",

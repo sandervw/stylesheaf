@@ -56,7 +56,7 @@ const LIBRARIES: readonly Library[] = [
     name: "Proof",
     era: "1950s",
     description: "A printer's press proof in black ink, marked up in red pencil.",
-    status: "signed-off",
+    status: "live",
     components: [
       ...SHADCN_TWELVE,
       { name: "empty", primitiveBacked: false },

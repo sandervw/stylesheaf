@@ -22,7 +22,7 @@ No other context imports another. A shell calls contexts in turn and passes plai
 | Shell | Runs in | Imports | Does |
 |---|---|---|---|
 | `site/` | Node at build; browser at view | Next.js, Fumadocs, Tailwind, `registry/`, core | Renders docs, live previews, and mock-up pages to static files |
-| `scripts/` | Node at build | PostCSS, TypeScript, core | Reads each live library's theme and imports from `registry/`; writes one `registry.json` per base into `.registry/` for `shadcn build` |
+| `scripts/` | Node at build | PostCSS, TypeScript, core | Reads each live library's theme and imports from `registry/`; writes one `registry.json` per base into `.registry/` for `shadcn build`; writes each built page's Content-Security-Policy |
 | `worker/` | Cloudflare edge | core | Serves `site/out/` and maps each registry request's `{style}` to its base's folder; off production, points item dependencies at its own address |
 | `registry/` | User's project | React, Tailwind, Base UI or Radix | Component and theme source that installs into a developer's project |
 
@@ -30,7 +30,7 @@ No other context imports another. A shell calls contexts in turn and passes plai
 
 ## 2. Data flows
 
-- **Build:** `scripts/` reads the catalog and the live libraries' source, and writes `.registry/base-ui.json` and `.registry/radix.json`; `shadcn build` reads each with `registry/` and writes item JSON to `site/public/r/base-ui/` and `site/public/r/radix/`. `next build` then exports `site/` to `site/out/`, reading each live component's parts and props from its `registry/` source for the component pages and the search index.
+- **Build:** `scripts/` reads the catalog and the live libraries' source, and writes `.registry/base-ui.json` and `.registry/radix.json`; `shadcn build` reads each with `registry/` and writes item JSON to `site/public/r/base-ui/` and `site/public/r/radix/`. `next build` then exports `site/` to `site/out/`, reading each live component's parts and props from its `registry/` source for the component pages and the search index. Last, `scripts/` adds each page's Content-Security-Policy to `site/out/`.
 - **Install:** a developer runs their base's install command; the shadcn CLI fetches the item from `stylesheaf.dev/r/<base>/`, then the theme and sibling components it depends on, writes the components into their project, and merges the theme into their CSS file.
 - **Review:** each PR deploys a preview; the CEO picks a direction from image mock-ups, then signs off the coded pages in a local review before the PR; look-lock screenshots are refreshed in the same PR, from the `look-lock` artifact of its failed CI run; Lighthouse CI scores the preview; merge deploys production.
 - **Launch:** after a library goes live, the CEO runs security, web performance, and SEO rounds on production; findings become issues.
@@ -61,7 +61,7 @@ core/catalog/            index.ts is the public entry
 registry/package.json   exact pins for the packages registry items install
 registry/<library>/      theme.css, base-ui/ (Base UI and plain components), radix/ (Radix variants)
 site/                    Next.js + Fumadocs app: app/, content/, public/
-scripts/                 registry manifests
+scripts/                 registry manifests and content policies
 worker/                  the Worker in front of the static site
 tests/blackbox/          Playwright specs, one per use case
 tests/look/              look-lock specs, and signed-off/ screenshots taken on CI
@@ -75,7 +75,7 @@ docs/mockups/<library>/  image and coded mock-ups the CEO reviewed
 - **Supply chain:** registry items contain only files from `registry/`, declare dependencies by exact package name, and run no scripts. Dependabot watches every dependency; lockfile installs only.
 - **Untrusted input:** none at runtime; the site is static, and search runs over a prebuilt index.
 - **Secrets:** `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in GitHub Actions secrets and the local `.env`; preview deploys skip pull requests from forks.
-- **Headers:** production serves a strict Content-Security-Policy, HSTS, and `X-Content-Type-Options` through `site/public/_headers`.
+- **Headers:** `site/public/_headers` serves HSTS, `X-Content-Type-Options`, and a policy against framing. Each page's own Content-Security-Policy tag allows scripts only from the site, Cloudflare Web Analytics, and the page's inline scripts by hash.
 
 ## 8. Risks
 
