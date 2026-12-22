@@ -9,7 +9,7 @@ export function InstallCommand({ baseName, command }: { baseName: string; comman
     <div role="group" aria-label={baseName} className="grid justify-items-start gap-3">
       <div className="flex items-center gap-4">
         <span className="font-bold">{baseName}</span>
-        <Button size="sm" onClick={copy} aria-live="polite">
+        <Button size="sm" className="ms-tear-3" onClick={copy} aria-live="polite">
           {isCopied ? "Copied" : "Copy"}
         </Button>
       </div>
