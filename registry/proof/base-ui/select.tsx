@@ -5,6 +5,7 @@ import { Select as SelectPrimitive } from "@base-ui/react/select"
 
 import { cn as classNames } from "@/lib/utils"
 
+/** A select: an inked field that opens a framed list. */
 const Select = SelectPrimitive.Root
 
 /** A group of options. */

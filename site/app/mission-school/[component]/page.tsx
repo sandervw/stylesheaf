@@ -1,65 +1,46 @@
-import type { Metadata } from "next";
-import { basesOf, componentTitle, installCommand, libraryBySlug, type Component } from "../../../../core/catalog/index.ts";
-import { componentParts } from "../../../lib/component-parts.ts";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "../../../../registry/mission-school/base-ui/tabs.tsx";
+import { InlineCode, PartsByBase, type PartsLook } from "../../../components/parts-by-base.tsx";
+import { componentRoutes, type ComponentAddress } from "../../../lib/component-routes.ts";
 import { COMPONENT_DEMOS } from "../../mockups/mission-school/component-demos.tsx";
 import { InstallCommand } from "../install-command.tsx";
-import { InlineCode, PartsByBase } from "../parts.tsx";
 
-interface Address {
-  params: Promise<{ component: string }>;
-}
-
-const library = libraryBySlug("mission-school");
+const { everyComponent, metadataAt, contentAt } = componentRoutes("mission-school");
 const SHEET = "ms-scrap ms-paper-bone relative min-w-0 p-7 md:p-9 [--ms-depth:14px]";
+const PARTS_LOOK: PartsLook = {
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
+  line: "border-ms-ink/25",
+  type: "font-ms-type",
+  soft: "text-ms-soft",
+  mark: "text-ms-mark",
+};
 
-/** The component this address names; throws when there is none. */
-async function componentAt(address: Address): Promise<Component> {
-  const { component: name } = await address.params;
-  const component = library.components.find((candidate) => candidate.name === name);
-  if (component === undefined) throw new Error(`No ${library.slug} component ${name}`);
-  return component;
-}
-
-/** Every component's page, for the static export. */
-function everyComponent() {
-  return library.components.map((component) => ({ component: component.name }));
-}
-
-export { everyComponent as generateStaticParams };
-
-/** The component's name and what it is. */
-export async function generateMetadata(address: Address): Promise<Metadata> {
-  const component = await componentAt(address);
-  const [mainPart] = componentParts(library.slug, component.name, "base-ui");
-  return {
-    title: `${componentTitle(component)} · ${library.name}`,
-    description: mainPart.description.replaceAll("`", ""),
-  };
-}
+export { everyComponent as generateStaticParams, metadataAt as generateMetadata };
 
 /** One component: live preview, install command, and props per base. */
-export default async function ComponentPage(address: Address) {
-  const component = await componentAt(address);
-  const variants = basesOf(component).map((base) => ({ base, parts: componentParts(library.slug, component.name, base) }));
+export default async function ComponentPage(address: ComponentAddress) {
+  const { name, title, description, command, variants } = await contentAt(address);
   return (
     <>
       <header className={`${SHEET} grid gap-6`}>
         <div>
-          <h1 className="font-ms-hand text-6xl leading-none font-semibold">{componentTitle(component)}</h1>
+          <h1 className="font-ms-hand text-6xl leading-none font-semibold">{title}</h1>
           <p className="mt-3">
-            <InlineCode text={variants[0].parts[0].description} />
+            <InlineCode text={description} />
           </p>
         </div>
-        <InstallCommand command={installCommand(library, component)} />
+        <InstallCommand command={command} />
       </header>
       <section aria-label="Preview" className="ms-scrap ms-paper-bone ms-tear-2 relative grid min-h-64 min-w-0 place-items-center p-7 md:p-12 [--ms-depth:14px]">
-        {COMPONENT_DEMOS[component.name]}
+        {COMPONENT_DEMOS[name]}
       </section>
       <section aria-labelledby="props" className={`${SHEET} ms-tear-3`}>
         <h2 id="props" className="mb-4 font-ms-hand text-4xl leading-none">
           Props
         </h2>
-        <PartsByBase variants={variants} />
+        <PartsByBase variants={variants} look={PARTS_LOOK} />
       </section>
     </>
   );

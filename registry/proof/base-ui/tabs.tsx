@@ -43,12 +43,14 @@ const tabsListVariants = cva(
 function TabsList({
   className,
   variant = "default",
+  activateOnFocus = true,
   ...props
 }: TabsPrimitive.List.Props & VariantProps<typeof tabsListVariants>) {
   return (
     <TabsPrimitive.List
       data-slot="tabs-list"
       data-variant={variant}
+      activateOnFocus={activateOnFocus}
       className={classNames(tabsListVariants({ variant }), className)}
       {...props}
     />

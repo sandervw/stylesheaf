@@ -23,6 +23,7 @@ In `scripts/`, run with `python` after `python -m pip install --require-hashes -
 - `close_match.py <image> <left,top,width,height> <screenshot> <out.jpg> [plain patch]`: scores a coded study against its crop and saves the pair; with a plain patch box, it also prints fine and coarse grain strength.
 - `screens.mjs <url> <region selector> <component selector> <folder>` (run with `node` from the repo): screenshots the region on the graphics card at device scales 1, 1.1, 1.25, 1.5, 1.75, and 2, with each component's box. It stops when no graphics card draws the page.
 - `edge_scan.py <folder>`: lists the component box edges with a one-pixel line on or just inside them, per scale.
+- `slice_art.mjs <site url> <library> <folder>` (run with `node` from the repo), then `slice_art.py <folder> <library> "site/app/(home)/slices"`: retakes a library's home page pictures from `/mockups/<library>/slice`.
 
 ## Check every look with graphics on
 

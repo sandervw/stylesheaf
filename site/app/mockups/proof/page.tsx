@@ -5,6 +5,7 @@ import proofComponents from "../../../../docs/mockups/proof/proof-components.jpg
 import proofPage from "../../../../docs/mockups/proof/proof-page.jpg";
 import { Button } from "../../../../registry/proof/base-ui/button.tsx";
 import { Input } from "../../../../registry/proof/base-ui/input.tsx";
+import { ColourBar, Registration } from "../../proof/printer-marks.tsx";
 import { COMPONENT_DEMOS } from "./component-demos.tsx";
 
 export const metadata: Metadata = {
@@ -17,30 +18,7 @@ const IMAGE_MOCKUPS: { image: StaticImageData; caption: string }[] = [
   { image: proofComponents, caption: "Press: all twelve components" },
 ];
 
-const GREYS = [0.06, 0.14, 0.24, 0.36, 0.5, 0.64, 0.8, 0.95];
-
 const library = libraryBySlug("proof");
-
-/** A printer's registration target. */
-function Registration() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden className="size-6 text-pf-ink">
-      <circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" strokeWidth="1" />
-      <path d="M12 0v24M0 12h24" stroke="currentColor" strokeWidth="0.8" />
-    </svg>
-  );
-}
-
-/** A printer's grey step bar. */
-function ColourBar() {
-  return (
-    <div aria-hidden className="flex border border-pf-ink/60">
-      {GREYS.map((grey) => (
-        <span key={grey} className="h-3 w-5" style={{ background: `rgb(27 24 21 / ${grey})` }} />
-      ))}
-    </div>
-  );
-}
 
 /** The direction the CEO picked, as images. */
 function ImageMockups() {
