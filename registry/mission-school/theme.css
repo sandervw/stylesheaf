@@ -164,8 +164,11 @@
 
 @utility ms-mark-line { --ms-line-b: var(--ms-pencil-stroke-a); }
 
-/* Linked text, underlined in red pencil. */
-@utility ms-mark-underline { background: var(--ms-pencil-stroke-short) 0 100% / 100% 10px no-repeat; }
+/* Linked text, underlined in red pencil on every line it wraps to. */
+@utility ms-mark-underline {
+  background: var(--ms-pencil-stroke-short) 0 var(--ms-underline-place, calc(100% + 3px)) / 100% 10px no-repeat content-box;
+  box-decoration-break: clone;
+}
 
 /* The chosen value, bracketed in red pencil. */
 @utility ms-mark-brackets {

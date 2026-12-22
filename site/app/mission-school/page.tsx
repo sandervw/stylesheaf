@@ -20,7 +20,7 @@ export default function MissionSchoolPage() {
         {library.components.map((component) => (
           <section key={component.name} aria-labelledby={component.name} className="ms-scrap ms-paper-bone relative grid min-w-0 content-start justify-items-start gap-5 p-7 [--ms-depth:12px]">
             <h2 id={component.name} className="font-ms-hand text-4xl leading-none">
-              <a href={`/${library.slug}/${component.name}`} className="ms-focus relative ms-mark-underline">
+              <a href={`/${library.slug}/${component.name}`} className="ms-focus relative ms-mark-underline [--ms-underline-place:100%]">
                 {componentTitle(component)}
               </a>
             </h2>
