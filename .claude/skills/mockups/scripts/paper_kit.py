@@ -98,8 +98,8 @@ def tear_path(side: str, line: numpy.ndarray) -> str:
 
 
 def cut_tile(side: str, line: numpy.ndarray) -> str:
-    """What to cut from the paper: everything outside the tear."""
-    outside = {"top": "V-10H0Z", "bottom": "V30H0Z", "left": "H-10V0Z", "right": "H30V0Z"}[side]
+    """The paper outside the tear; a clear outer rim stops wrapped hairlines."""
+    outside = {"top": "V-6H0Z", "bottom": "V26H0Z", "left": "H-6V0Z", "right": "H26V0Z"}[side]
     return svg_tile(side, f"<path d='{tear_path(side, line)}{outside}'/>")
 
 

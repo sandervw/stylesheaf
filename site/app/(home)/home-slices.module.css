@@ -1,0 +1,157 @@
+/* Diagonal bands: a turned sheet over the whole window, cut into equal rows. */
+.page {
+  --turn: 38deg;
+  --width: 100vw;
+  --height: max(100svh, 34rem);
+  --run: calc(var(--width) * cos(var(--turn)) + var(--height) * sin(var(--turn)));
+  --rise: calc(var(--width) * sin(var(--turn)) + var(--height) * cos(var(--turn)));
+  --band: calc(var(--rise) / var(--count));
+  --plate-width: min(90vw, 58rem);
+  position: relative;
+  height: var(--height);
+  overflow: hidden;
+  background: #262528;
+}
+
+.slices {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--run);
+  height: var(--rise);
+  transform: translate(-50%, -50%) rotate(calc(var(--turn) * -1));
+}
+
+.slice {
+  /* The band's middle, measured down from the window's centre. */
+  --middle: calc(var(--band) * (var(--place) + 0.5) - var(--rise) / 2);
+  position: absolute;
+  top: calc(var(--band) * var(--place));
+  width: 100%;
+  height: calc(var(--band) + 1px);
+  overflow: hidden;
+}
+
+.link {
+  position: absolute;
+  inset: 0;
+}
+
+/* The components stay level: each scene turns back and fills the window. */
+.scene {
+  position: absolute;
+  top: calc(50% - var(--middle));
+  left: 50%;
+  width: var(--width);
+  height: var(--height);
+  transform: translate(-50%, -50%) rotate(var(--turn));
+  background: var(--scene) center / 1760px;
+  transition: filter 150ms;
+}
+
+/* The name sits where its band enters the window, clear of the title. */
+.label {
+  --label-width: min(21rem, 52vw, var(--band) * 1.35);
+  --reach: calc(var(--label-width) / 2 + 3.5rem);
+  --drop: 0px;
+  --line: calc(var(--middle) + var(--drop));
+  --from: max(
+    calc((var(--width) / -2 - var(--line) * sin(var(--turn))) / cos(var(--turn))),
+    calc((var(--line) * cos(var(--turn)) - var(--height) / 2) / sin(var(--turn)))
+  );
+  --to: min(
+    calc((var(--width) / 2 - var(--line) * sin(var(--turn))) / cos(var(--turn))),
+    calc((var(--line) * cos(var(--turn)) + var(--height) / 2) / sin(var(--turn)))
+  );
+  position: absolute;
+  top: calc(50% + var(--drop));
+  left: calc(50% + min((var(--from) + var(--to)) / 2, var(--from) + var(--reach)));
+  width: var(--label-width);
+  max-width: none;
+  height: auto;
+  transform: translate(-50%, -50%);
+  transition: transform 150ms;
+}
+
+/* The middle band runs under the title, so its name moves up and across. */
+.slice[data-middle] .label {
+  --drop: calc(min(var(--band) / 4, 9rem) * -1);
+  left: calc(50% + max((var(--from) + var(--to)) / 2, var(--to) - var(--reach)));
+}
+
+.link:hover .scene {
+  filter: brightness(1.12);
+}
+
+.link:is(:hover, :focus-visible) .label {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.link:focus-visible .label {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 8px #000;
+}
+
+/* Every band draws the whole title in place, and shows only its share. */
+.plate {
+  position: absolute;
+  top: calc(50% - var(--middle));
+  left: 50%;
+  width: var(--plate-width);
+  max-width: none;
+  height: auto;
+  transform: translate(-50%, -50%) rotate(var(--turn));
+  pointer-events: none;
+}
+
+.links {
+  position: absolute;
+  top: calc(50% + var(--plate-width) / 8 + 0.5rem);
+  left: 50%;
+  display: grid;
+  gap: 0.75rem;
+  width: max-content;
+  max-width: 90vw;
+  padding: 0.9rem 1.25rem;
+  transform: translateX(-50%);
+  background: #fff;
+  border: 2px solid #000;
+  color: #000;
+  text-align: center;
+}
+
+.links nav {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.links :is(a, button) {
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.links :is(a, button):hover {
+  background: #000;
+  color: #fff;
+}
+
+.links :is(a, button):focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 2px;
+}
+
+@media (max-width: 48rem) {
+  .scene {
+    background: var(--scene-small) center / 1100px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .label {
+    transition: none;
+  }
+}

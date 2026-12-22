@@ -7,3 +7,10 @@
 
 @source '../../../../registry/mission-school';
 @source '.';
+@source '../slice-sheet.tsx';
+@source '../../mission-school';
+
+/* The table also shows behind the scrollbar's strip. */
+:is(html, body):has(.ms-table) {
+  background: var(--color-ms-table);
+}

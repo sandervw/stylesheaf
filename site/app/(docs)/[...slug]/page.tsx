@@ -9,7 +9,7 @@ import { source } from "@/lib/source";
 export default async function Page(props: PageProps<"/[...slug]">) {
   const { slug } = await props.params;
   const page = source.getPage(slug);
-  if (!page) notFound();
+  if (page?.type !== "docs") notFound();
 
   const { body: Body, toc } = await page.data.load();
   return (
@@ -23,9 +23,9 @@ export default async function Page(props: PageProps<"/[...slug]">) {
   );
 }
 
-/** Every docs page, for the static export. */
+/** Every docs page, for the static export; libraries have their own routes. */
 function everyPage() {
-  return source.generateParams();
+  return source.getPages().flatMap((page) => (page.type === "docs" ? [{ slug: page.slugs }] : []));
 }
 
 export { everyPage as generateStaticParams };

@@ -12,7 +12,7 @@ A functional core with adapter shells. The product is static: the build turns th
 
 | Upstream | Downstream | What crosses |
 |---|---|---|
-| `catalog` | `site/` | Library and component lists, install commands |
+| `catalog` | `site/` | Library and component lists, component titles and bases, install commands |
 | `catalog` | `scripts/` | The registry manifest as a plain object |
 | `catalog` | `worker/` | The style-to-base rule |
 
@@ -29,14 +29,14 @@ No other context imports another. A shell calls contexts in turn and passes plai
 
 ## 2. Data flows
 
-- **Build:** `scripts/` reads the catalog and writes `.registry/base-ui.json` and `.registry/radix.json`; `shadcn build` reads each with `registry/` and writes item JSON to `site/public/r/base-ui/` and `site/public/r/radix/`. `next build` then exports `site/` to `site/out/`.
+- **Build:** `scripts/` reads the catalog and writes `.registry/base-ui.json` and `.registry/radix.json`; `shadcn build` reads each with `registry/` and writes item JSON to `site/public/r/base-ui/` and `site/public/r/radix/`. `next build` then exports `site/` to `site/out/`, reading each live component's parts and props from its `registry/` source for the component pages and the search index.
 - **Install:** a developer runs the install command; the shadcn CLI resolves `@stylesheaf` from the registry index, fills `{style}` from their `components.json`, fetches `stylesheaf.dev/r/{style}/<item>.json`, which the Worker serves from its base's folder, and writes the component and theme into their project.
 - **Review:** each PR deploys a preview; the CEO picks a direction from image mock-ups, then signs off the coded pages in a local review before the PR; look-lock snapshots are refreshed in the same PR; Lighthouse CI scores the preview; merge deploys production.
 - **Launch:** after a library goes live, the CEO runs security, web performance, and SEO rounds on production; findings become issues.
 
 ## 3. Domain model
 
-- **Library:** slug, name, era, inspiration source, status (`mocking`, `signed-off`, `live`), components. Slugs are unique kebab-case. Only `live` libraries appear in the registry and the site's library list; `mocking` and `signed-off` libraries show only on their mock-up page.
+- **Library:** slug, name, era, one-line description, inspiration source, status (`mocking`, `signed-off`, `live`), components. Slugs are unique kebab-case. Only `live` libraries appear in the registry and the site's library list; `mocking` and `signed-off` libraries show only on their mock-up page.
 - **Component:** shadcn name (such as `button`), whether it is primitive-backed. A primitive-backed component has both a Base UI and a Radix variant; a plain component has one source shared by both bases.
 - **Base:** `base-ui` or `radix`. A shadcn style beginning `base-` maps to `base-ui`; every other style, and no style, maps to `radix`.
 - **Registry item:** `<library>-<component>` installing to `@ui/<component>.tsx`, depending on `<library>-theme`; the theme item carries the library's CSS variables, fonts, and textures. Install command: `npx shadcn@latest add @stylesheaf/<library>-<component>`.
@@ -47,7 +47,8 @@ No database and no user data. Catalog, source, mock-ups, and look-lock snapshots
 
 ## 5. Interfaces
 
-- **Site:** `/` lists libraries; `/<library>` shows its overview; `/<library>/<component>` shows the live preview, props, and install command; `/mockups/<library>` shows mock-ups and is excluded from search engines; docs search runs in the browser.
+- **Site:** `/` shows one slice per live library; `/<library>` previews every component; `/<library>/<component>` shows the live preview, props per base, and install command; docs search runs in the browser. Library pages wear their library's own look, from its `library.css`. `/mockups/<library>` shows mock-ups, `/mockups/<library>/slice` the source of a library's slice pictures, and `/mockups/home` the home page with every signed-off library; all are excluded from search engines.
+- **Slice pictures:** the home page loads no library's theme or fonts. Each slice shows WebP screenshots of real components, in `site/app/(home)/slices/<library>/`; retake them when the library's look changes.
 - **Registry:** `/r/{style}/<item>.json` in shadcn's `registry-item.json` schema, and `/r/{style}/registry.json`. A missing item returns 404.
 
 ## 6. Folder layout

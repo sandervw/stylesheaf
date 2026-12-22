@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { StaticImageData } from "next/image";
-import { libraryBySlug } from "../../../../core/catalog/index.ts";
+import { componentTitle, libraryBySlug } from "../../../../core/catalog/index.ts";
 import proofComponents from "../../../../docs/mockups/proof/proof-components.jpg";
 import proofPage from "../../../../docs/mockups/proof/proof-page.jpg";
 import { Button } from "../../../../registry/proof/base-ui/button.tsx";
@@ -20,11 +20,6 @@ const IMAGE_MOCKUPS: { image: StaticImageData; caption: string }[] = [
 const GREYS = [0.06, 0.14, 0.24, 0.36, 0.5, 0.64, 0.8, 0.95];
 
 const library = libraryBySlug("proof");
-
-/** Capitalize a catalog name for a heading. */
-function title(name: string): string {
-  return name.charAt(0).toUpperCase() + name.slice(1);
-}
 
 /** A printer's registration target. */
 function Registration() {
@@ -112,7 +107,7 @@ function SideBar() {
         {library.components.map((component, place) => (
           <li key={component.name} className="pf-label">
             <a href={`#${component.name}`}>
-              {String(place + 1).padStart(2, "0")}. {title(component.name)}
+              {String(place + 1).padStart(2, "0")}. {componentTitle(component)}
             </a>
           </li>
         ))}
@@ -139,7 +134,7 @@ function CodedMockup() {
           {library.components.map((component) => (
             <section key={component.name} id={component.name} aria-labelledby={`${component.name}-heading`} className={`grid content-start gap-4 ${component.name === "button" ? "xl:col-span-2" : ""}`}>
               <h2 id={`${component.name}-heading`} className="pf-label text-xl">
-                {title(component.name)}
+                {componentTitle(component)}
               </h2>
               <div className="pf-crop relative grid justify-items-start p-3">{COMPONENT_DEMOS[component.name]}</div>
             </section>
