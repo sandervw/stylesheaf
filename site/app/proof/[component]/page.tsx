@@ -20,7 +20,7 @@ export { everyComponent as generateStaticParams, metadataAt as generateMetadata 
 
 /** One component: live preview, install command, and props per base. */
 export default async function ComponentPage(address: ComponentAddress) {
-  const { name, title, description, command, variants } = await contentAt(address);
+  const { name, title, description, commands, variants } = await contentAt(address);
   return (
     <>
       <header className="pf-frame pf-crop relative grid min-w-0 gap-6 px-6 py-10 sm:px-10">
@@ -30,7 +30,11 @@ export default async function ComponentPage(address: ComponentAddress) {
             <InlineCode text={description} />
           </p>
         </div>
-        <InstallCommand command={command} />
+        <div className="grid gap-5">
+          {commands.map((install) => (
+            <InstallCommand key={install.baseName} {...install} />
+          ))}
+        </div>
       </header>
       <section aria-label="Preview" className="pf-frame relative min-w-0 p-8 md:p-12">
         <div className="pf-crop relative grid min-h-48 place-items-center p-3">{COMPONENT_DEMOS[name]}</div>

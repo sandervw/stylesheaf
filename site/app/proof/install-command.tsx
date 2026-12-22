@@ -2,14 +2,17 @@
 import { Button } from "../../../registry/proof/base-ui/button.tsx";
 import { useCopy } from "../../lib/use-copy.ts";
 
-/** The install command in an inked frame, with its copy control. */
-export function InstallCommand({ command }: { command: string }) {
+/** One base's install command in an inked frame, with its copy control. */
+export function InstallCommand({ baseName, command }: { baseName: string; command: string }) {
   const { isCopied, copy } = useCopy(command);
   return (
-    <div className="flex flex-wrap items-center gap-4">
-      <Button size="lg" onClick={copy} aria-live="polite">
-        {isCopied ? "Copied" : "Copy"}
-      </Button>
+    <div role="group" aria-label={baseName} className="grid justify-items-start gap-3">
+      <div className="flex items-center gap-4">
+        <span className="pf-label">{baseName}</span>
+        <Button size="sm" onClick={copy} aria-live="polite">
+          {isCopied ? "Copied" : "Copy"}
+        </Button>
+      </div>
       <code className="pf-frame flex min-h-14 min-w-0 items-center px-6 py-2 wrap-anywhere sm:text-lg">{command}</code>
     </div>
   );

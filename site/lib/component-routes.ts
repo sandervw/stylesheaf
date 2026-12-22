@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { basesOf, componentTitle, installCommand, libraryBySlug, type Component } from "../../core/catalog/index.ts";
+import { BASE_NAMES, BASES, basesOf, componentTitle, installCommand, libraryBySlug, type Component } from "../../core/catalog/index.ts";
 import { componentParts } from "./component-parts.ts";
 
 export interface ComponentAddress {
@@ -40,7 +40,7 @@ export function componentRoutes(slug: string) {
         name: component.name,
         title: componentTitle(component),
         description: variants[0].parts[0].description,
-        command: installCommand(library, component),
+        commands: BASES.map((base) => ({ baseName: BASE_NAMES[base], command: installCommand(library, component, base) })),
         variants,
       };
     },

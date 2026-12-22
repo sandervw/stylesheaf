@@ -87,7 +87,7 @@ module.exports = {
   ],
   options: {
     doNotFollow: { path: "node_modules" },
-    exclude: { path: "(^|/)(\\.next|out|\\.source)/" },
+    exclude: { path: "(^|/)(\\.next|out|\\.source)/|^tests/fixtures/" },
     extraExtensionsToScan: [".css"],
     tsPreCompilationDeps: true,
     enhancedResolveOptions: {

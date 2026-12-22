@@ -1,9 +1,8 @@
 /** A component's parts and props, dressed by its library. */
 import type { ComponentType, ReactNode } from "react";
-import type { Base } from "../../core/catalog/index.ts";
+import { type Base, BASE_NAMES } from "../../core/catalog/index.ts";
 import type { Part, Property } from "../lib/component-parts.ts";
 
-const BASE_NAMES: Record<Base, string> = { "base-ui": "Base UI", radix: "Radix" };
 const CELL = "border-b py-3 pr-5 align-top";
 
 /** The library's own tabs and classes. */

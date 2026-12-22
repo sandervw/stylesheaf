@@ -1,5 +1,8 @@
 /* Proof: a printer's press proof in black ink, marked up in red pencil. */
 
+@import "@fontsource-variable/literata/opsz.css";
+@import "@fontsource/kalam/400.css";
+
 @theme {
   --color-pf-paper: #fefefe;
   --color-pf-ink: #040404;

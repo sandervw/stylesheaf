@@ -7,12 +7,18 @@ type Mood = (typeof MOODS)[number]
 type Pose = "bust" | "peek"
 type Hair = { back?: string; front?: string; curls?: boolean; spikes?: boolean; earrings?: boolean }
 
+/** Whole names: Tailwind drops any theme colour it cannot find in full. */
 const INK = "var(--color-ms-ink)"
 const PAGE = "var(--color-ms-page)"
+const SOFT = "var(--color-ms-soft)"
+const RED = "var(--color-ms-red)"
+const BONE = "var(--color-ms-bone)"
+const KRAFT = "var(--color-ms-kraft)"
+const TEAL = "var(--color-ms-teal)"
 const LINE = { stroke: INK, strokeWidth: 2.6, strokeLinecap: "round", strokeLinejoin: "round" } as const
 const SKIN_TONES = ["light", "light", "light", "tan", "brown"].map((tone) => `var(--ms-face-skin, var(--ms-skin-${tone}))`)
-const HAIR_TONES = ["ink", "ink", "ink", "soft", "red", "bone"].map((tone) => `var(--color-ms-${tone})`)
-const CLOTH_TONES = ["kraft", "teal", "page", "red", "bone", "soft"].map((tone) => `var(--color-ms-${tone})`)
+const HAIR_TONES = [INK, INK, INK, SOFT, RED, BONE]
+const CLOTH_TONES = [KRAFT, TEAL, PAGE, RED, BONE, SOFT]
 const EYE_LINE = 56
 const VIEW_BOXES: Record<Pose, string> = { bust: "-6 -16 132 152", peek: "-6 -16 132 130" }
 

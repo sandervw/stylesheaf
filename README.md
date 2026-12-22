@@ -9,10 +9,10 @@ The first library is **Mission School**, inspired by the [CARI aesthetic](https:
 Browse the libraries at [stylesheaf.dev](https://stylesheaf.dev), then install a component with the shadcn CLI:
 
 ```bash
-npx shadcn@latest add @stylesheaf/mission-school-button
+npx shadcn@latest add https://stylesheaf.dev/r/base-ui/mission-school-button.json
 ```
 
-It works with Base UI and Radix projects; the CLI picks the right variant from your `components.json`.
+For a Radix project, use `/r/radix/` in place of `/r/base-ui/`. Each component's page shows both commands.
 
 ## Develop
 
@@ -27,7 +27,7 @@ pnpm dev
 |---|---|
 | `pnpm build` | Builds the registry and the static site |
 | `pnpm test:blackbox` | Runs the use-case specs in `tests/blackbox/` |
-| `pnpm test:look` | Compares component screenshots against the look lock |
+| `pnpm test:look` | Compares component screenshots against the look lock, on Linux only |
 | `pnpm check:architecture` | Checks import boundaries |
 | `pnpm check:types` | Type-checks core, scripts, the Worker, and tests |
 
@@ -37,7 +37,7 @@ pnpm dev
 core/catalog/     the catalog: libraries, components, item names, install commands
 registry/         component and theme source, one folder per library
 site/             the showcase and docs site (Next.js, Fumadocs)
-scripts/          the registry manifests
+scripts/          the registry manifests, from the library source
 worker/           the Worker in front of the static site
 tests/            black-box specs and fixture projects
 docs/             vision, architecture, glossary, use cases, research, mock-ups

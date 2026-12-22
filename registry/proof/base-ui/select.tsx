@@ -129,7 +129,7 @@ function SelectItem({
       )}
       {...props}
     >
-      <SelectPrimitive.ItemText className="flex flex-1 shrink-0 items-center whitespace-nowrap in-data-selected:pf-mark-brackets">
+      <SelectPrimitive.ItemText className="flex flex-1 shrink-0 items-center whitespace-nowrap in-[[data-selected]]:pf-mark-brackets">
         {children}
       </SelectPrimitive.ItemText>
     </SelectPrimitive.Item>

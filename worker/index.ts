@@ -1,5 +1,5 @@
 /** Serves the static site, mapping each registry request's style to its base. */
-import { baseOfStyle } from "../core/catalog/index.ts";
+import { baseOfStyle, SITE_URL } from "../core/catalog/index.ts";
 
 interface Bindings {
   ASSETS: { fetch: (request: Request) => Promise<Response> };
@@ -17,6 +17,11 @@ export default {
     }
     const [, style, file] = match;
     url.pathname = `/r/${baseOfStyle(style)}/${file}`;
-    return bindings.ASSETS.fetch(new Request(url, request));
+    const response = await bindings.ASSETS.fetch(new Request(url, request));
+    if (url.origin === SITE_URL || !response.ok) {
+      return response;
+    }
+    // A preview's items must depend on that preview's items, not production's.
+    return new Response((await response.text()).replaceAll(SITE_URL, url.origin), response);
   },
 };
