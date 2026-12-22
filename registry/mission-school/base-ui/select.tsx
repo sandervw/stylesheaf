@@ -5,6 +5,7 @@ import { Select as SelectPrimitive } from "@base-ui/react/select"
 
 import { cn as classNames } from "@/lib/utils"
 
+/** A select: a paper slip that opens a torn sheet of options. */
 const Select = SelectPrimitive.Root
 
 /** A group of options. */

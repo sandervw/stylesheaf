@@ -66,6 +66,7 @@ export const COMPONENT_DEMOS: Record<string, ReactNode> = {
       <Button variant="outline">Outline</Button>
       <Button variant="ghost">Ghost</Button>
       <Button variant="destructive">Delete</Button>
+      <Button variant="link">Link</Button>
       <Button disabled>Disabled</Button>
     </div>
   ),
@@ -130,6 +131,7 @@ export const COMPONENT_DEMOS: Record<string, ReactNode> = {
       <Badge variant="secondary">Beta</Badge>
       <Badge variant="outline">Draft</Badge>
       <Badge variant="destructive">Late</Badge>
+      <Badge variant="link">Link</Badge>
     </div>
   ),
   alert: (

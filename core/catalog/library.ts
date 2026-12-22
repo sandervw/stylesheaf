@@ -13,6 +13,7 @@ export interface Library {
   slug: string;
   name: string;
   era: string;
+  description: string;
   inspirationSource?: string;
   status: LibraryStatus;
   components: readonly Component[];
@@ -38,8 +39,9 @@ const LIBRARIES: readonly Library[] = [
     slug: "mission-school",
     name: "Mission School",
     era: "1990s",
+    description: "Torn paper scraps on a dark table, marked up in red pencil.",
     inspirationSource: "https://cari.institute/aesthetics/mission-school",
-    status: "signed-off",
+    status: "live",
     components: [
       ...SHADCN_TWELVE,
       { name: "empty", primitiveBacked: false },
@@ -50,6 +52,7 @@ const LIBRARIES: readonly Library[] = [
     slug: "proof",
     name: "Proof",
     era: "1950s",
+    description: "A printer's press proof in black ink, marked up in red pencil.",
     status: "signed-off",
     components: [
       ...SHADCN_TWELVE,
@@ -64,6 +67,11 @@ export function liveLibraries(): Library[] {
   return LIBRARIES.filter((library) => library.status === "live");
 }
 
+/** The libraries whose look the CEO has approved, live or not. */
+export function signedOffLibraries(): Library[] {
+  return LIBRARIES.filter((library) => library.status !== "mocking");
+}
+
 /** The base a shadcn style installs from. */
 export function baseOfStyle(style: string): Base {
   return style.startsWith("base-") ? "base-ui" : "radix";
@@ -76,4 +84,19 @@ export function libraryBySlug(slug: string): Library {
     throw new Error(`No library ${slug}`);
   }
   return library;
+}
+
+/** A component's name as a heading: `button` becomes `Button`. */
+export function componentTitle(component: Component): string {
+  return component.name.charAt(0).toUpperCase() + component.name.slice(1);
+}
+
+/** The bases a component has its own source for. */
+export function basesOf(component: Component): readonly Base[] {
+  return component.primitiveBacked ? BASES : ["base-ui"];
+}
+
+/** The shadcn command that adds a component to a project. */
+export function installCommand(library: Library, component: Component): string {
+  return `npx shadcn@latest add @stylesheaf/${library.slug}-${component.name}`;
 }

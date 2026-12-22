@@ -14,7 +14,7 @@ const badgeVariants = cva(
         destructive: "ms-paper-ink text-ms-bone",
         outline: "ms-paper-bone",
         ghost: "ms-paper-none",
-        link: "ms-paper-none underline decoration-ms-mark underline-offset-4",
+        link: "ms-paper-none ms-mark-underline [--ms-underline-place:calc(50%+0.7em)]",
       },
     },
     defaultVariants: {

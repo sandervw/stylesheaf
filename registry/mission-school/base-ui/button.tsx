@@ -13,7 +13,7 @@ const buttonVariants = cva(
         outline: "ms-paper-bone",
         ghost: "ms-paper-none hover:ms-paper-bone",
         destructive: "ms-paper-ink text-ms-bone",
-        link: "ms-paper-none underline decoration-ms-mark decoration-2 underline-offset-4",
+        link: "ms-paper-none ms-mark-underline [--ms-underline-place:calc(50%+0.7em)]",
       },
       size: {
         default: "h-11 px-6 text-base",

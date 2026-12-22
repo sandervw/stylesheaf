@@ -20,8 +20,13 @@ The ubiquitous language of Stylesheaf, one line per term, grouped by bounded con
 - **Registry manifest:** the `registry.json` for one base that `shadcn build` turns into registry items.
 - **Registry item:** one installable entry in the registry: a component or a theme.
 - **Install command:** the one-line shadcn command that adds a registry item to a project.
+- **Part:** one piece a component exports, with its own props.
 - **Face:** Mission School's generated character; a seed picks its parts, a mood its expression.
 - **Character slot:** a component prop that places a face beside or behind the component.
+
+## Site
+
+- **Slice:** one library's diagonal band on the home page, showing its components, name, and share of the site's title.
 
 ## Review
 

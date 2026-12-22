@@ -13,13 +13,13 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 - Mission School is signed off: theme, twelve components, and the noindex pages `/mockups/mission-school` and `/mockups/mission-school/study` are live. Its torn edges, shadows, and grain come from `paper_kit.py` in the `mockups` skill, reading `docs/mockups/mission-school/paper-kit/`.
 - Mission School's faces add-on is signed off: `face`, `empty`, and a `character` slot on Alert, Tooltip, and Dialog; sheet at `/mockups/mission-school/faces`.
 - Proof (#21) is signed off: theme, fourteen components with print-shop reactions, and noindex pages under `/mockups/proof`. Its ink masks come from `press_kit.py`; both libraries' red-pencil marks come from `pencil_kit.py`.
-- Backlog: MVP issues #4 to #6 (`mvp`); enhancements #7 to #12; one issue per remaining library, #14 to #18 and Proof #21.
+- The showcase site has the home page's slices, Mission School's library and component pages, and search. Mission School is `live` in the catalog; its install commands need #5.
+- Backlog: MVP issues #5 and #6 (`mvp`); enhancements #7 to #12; one issue per remaining library, #14 to #18 and Proof #21.
 - Reference images are local only, in `docs/inspiration/<library>/` (gitignored).
 
 ## Next
 
-1. #4 Showcase site: home, library and component pages, search.
-2. #5 Install from the registry and the look lock, then #6 Launch Mission School. Proof goes live with them, which closes #21.
+1. #5 Install from the registry and the look lock, then #6 Launch Mission School. Build Proof's library and component pages; it goes live with them, which closes #21.
 
 ## Parked
 
@@ -31,7 +31,8 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 
 - `gh pr merge` is blocked by `.claude/hooks/require_reviews.py` until each required review has a PASS comment on the PR.
 - `pnpm test:blackbox` serves the last build in `site/out`; run `pnpm build` first.
-- Each library's theme and fonts load from `library.css` in its own mock-up folder; `global.css` holds only the site's styles.
+- Each library's theme and fonts load from `library.css` in its own mock-up folder; `global.css` holds only the site's styles and scans no library's pages.
+- Check every look with graphics on; the `mockups` skill says how.
 - When CI runs the black-box suite slower than your machine, split the suite across runners; never raise the worker count.
 - An unquoted `: ` in an agent `description` breaks loading. Agent, skill, and hook changes need a session restart.
 - Escape backslashes in the blackbox-tester's `safeFlags` regexes as `\\`.

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { StaticImageData } from "next/image";
-import { libraryBySlug } from "../../../../core/catalog/index.ts";
+import { componentTitle, libraryBySlug } from "../../../../core/catalog/index.ts";
 import cutout from "../../../../docs/mockups/mission-school/cutout.jpg";
 import cutoutComponents from "../../../../docs/mockups/mission-school/cutout-components.jpg";
 import cutoutFaces from "../../../../docs/mockups/mission-school/cutout-faces.jpg";
@@ -24,11 +24,6 @@ const IMAGE_MOCKUPS: { image: StaticImageData; caption: string }[] = [
 ];
 
 const library = libraryBySlug("mission-school");
-
-/** Capitalize a catalog name for a heading. */
-function title(name: string): string {
-  return name.charAt(0).toUpperCase() + name.slice(1);
-}
 
 /** The direction the CEO picked, as images. */
 function ImageMockups() {
@@ -90,7 +85,7 @@ function SideBar() {
       <ul className="grid gap-1.5 text-sm">
         {library.components.map((component) => (
           <li key={component.name}>
-            <a href={`#${component.name}`}>{title(component.name)}</a>
+            <a href={`#${component.name}`}>{componentTitle(component)}</a>
           </li>
         ))}
       </ul>
@@ -110,7 +105,7 @@ function CodedMockup() {
           {library.components.map((component) => (
             <section key={component.name} id={component.name} aria-labelledby={`${component.name}-heading`} className="grid justify-items-start gap-4">
               <h2 id={`${component.name}-heading`} className="font-ms-hand text-3xl">
-                {title(component.name)}
+                {componentTitle(component)}
               </h2>
               {COMPONENT_DEMOS[component.name]}
             </section>
