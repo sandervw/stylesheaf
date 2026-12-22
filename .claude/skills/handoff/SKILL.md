@@ -13,13 +13,15 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 - Mission School is signed off: theme, twelve components, and the noindex pages `/mockups/mission-school` and `/mockups/mission-school/study` are live. Its torn edges, shadows, and grain come from `paper_kit.py` in the `mockups` skill, reading `docs/mockups/mission-school/paper-kit/`.
 - Mission School's faces add-on is signed off: `face`, `empty`, and a `character` slot on Alert, Tooltip, and Dialog; sheet at `/mockups/mission-school/faces`.
 - Proof (#21) is signed off: theme, fourteen components with print-shop reactions, and noindex pages under `/mockups/proof`. Its ink masks come from `press_kit.py`; both libraries' red-pencil marks come from `pencil_kit.py`.
-- The showcase site has the home page's slices, Mission School's library and component pages, and search. Mission School is `live` in the catalog; its install commands need #5. Proof's library and component pages are at `/proof`, unlisted and closed to search engines until it is `live`.
-- Backlog: MVP issues #5 and #6 (`mvp`); enhancements #7 to #12; one issue per remaining library, #14 to #18 and Proof #21.
+- The showcase site has the home page's slices, Mission School's library and component pages, and search. Mission School is `live` in the catalog. Proof's library and component pages are at `/proof`, unlisted and closed to search engines until it is `live`.
+- The registry serves every live library's components and theme for both bases, by full URL until shadcn lists us. UC-03 installs into the projects in `tests/fixtures/`; the look lock compares every signed-off component on CI.
+- Backlog: MVP issue #6 (`mvp`); enhancements #7 to #12; one issue per remaining library, #14 to #18 and Proof #21.
 - Reference images are local only, in `docs/inspiration/<library>/` (gitignored).
 
 ## Next
 
-1. #5 Install from the registry and the look lock, then #6 Launch Mission School. Proof goes live with them: set its catalog status to `live`, which closes #21.
+1. #6 Launch Mission School.
+2. Proof: ask the CEO before making it public, then set its catalog status to `live`, which closes #21.
 
 ## Parked
 
@@ -37,5 +39,8 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 - An unquoted `: ` in an agent `description` breaks loading. Agent, skill, and hook changes need a session restart.
 - Escape backslashes in the blackbox-tester's `safeFlags` regexes as `\\`.
 - `CLAUDE.md` is at the 500-word limit; cut a clause for every one added.
-- The shadcn CLI fills `{style}` with the user's full style name; `worker/index.ts` maps `base-*` styles to `/r/base-ui/` and the rest to `/r/radix/`.
+- The shadcn CLI fills `{style}` only for a registry in `components.json` or its own index; `worker/index.ts` maps `base-*` styles to `/r/base-ui/` and the rest to `/r/radix/`.
+- Installed components run with shadcn's `tailwind.css`, which redefines `data-selected:` and others. Name theme colors in full in component code.
+- Installing again repeats the theme's `@property` rules in the user's CSS.
+- The look lock runs on Linux only. To accept a new look, commit `tests/look/signed-off/` from the failed CI run's `look-lock` artifact.
 - The `mockups` scripts read the user's OpenRouter key from `OPENROUTER_IMAGES_KEY`, the `image` skill's key file, or `~/.local/share/auth.json`.

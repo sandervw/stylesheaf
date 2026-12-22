@@ -1,10 +1,10 @@
 /** Writes one `registry.json` per base for `shadcn build` to read. */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import postcss, { type ChildNode, type Container } from "postcss";
+import typescript from "typescript";
 import { type Base, BASES, type CssRules, liveLibraries, type LibrarySource, registryManifest, sourcePath } from "../core/catalog/index.ts";
 
 const MANIFEST_FOLDER = ".registry";
-const IMPORT = /^(?:import|\}) .*?from "([^"]+)"/gm;
 
 /** A rule's key: its selector, or its at-rule name and parameters. */
 function keyOf(node: ChildNode): string {
@@ -36,7 +36,7 @@ function readSources(base: Base): LibrarySource[] {
     imports: Object.fromEntries(
       library.components.map((component) => {
         const source = readFileSync(sourcePath(library, component, base), "utf8");
-        return [component.name, [...source.matchAll(IMPORT)].map(([, specifier]) => specifier)];
+        return [component.name, typescript.preProcessFile(source).importedFiles.map((imported) => imported.fileName)];
       }),
     ),
   }));

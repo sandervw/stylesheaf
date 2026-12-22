@@ -6,6 +6,8 @@ export default defineConfig({
   testDir: ".",
   // One set of baselines, taken on CI's Linux runner.
   snapshotPathTemplate: "{testDir}/signed-off/{arg}{ext}",
+  // The default misses small colour changes.
+  expect: { toHaveScreenshot: { threshold: 0.01 } },
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   reporter: process.env.CI ? "line" : "list",

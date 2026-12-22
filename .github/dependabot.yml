@@ -11,3 +11,10 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+  - package-ecosystem: npm
+    directories: [/tests/fixtures/base-ui, /tests/fixtures/radix]
+    schedule:
+      interval: weekly
+    groups:
+      fixtures:
+        patterns: ["*"]

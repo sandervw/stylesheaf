@@ -22,7 +22,7 @@ No other context imports another. A shell calls contexts in turn and passes plai
 | Shell | Runs in | Imports | Does |
 |---|---|---|---|
 | `site/` | Node at build; browser at view | Next.js, Fumadocs, Tailwind, `registry/`, core | Renders docs, live previews, and mock-up pages to static files |
-| `scripts/` | Node at build | PostCSS, core | Reads each live library's theme and imports from `registry/`; writes one `registry.json` per base into `.registry/` for `shadcn build` |
+| `scripts/` | Node at build | PostCSS, TypeScript, core | Reads each live library's theme and imports from `registry/`; writes one `registry.json` per base into `.registry/` for `shadcn build` |
 | `worker/` | Cloudflare edge | core | Serves `site/out/` and maps each registry request's `{style}` to its base's folder; off production, points item dependencies at its own address |
 | `registry/` | User's project | React, Tailwind, Base UI or Radix | Component and theme source that installs into a developer's project |
 
