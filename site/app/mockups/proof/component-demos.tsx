@@ -170,7 +170,7 @@ export const COMPONENT_DEMOS: Record<string, ReactNode> = {
       </AccordionItem>
       <AccordionItem value="theme">
         <AccordionTrigger>Can I change the colours?</AccordionTrigger>
-        <AccordionContent>Every colour is a theme variable.</AccordionContent>
+        <AccordionContent>Mostly. Colours are theme variables, but link underlines stay red.</AccordionContent>
       </AccordionItem>
     </Accordion>
   ),

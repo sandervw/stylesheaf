@@ -14,18 +14,20 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 - Mission School's faces add-on is signed off: `face`, `empty`, and a `character` slot on Alert, Tooltip, and Dialog; sheet at `/mockups/mission-school/faces`.
 - Proof is signed off: theme, fourteen components with print-shop reactions, and noindex pages under `/mockups/proof`. Its ink masks come from `press_kit.py`; both libraries' red-pencil marks come from `pencil_kit.py`.
 - The showcase site has the home page's slices, each library's own library and component pages, and search. Mission School and Proof are `live` in the catalog.
+- The icon is Leaf S: `site/app/icon.svg`, `site/app/apple-icon.png`, and `docs/brand/icon-one-colour.svg` for the shadcn listing.
 - The registry serves every live library's components and theme for both bases, by full URL until shadcn lists us. UC-03 installs into the projects in `tests/fixtures/`; the look lock compares every signed-off component on CI.
-- Backlog: MVP issue #6 (`mvp`); enhancements #7 to #12; one issue per remaining library, #14 to #18.
+- Backlog: enhancements #7 to #12; one issue per remaining library, #14 to #18.
 - Reference images are local only, in `docs/inspiration/<library>/` (gitignored).
 
 ## Next
 
-1. #6 Launch: Lighthouse CI on the preview, the shadcn directory entry, and the CEO's rounds.
+1. The `@stylesheaf` directory PR waits on shadcn's team: `gh pr list -R shadcn-ui/ui --author sandervw --state all`. Once listed, move the site's install commands and UC-03 to the namespace.
+2. Turn the findings of the CEO's security, web performance, and SEO rounds into issues.
+3. Ask the CEO which library comes next (#14 to #18).
 
 ## Parked
 
 - React Aria as a third base.
-- The order of the other five libraries (#14 to #18); decided after launch.
 - Our own MCP server.
 
 ## Gotchas
