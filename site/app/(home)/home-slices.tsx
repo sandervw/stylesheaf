@@ -1,6 +1,7 @@
 /** The home page: a diagonal slice per library, each in its look. */
 import type { StaticImageData } from "next/image";
 import type { CSSProperties } from "react";
+import { preload } from "react-dom";
 import type { Library } from "../../../core/catalog/index.ts";
 import { SiteLinks } from "./site-links.tsx";
 import styles from "./home-slices.module.css";
@@ -30,10 +31,15 @@ const SLICE_ART: Record<string, SliceArt> = {
   proof: { scene: proofScene, sceneSmall: proofSceneSmall, plate: proofPlate, label: proofLabel },
 };
 
+/** Where the stylesheet switches to the small scenes. */
+const SMALL_WINDOW = "(max-width: 48rem)";
+
 /** One library's slice: its components, name, and share of the title. */
 function Slice({ library, place, isMiddle }: { library: Library; place: number; isMiddle: boolean }) {
   const art = SLICE_ART[library.slug];
   if (art === undefined) throw new Error(`No slice art for ${library.slug}`);
+  preload(art.sceneSmall.src, { as: "image", media: SMALL_WINDOW, fetchPriority: "high" });
+  preload(art.scene.src, { as: "image", media: `not all and ${SMALL_WINDOW}`, fetchPriority: "high" });
   const pictures = {
     "--place": place,
     "--scene": `url(${art.scene.src})`,

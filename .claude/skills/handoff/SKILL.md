@@ -22,7 +22,7 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 ## Next
 
 1. The `@stylesheaf` directory PR waits on shadcn's team: `gh pr list -R shadcn-ui/ui --author sandervw --state all`. Once listed, move the site's install commands and UC-03 to the namespace.
-2. Turn the findings of the CEO's security, web performance, and SEO rounds into issues.
+2. Once the CEO approves, add SPF and DMARC records for a domain that sends no mail, turn on DNSSEC and Always Use HTTPS in Cloudflare, and check each on the live domain.
 3. Ask the CEO which library comes next (#14 to #18).
 
 ## Parked
@@ -38,6 +38,8 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 - Check every look with graphics on; the `mockups` skill says how.
 - When CI runs the black-box suite slower than your machine, split the suite across runners; never raise the worker count.
 - A new outside script, font, or image host goes in `scripts/write-content-policies.ts`.
+- Pages carry their CSS inline, so a link to another page loads no stylesheet; measure page load on a first visit.
+- Next emits a JSX `<link rel="preload">` twice; call `preload()` from `react-dom`.
 - Pages built on Windows log 404s for Next's prefetch files, which the build misnames there.
 - An unquoted `: ` in an agent `description` breaks loading. Agent, skill, and hook changes need a session restart.
 - Escape backslashes in the blackbox-tester's `safeFlags` regexes as `\\`.

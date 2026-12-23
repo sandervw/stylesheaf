@@ -7,6 +7,10 @@ export const metadata: Metadata = {
   title: { default: "Stylesheaf", template: "%s · Stylesheaf" },
   description: "React and Tailwind component libraries, one per aesthetic.",
   metadataBase: new URL(SITE_URL),
+  // Each page's own address; link previews reuse its title and description.
+  alternates: { canonical: "./" },
+  openGraph: { type: "website", siteName: "Stylesheaf", url: "./" },
+  twitter: { card: "summary" },
 };
 
 /** The root document. */
