@@ -128,13 +128,29 @@
   }
 }
 
+/* High contrast mode: marks take the text colour, and plain borders replace torn edges. */
+@media (forced-colors: active) {
+  :root { --color-ms-mark: CanvasText; }
+  @layer components {
+    .ms-scrap::before {
+      inset: 0;
+      clip-path: none;
+      mask: none;
+      border: var(--ms-edge, 1px) solid;
+      border-radius: var(--ms-radius, 4px);
+      background-image: none;
+    }
+    .ms-scrap::after { content: none; }
+  }
+}
+
 @utility ms-paper-bone { --ms-paper: var(--color-ms-bone); --ms-texture: initial; --ms-cast: initial; }
 @utility ms-paper-page { --ms-paper: var(--color-ms-page); --ms-texture: initial; --ms-cast: initial; }
 @utility ms-paper-red { --ms-paper: var(--color-ms-red); --ms-texture: initial; --ms-cast: initial; }
 @utility ms-paper-teal { --ms-paper: var(--color-ms-teal); --ms-texture: initial; --ms-cast: initial; }
 @utility ms-paper-kraft { --ms-paper: var(--color-ms-kraft); --ms-texture: initial; --ms-cast: initial; }
 @utility ms-paper-ink { --ms-paper: #291e13; --ms-texture: initial; --ms-cast: initial; }
-@utility ms-paper-none { --ms-paper: transparent; --ms-texture: none; --ms-cast: none; }
+@utility ms-paper-none { --ms-paper: transparent; --ms-texture: none; --ms-cast: none; --ms-edge: 0px; }
 
 @utility ms-round { --ms-radius: 12px; --ms-side: 2px; }
 
@@ -164,14 +180,18 @@
   }
 }
 
-@utility ms-mark-error { --ms-line-a: var(--ms-pencil-stroke-a); --ms-line-b: var(--ms-pencil-stroke-b); }
+@utility ms-mark-error { --ms-line-a: var(--ms-pencil-stroke-a); --ms-line-b: var(--ms-pencil-stroke-b); --ms-edge: 3px; }
 
-@utility ms-mark-line { --ms-line-b: var(--ms-pencil-stroke-a); }
+@utility ms-mark-line {
+  --ms-line-b: var(--ms-pencil-stroke-a);
+  @media (forced-colors: active) { outline: 2px dashed; outline-offset: 3px; }
+}
 
 /* Linked text, underlined in red pencil on every line it wraps to. */
 @utility ms-mark-underline {
   background: var(--ms-pencil-stroke-short) 0 var(--ms-underline-place, calc(100% + 3px)) / 100% 10px no-repeat content-box;
   box-decoration-break: clone;
+  @media (forced-colors: active) { background: none; text-decoration: underline; }
 }
 
 /* The chosen value, bracketed in red pencil. */
@@ -208,12 +228,14 @@
   display: inline-block;
   background: currentColor;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3.2 5.6c4.6.3 9.2-.2 13.7.1.4.1.5.4.3.8-2 2.9-4 5.6-6.2 8.5-.3.4-.7.4-1 0C7.9 12 5.7 9.2 2.9 6.3c-.3-.3-.1-.7.3-.7z'/%3E%3C/svg%3E") center / contain no-repeat;
+  @media (forced-colors: active) { forced-color-adjust: none; color: CanvasText; }
 }
 
 @utility ms-icon-close {
   display: inline-block;
   background: currentColor;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 4.2c3.6 3.9 7.4 7.7 11 11.6M15.6 4.6C11.8 8 8 11.8 4.3 15.7' fill='none' stroke='%23000' stroke-width='2.3' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  @media (forced-colors: active) { forced-color-adjust: none; color: CanvasText; }
 }
 
 

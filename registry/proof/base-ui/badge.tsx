@@ -9,7 +9,7 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: "pf-pill-solid text-pf-paper",
+        default: "pf-pill-solid text-(--color-pf-paper)",
         secondary: "pf-pill-solid [--pf-colour:color-mix(in_oklab,var(--color-pf-ink)_16%,transparent)]",
         destructive: "text-pf-mark",
         outline: "",
