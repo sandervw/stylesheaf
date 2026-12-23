@@ -22,8 +22,7 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 ## Next
 
 1. The `@stylesheaf` directory PR waits on shadcn's team: `gh pr list -R shadcn-ui/ui --author sandervw --state all`. Once listed, move the site's install commands and UC-03 to the namespace.
-2. Once the CEO approves, add SPF and DMARC records for a domain that sends no mail, turn on DNSSEC and Always Use HTTPS in Cloudflare, and check each on the live domain.
-3. Ask the CEO which library comes next (#14 to #18).
+2. Ask the CEO which library comes next (#14 to #18).
 
 ## Parked
 
@@ -32,6 +31,7 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 
 ## Gotchas
 
+- The domain's SPF and DMARC records reject all mail. Change both before sending any from stylesheaf.dev.
 - `gh pr merge` is blocked by `.claude/hooks/require_reviews.py` until each required review has a PASS comment on the PR.
 - `pnpm test:blackbox` serves the last build in `site/out`; run `pnpm build` first.
 - Each library's theme and fonts load from `library.css` in its own mock-up folder; `global.css` holds only the site's styles and scans no library's pages.

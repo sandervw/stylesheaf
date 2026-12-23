@@ -24,6 +24,7 @@ In `scripts/`, run with `python` after `python -m pip install --require-hashes -
 - `screens.mjs <url> <region selector> <component selector> <folder>` (run with `node` from the repo): screenshots the region on the graphics card at device scales 1, 1.1, 1.25, 1.5, 1.75, and 2, with each component's box. It stops when no graphics card draws the page.
 - `edge_scan.py <folder>`: lists the component box edges with a one-pixel line on or just inside them, per scale.
 - `slice_art.mjs <site url> <library> <folder>` (run with `node` from the repo), then `slice_art.py <folder> <library> "site/app/(home)/slices"`: retakes a library's home page pictures from `/mockups/<library>/slice`, served by `pnpm preview` after `pnpm build`.
+- `social_picture.mjs <site url>` (run with `node` from the repo): retakes the link preview picture from the home page. Run it whenever the home page's look changes.
 
 ## Check every look with graphics on
 
