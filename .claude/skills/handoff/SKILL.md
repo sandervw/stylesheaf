@@ -31,6 +31,7 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 
 ## Gotchas
 
+- For a few seconds after a deploy, some Cloudflare locations miss the new files. Wait before checking the live site, and never cache `/_next/static/` for long: `_headers` also applies to 404s.
 - The domain's SPF and DMARC records reject all mail. Change both before sending any from stylesheaf.dev.
 - `gh pr merge` is blocked by `.claude/hooks/require_reviews.py` until each required review has a PASS comment on the PR.
 - `pnpm test:blackbox` serves the last build in `site/out`; run `pnpm build` first.
