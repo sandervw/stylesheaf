@@ -39,7 +39,6 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 - When CI runs the black-box suite slower than your machine, split the suite across runners; never raise the worker count.
 - A new outside script, font, or image host goes in `scripts/write-content-policies.ts`.
 - Pages carry their CSS inline, so a link to another page loads no stylesheet; measure page load on a first visit.
-- Next emits a JSX `<link rel="preload">` twice; call `preload()` from `react-dom`.
 - Pages built on Windows log 404s for Next's prefetch files, which the build misnames there.
 - An unquoted `: ` in an agent `description` breaks loading. Agent, skill, and hook changes need a session restart.
 - Escape backslashes in the blackbox-tester's `safeFlags` regexes as `\\`.
