@@ -56,6 +56,7 @@ Before showing the CEO any new or changed page:
 10. **Pick.** The CEO decides. Save the chosen set to `docs/mockups/<library>/` as JPEG, with a `README.md` naming the direction, its elements, and each file. A runner-up the CEO loves can become a library issue of its own. Check off the CEO to-do and close the issue.
 11. **Code it.** Build the theme, the twelve components, and the coded mock-up page on the library's branch. Only CSS, inline SVG, fonts, and images embedded in the theme carry the look. Compare full-page screenshots beside the chosen images and fix what differs.
     - Give each effect a per-component size.
+    - Every control, state, and focus ring stays visible with `forced-colors: active`, and no movement is animated under `prefers-reduced-motion: reduce`.
     - Keep the theme's embedded images within a size budget the CEO knows; Mission School's is about 70KB.
     - Stop the `site` preview before `pnpm build`; afterwards clear `site/.next` and restart it.
 12. **Agent recreation.** Before tuning the library, have agents recreate the chosen image as closely as they can.

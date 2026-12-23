@@ -53,7 +53,7 @@ function AccordionTrigger({
         <span
           aria-hidden
           data-slot="accordion-trigger-icon"
-          className="ms-icon-chevron size-4 shrink-0 transition-transform group-data-[state=open]/accordion-trigger:rotate-180"
+          className="ms-icon-chevron size-4 shrink-0 transition-transform motion-reduce:transition-none group-data-[state=open]/accordion-trigger:rotate-180"
         />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>

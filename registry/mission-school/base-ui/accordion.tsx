@@ -46,7 +46,7 @@ function AccordionTrigger({
         <span
           aria-hidden
           data-slot="accordion-trigger-icon"
-          className="ms-icon-chevron size-4 shrink-0 transition-transform group-aria-expanded/accordion-trigger:rotate-180"
+          className="ms-icon-chevron size-4 shrink-0 transition-transform motion-reduce:transition-none group-aria-expanded/accordion-trigger:rotate-180"
         />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
@@ -62,7 +62,7 @@ function AccordionContent({
   return (
     <AccordionPrimitive.Panel
       data-slot="accordion-content"
-      className="h-(--accordion-panel-height) overflow-hidden font-ms-type text-base text-ms-ink transition-[height] duration-200 data-ending-style:h-0 data-starting-style:h-0"
+      className="h-(--accordion-panel-height) overflow-hidden font-ms-type text-base text-ms-ink transition-[height] duration-200 motion-reduce:transition-none data-ending-style:h-0 data-starting-style:h-0"
       {...props}
     >
       <div
