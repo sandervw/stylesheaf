@@ -106,7 +106,8 @@ function componentItem({ library, imports }: LibrarySource, component: Component
 export function registryManifest(base: Base, sources: readonly LibrarySource[]): RegistryManifest {
   return {
     $schema: "https://ui.shadcn.com/schema/registry.json",
-    name: `stylesheaf-${base}`,
+    // shadcn's health check compares this with our listed name.
+    name: "stylesheaf",
     homepage: SITE_URL,
     items: sources.flatMap((source) => [
       themeItem(source),
