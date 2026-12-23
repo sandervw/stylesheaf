@@ -47,6 +47,6 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 - The shadcn CLI fills `{style}` only for a registry in `components.json` or its own index; `worker/index.ts` maps `base-*` styles to `/r/base-ui/` and the rest to `/r/radix/`.
 - Installed components run with shadcn's `tailwind.css`, which redefines `data-selected:` and others. Name theme colors in full in component code.
 - Installing again repeats the theme's `@property` rules in the user's CSS.
-- The shadcn CLI breaks a `&::before` nested inside `@media` in a `@utility`; nest the `@media` inside the `&::before`.
+- Inside a `@utility`, the shadcn CLI keeps an `@media` only around plain declarations. Rules for its `::before` go in a top-level `@media`. Check high contrast in an installed project; the site's own build hides this.
 - The look lock runs on Linux only. To accept a new look, commit `tests/look/signed-off/` from the failed CI run's `look-lock` artifact.
 - The `mockups` scripts read the user's OpenRouter key from `OPENROUTER_IMAGES_KEY`, the `image` skill's key file, or `~/.local/share/auth.json`.

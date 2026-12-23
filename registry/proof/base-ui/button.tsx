@@ -11,7 +11,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "pf-solid pf-ink-pull text-pf-paper",
+        default: "pf-solid pf-ink-pull text-(--color-pf-paper)",
         secondary: "pf-frame pf-ink-roll",
         outline: "pf-frame pf-ink-roll",
         ghost: UNFRAMED,
