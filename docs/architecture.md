@@ -75,6 +75,7 @@ docs/mockups/<library>/  image and coded mock-ups the CEO reviewed
 - **Supply chain:** registry items contain only files from `registry/`, declare dependencies by exact package name, and run no scripts. Dependabot watches every dependency; lockfile installs only.
 - **Untrusted input:** none at runtime; the site is static, and search runs over a prebuilt index.
 - **Secrets:** `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in GitHub Actions secrets and the local `.env`; preview deploys skip pull requests from forks.
+- **Domain:** Cloudflare redirects HTTP to HTTPS, refuses TLS below 1.2, and signs DNS with DNSSEC. The domain sends no mail, so its SPF and DMARC records reject any that claims to come from it.
 - **Headers:** `site/public/_headers` serves HSTS, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, and a policy against framing; HSTS is set nowhere else. Each page's own Content-Security-Policy tag allows scripts only from the site, Cloudflare Web Analytics, and the page's inline scripts by hash.
 
 ## 8. Risks
