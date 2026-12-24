@@ -1,0 +1,16 @@
+# Indiecraft mock-ups
+
+Direction: **Clay**. A stop-motion set on hot pink paper, everything modelled by hand in plasticine with a few wooden toy blocks.
+
+- Green, white, yellow, and black clay with lumpy rims, broad dents, and faint fingerprints; matte, under soft light from the upper right.
+- Headings are rolled out of clay; labels are pressed or stamped into it.
+- Pressing a clay surface anywhere leaves a thumbprint that slowly heals. Hovering leaves a faint one, and the chosen option keeps its print.
+- Typed letters drop in as wooden blocks. The chosen tab is a taller block on a green clay base.
+- A clay ball fills the checkbox dish, the accordion unrolls into a sheet, and the dialog squashes flat.
+- Keyboard focus lays a rolled black coil around the piece.
+- No animals.
+
+| File | Shows |
+|---|---|
+| `clay.jpg` | All twelve components on one sheet, AI-generated from a written description |
+| `clay-v1.html` | The first coded sheet, with every state working |
