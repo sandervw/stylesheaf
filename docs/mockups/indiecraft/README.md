@@ -6,7 +6,7 @@ Direction: **Clay**. A stop-motion set on hot pink paper, everything modelled by
 - Headings are rolled out of clay; labels are pressed or stamped into it.
 - Pressing a clay surface anywhere leaves a thumbprint that slowly heals. Hovering leaves a faint one, and the chosen option keeps its print.
 - Typed letters drop in as wooden blocks. The chosen tab is a taller block on a green clay base.
-- A clay ball fills the checkbox dish, the accordion unrolls into a sheet, and the dialog squashes flat.
+- A clay ball fills the checkbox dish, the accordion turns yellow as four lumps of fresh clay are pinched into the slab, and the dialog squashes flat.
 - Keyboard focus lays a rolled black coil around the piece.
 - No animals.
 
@@ -16,3 +16,4 @@ Direction: **Clay**. A stop-motion set on hot pink paper, everything modelled by
 | `clay-v1.html` | The first coded sheet |
 | `clay-v2.html` | The second coded sheet |
 | `clay-v3.html` | The third coded sheet, on the image's layout |
+| `clay-v4.html` | The fourth coded sheet, with the pinched accordion |
