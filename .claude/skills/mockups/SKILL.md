@@ -19,6 +19,7 @@ In `scripts/`, run with `python` after `python -m pip install --require-hashes -
 - `paper_kit.py <kit folder>`: prints Mission School's torn edges, top rim, shadow shapes, and paper grain as theme custom properties, from `texture.jpg` and `strips.jpg`.
 - `pencil_kit.py <prefix> [colour] [stroke width] [lightest pressure] [preview folder]`: prints red-pencil marks and a text grain as custom properties, drawn with pressure and paper tooth. Both libraries use width 2.9; Mission School's lightest pressure is 0.75, Proof's the default.
 - `press_kit.py <prefix>`: prints Proof's frames, pills, rules, crop marks, focus marks, and ink textures as masks.
+- `clay_kit.py docs/mockups/indiecraft/clay-kit registry/indiecraft/theme.css`: rewrites Indiecraft's clay filters, drawn pieces, wood grain, and accordion seams in its theme. `clay_seams.py` holds the cut edges.
 - `kit_splice.py <theme.css> <kit.css>`: replaces the theme's generated `:root` block with fresh kit output.
 - `close_match.py <image> <left,top,width,height> <screenshot> <out.jpg> [plain patch]`: scores a coded study against its crop and saves the pair; with a plain patch box, it also prints fine and coarse grain strength.
 - `screens.mjs <url> <region selector> <component selector> <folder>` (run with `node` from the repo): screenshots the region on the graphics card at device scales 1, 1.1, 1.25, 1.5, 1.75, and 2, with each component's box. It stops when no graphics card draws the page.
@@ -48,6 +49,9 @@ Draw each filtered piece once, then move it. The target is 60 frames a second.
 
 - Never move, fade, or resize an element that has a `filter`. Move a plain carrier with `will-change`, and filter the piece inside it.
 - Name texture images directly in the rule, never through a CSS variable.
+- Put a piece's shadow inside its SVG filter; Safari skips a filter that has a CSS `drop-shadow` after it.
+- Cut drawn pieces out with `clip-path`; Safari sometimes skips image masks.
+- Photograph every state in Firefox and WebKit too.
 - Lay marks such as thumbprints over the piece, outside its filter.
 - Give a movement that grows past full size a flat `perspective()`.
 - Keep the few hidden pieces that stall on first use at an opacity too low to see.

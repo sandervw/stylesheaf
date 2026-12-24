@@ -63,6 +63,19 @@ const LIBRARIES: readonly Library[] = [
       { name: "progress", primitiveBacked: true },
     ],
   },
+  {
+    slug: "indiecraft",
+    name: "Indiecraft",
+    era: "2000s",
+    description: "Soft clay and wooden toy blocks, squashed and thumbprinted by hand.",
+    inspirationSource: "https://cari.institute/aesthetics/indiecraft",
+    status: "mocking",
+    components: [
+      ...SHADCN_TWELVE,
+      { name: "clay", primitiveBacked: false },
+      { name: "wood", primitiveBacked: false },
+    ],
+  },
 ];
 
 /** Whether a library is listed, searchable, and open to search engines. */

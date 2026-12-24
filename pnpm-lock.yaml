@@ -224,6 +224,9 @@ importers:
       '@fontsource-variable/literata':
         specifier: 5.3.1
         version: 5.3.1
+      '@fontsource-variable/playpen-sans':
+        specifier: 5.3.1
+        version: 5.3.1
       '@fontsource/caveat':
         specifier: 5.3.1
         version: 5.3.1
@@ -753,6 +756,9 @@ packages:
 
   '@fontsource-variable/literata@5.3.1':
     resolution: {integrity: sha512-7RoXGs8zRVm1XR8YIkRrc07hTm+63elDGzMLqBpxI4k99USlITpRBhAYUK7gpl/rNY1ZrMGAdHbi9yg7omPthA==}
+
+  '@fontsource-variable/playpen-sans@5.3.1':
+    resolution: {integrity: sha512-jnQLLTn6LYfIVRD3mfzUM9TnSj7ioyFCOPclAQwoT8flRO94iRNm0oj4387IvrExv3Uk31/kESW/HN8RPseRAg==}
 
   '@fontsource/caveat@5.3.1':
     resolution: {integrity: sha512-iLWolDy4/kxYfQBOOfiTDNqTCKuGon5sU29GDXPyYJbR3FZABOpjQf+FTnEFhv7yCIY6klQZ1ex6oBi3umnSsQ==}
@@ -5418,6 +5424,8 @@ snapshots:
   '@floating-ui/utils@0.2.13': {}
 
   '@fontsource-variable/literata@5.3.1': {}
+
+  '@fontsource-variable/playpen-sans@5.3.1': {}
 
   '@fontsource/caveat@5.3.1': {}
 
