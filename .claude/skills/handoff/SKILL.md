@@ -22,7 +22,7 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 ## Next
 
 1. The `@stylesheaf` directory PR waits on shadcn's team: `gh pr list -R shadcn-ui/ui --author sandervw --state all`. Once listed, move the site's install commands and UC-03 to the namespace.
-2. Ask the CEO which library comes next (#14 to #18).
+2. Indiecraft (#14), on the `indiecraft` branch: the look is signed off in `docs/mockups/indiecraft/clay-v5.html`. Port it to a theme and components for both bases, then the coded review.
 
 ## Parked
 

@@ -42,6 +42,17 @@ Before showing the CEO any new or changed page:
 - Show every variant and state in the previews, links included.
 - Name each unstyled part to the CEO. Only what the CEO has been shown counts as signed off.
 
+## Keep filtered looks fast
+
+Draw each filtered piece once, then move it. The target is 60 frames a second.
+
+- Never move, fade, or resize an element that has a `filter`. Move a plain carrier with `will-change`, and filter the piece inside it.
+- Name texture images directly in the rule, never through a CSS variable.
+- Lay marks such as thumbprints over the piece, outside its filter.
+- Give a movement that grows past full size a flat `perspective()`.
+- Keep the few hidden pieces that stall on first use at an opacity too low to see.
+- Measure moving and still frames, with and without a graphics card.
+
 ## Steps
 
 1. **Group the references.** Sort `docs/inspiration/<library>/` into three to five directions by look; show a contact sheet grouped by direction for the CEO to adjust.

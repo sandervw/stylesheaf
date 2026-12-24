@@ -17,4 +17,4 @@ Direction: **Clay**. A stop-motion set on hot pink paper, everything modelled by
 | `clay-v2.html` | The second coded sheet |
 | `clay-v3.html` | The third coded sheet, on the image's layout |
 | `clay-v4.html` | The fourth coded sheet, with the pinched accordion |
-| `clay-v5.html` | The fifth coded sheet, with moving clay drawn once |
+| `clay-v5.html` | The signed-off sheet: moving clay is drawn once |
