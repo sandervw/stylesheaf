@@ -13,7 +13,7 @@ Work in the scratchpad, one folder per round. Report each round's image cost and
 
 In `scripts/`, run with `python` after `python -m pip install --require-hashes -r .claude/skills/mockups/requirements.txt`. `openrouter.py` calls OpenRouter with the user's key.
 
-- `generate.py <round> [id ...]`: makes each image in `<round>/prompts.json`, shaped `{"frame": "sheet" or "page", "library": "<name>", "images": [{"id", "style"}]}`. `sheet` is all twelve components on one page; `page` is a full showcase page (`frames.json`).
+- `generate.py <round> [id ...]`: makes each image in `<round>/prompts.json`, shaped `{"frame": "sheet" or "page", "library": "<name>", "images": [{"id", "style"}]}`. For `sheet`, `style` is the whole scene, all twelve components included; `page` is a full showcase page (`frames.json`).
 - `sheet.py <layout.json> <out.jpg> docs/inspiration/<library>`: a comparison sheet; the layout maps each group to `{"refs": ["01", ...], "images": ["<path>", ...]}`, paths relative to the layout.
 - `judge.py <image> ...`: the blind benchmark below.
 - `paper_kit.py <kit folder>`: prints Mission School's torn edges, top rim, shadow shapes, and paper grain as theme custom properties, from `texture.jpg` and `strips.jpg`.
@@ -45,7 +45,10 @@ Before showing the CEO any new or changed page:
 ## Steps
 
 1. **Group the references.** Sort `docs/inspiration/<library>/` into three to five directions by look; show a contact sheet grouped by direction for the CEO to adjust.
-2. **Round one.** Two or three component sheets per direction, more for the direction the CEO cares about most. Write each style as traits in plain words: palette, lines, shadows, type, texture, mood. Never name an artist, never pass a reference image.
+2. **Round one.** Two or three component sheets per direction, each taking a different approach, more for the direction the CEO cares about most. Never name an artist, never pass a reference image.
+    - Describe a photograph or film still of handmade things: material, palette, light, and layout.
+    - Describe each component as an object with its words in quotes: `a squashy clay pillow with "Save" pressed into it`.
+    - Use no web words: UI, web, page, screen, component, input, checkbox, dropdown, dialog, tooltip.
 3. **Show it side by side.** Make the sheet with each direction's references above its images, give a short read of each, and recommend. The CEO keeps and throws out.
 4. **Repeat runs** of the keepers, to see which looks hold steady.
 5. **Critique for uniqueness.** List the keepers' elements in two groups: already a web style, and rare in web components. Propose two or three mixes of the rare ones.
