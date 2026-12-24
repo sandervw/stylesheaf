@@ -13,5 +13,6 @@ Direction: **Clay**. A stop-motion set on hot pink paper, everything modelled by
 | File | Shows |
 |---|---|
 | `clay.jpg` | All twelve components on one sheet, AI-generated from a written description |
-| `clay-v1.html` | The first coded sheet, with every state working |
-| `clay-v2.html` | The second coded sheet, with every state working |
+| `clay-v1.html` | The first coded sheet |
+| `clay-v2.html` | The second coded sheet |
+| `clay-v3.html` | The third coded sheet, on the image's layout |
