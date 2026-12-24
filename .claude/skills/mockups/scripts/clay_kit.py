@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 import numpy
-from clay_seams import outline, outline_rules, seam_pictures
+from clay_seams import outline, outline_rules, seam_pictures, strip_outline
 from PIL import Image
 
 LIGHT_ANGLE, LIGHT_HEIGHT = 288, 46
@@ -75,13 +75,15 @@ TONES = {
     "white": Tone((0.82, 0.42, 0.43), 0),
     "green": Tone((0.60, 0.44, 0.05), 0.18),
     "yellow": Tone((0.80, 0.52, 0.02), 0.12),
+    "red": Tone((0.80, 0.36, 0.34), 0.12),
     "warm": Tone((0.82, 0.60, 0.48), 0),
 }
 # Clay standing on clay, and black clay, share the warm shade.
 SELECTORS = {
     "white": ".ic-skin-{size}",
     "green": ".ic-green > .ic-skin-{size}",
-    "yellow": ".ic-yellow > .ic-skin-{size}, .ic-field:has([aria-invalid='true']) > .ic-lump > .ic-skin-{size}",
+    "yellow": ".ic-yellow > .ic-skin-{size}",
+    "red": "[aria-invalid='true'] > .ic-lump > .ic-skin-{size}, .ic-field:has([aria-invalid='true']) > .ic-lump > .ic-skin-{size}",
     "warm": ".ic-black > .ic-skin-{size}, .ic-ground > * .ic-white:not(.ic-loop) > .ic-skin-{size}",
 }
 ROLL_DOME = "0.04 0.04 0.04 0.04 0.043 0.059 0.074 0.09 0.1 0.12 0.14 0.15 0.18 0.41 0.51 0.59 0.65 0.7 0.74 0.79 0.82 0.86 0.89 0.93 0.97"
@@ -104,6 +106,8 @@ ROLLS = {
 }
 # Safari drops a filter that is followed by a CSS drop-shadow.
 CONTACT = "<feDropShadow dx='0' dy='1' stdDeviation='1' flood-color='#280008' flood-opacity='.72'/>"
+STRIP_SIZE, STRIP_CAP = (120, 18), 12
+STRIP = Roll(4, 9, 0, 0, False, ".3 0 .1", ROLL_LIGHT)
 HAND_CUT = (
     "<filter id='c' x='-5%' y='-10%' width='110%' height='120%'><feTurbulence type='fractalNoise' baseFrequency='.022' numOctaves='1' seed='4'/>"
     "<feDisplacementMap in='SourceGraphic' scale='9' xChannelSelector='R' yChannelSelector='G'/><feGaussianBlur stdDeviation='.6'/></filter>"
@@ -228,6 +232,16 @@ def filter_url(markup: str) -> str:
     return 'url("data:image/svg+xml,' + quote(document, safe="/:=' ,") + '#c")'
 
 
+def strip_url() -> str:
+    """A thin roll of green clay, for underlines."""
+    width, height = STRIP_SIZE
+    document = (
+        f"<svg xmlns='http://www.w3.org/2000/svg' width='{width}' height='{height}'>{roll_filter(STRIP)}"
+        f"<g filter='url(#c)'><rect width='{width}' height='{height}' fill='none'/><path fill='#479a22' d='{strip_outline(width, STRIP_CAP)}'/></g></svg>"
+    )
+    return 'url("data:image/svg+xml,' + quote(document, safe="/:=' ,") + '")'
+
+
 def image_url(picture: Image.Image, quality: int, edge_quality: int = 70) -> str:
     """A WebP data URL."""
     packed = io.BytesIO()
@@ -255,6 +269,7 @@ def kit_rules(kit: Path) -> list[str]:
         rules.append(f"  --ic-{name}-edge: {outline(drawn)};")
     rules += [f"  --ic-seam-{name}: {image_url(picture, 20, 20)};" for name, picture in seam_pictures(kit).items()]
     rules += [f"  --ic-grain-{name}: {wood_grain(*grain)};" for name, grain in GRAINS.items()]
+    rules.append(f"  --ic-strip: {strip_url()};")
     thumb = Image.open(kit / "thumb.webp").resize((93, 100), Image.Resampling.LANCZOS)
     rules += [
         "}",

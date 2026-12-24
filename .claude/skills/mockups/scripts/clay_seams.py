@@ -100,3 +100,18 @@ def outline(picture: Image.Image) -> str:
         top.append(f"{across:.1%} {rows[0] / height:.1%}")
         bottom.append(f"{across:.1%} {(rows[-1] + 1) / height:.1%}")
     return f"polygon({', '.join(top + bottom[::-1])})"
+
+
+def strip_outline(width: int, cap: int) -> str:
+    """A thin roll with rounded ends; its middle repeats without a join."""
+    turns = numpy.linspace(0, numpy.pi / 2, 7)[:-1]
+    end = 5 * (1 - numpy.cos(turns))
+    middle = numpy.linspace(10, width - 7, 44)
+    # The left end leaves room for the shadow.
+    places = numpy.concatenate([5 + end, middle, width - 2 - end[::-1]])
+    ends = numpy.concatenate([numpy.sin(turns), numpy.ones(44), numpy.sin(turns)[::-1]])
+    wave = 2 * numpy.pi * (places - cap) / (width - 2 * cap)
+    centre = 6.8 + 0.5 * numpy.sin(wave) + 0.3 * numpy.sin(3 * wave + 1)
+    half = (5 + 0.5 * numpy.sin(2 * wave + 2) + 0.4 * numpy.sin(5 * wave)) * ends
+    edge = [*zip(places, centre - half), *zip(places[::-1], (centre + half)[::-1])]
+    return "M" + "L".join(f"{across:.1f} {down:.1f}" for across, down in edge) + "Z"

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const LINK = "rounded-md outline-none hover:ic-link focus-visible:ic-focus";
+const LINK = "rounded-md leading-[1.7] outline-none hover:ic-link focus-visible:ic-focus";
 
 const library = libraryBySlug("indiecraft");
 const shown = library.components.filter((component) => component.name in COMPONENT_DEMOS);
@@ -63,7 +63,7 @@ function Hero() {
 /** Indiecraft's mock-ups: the picked image, then every component in code. */
 export default function IndiecraftMockups() {
   return (
-    <div className="ic-paper grid min-h-screen grid-cols-1 gap-12 px-6 py-10 md:px-14">
+    <div className="ic-paper grid min-h-screen grid-cols-1 gap-12 px-6 pt-10 pb-48 md:px-14">
       <ImageMockup />
       <NavBar />
       <Hero />

@@ -33,6 +33,7 @@ import {
   Select,
   SelectContent,
   SelectItem,
+  SelectSeparator,
   SelectTrigger,
   SelectValue,
 } from "../../../../registry/indiecraft/base-ui/select.tsx";
@@ -133,6 +134,8 @@ export const COMPONENT_DEMOS: Record<string, ReactNode> = {
             {role.label}
           </SelectItem>
         ))}
+        <SelectSeparator />
+        <SelectItem value="principal" disabled>Principal</SelectItem>
       </SelectContent>
     </Select>
   ),
@@ -169,12 +172,14 @@ export const COMPONENT_DEMOS: Record<string, ReactNode> = {
       <TabsContent value="usage">Import it, then drop it in.</TabsContent>
       <TabsContent value="api">Same props as shadcn.</TabsContent>
     </Tabs>
-    <Tabs defaultValue="wet" className="max-w-md">
+    <Tabs defaultValue="props" className="max-w-md">
       <TabsList variant="line">
-        <TabsTrigger value="wet">Wet</TabsTrigger>
-        <TabsTrigger value="dry">Dry</TabsTrigger>
-        <TabsTrigger value="baked" disabled>Baked</TabsTrigger>
+        <TabsTrigger value="props">Props</TabsTrigger>
+        <TabsTrigger value="examples">Examples</TabsTrigger>
+        <TabsTrigger value="changes" disabled>Changes</TabsTrigger>
       </TabsList>
+      <TabsContent value="props">The plain-word style, for quieter tabs.</TabsContent>
+      <TabsContent value="examples">The green roll moves to the chosen word.</TabsContent>
     </Tabs>
     </div>
   ),

@@ -8,6 +8,7 @@ Direction: **Clay**. A stop-motion set on hot pink paper, everything modelled by
 - Typed letters drop in as wooden blocks. The chosen tab is a taller block on a green clay base.
 - A clay ball fills the checkbox dish, the accordion turns yellow as four lumps of fresh clay are pinched into the slab, and the dialog squashes flat.
 - Keyboard focus lays a rolled black coil around the piece.
+- Invalid fields are light red clay. Every underline is a thin roll of green clay.
 - No animals.
 
 | File | Shows |

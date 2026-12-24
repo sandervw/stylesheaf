@@ -149,7 +149,7 @@ function SelectSeparator({
   return (
     <SelectPrimitive.Separator
       data-slot="select-separator"
-      className={classNames("pointer-events-none mx-4 my-1 h-1.5 rounded-full bg-ic-black", className)}
+      className={classNames("pointer-events-none ic-strip mx-4 my-1", className)}
       {...props}
     />
   )
