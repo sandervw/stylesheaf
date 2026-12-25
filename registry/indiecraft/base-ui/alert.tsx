@@ -47,10 +47,21 @@ function ropeLength(words: string[]): number {
   return words.join("").length * FLAG + (words.length - 1) * GAP + 2 * ROPE_END
 }
 
+/** A word cut into pieces that each fit a rope. */
+function piecesOf(word: string, width: number): string[] {
+  const letters = Array.from(word)
+  const most = Math.max(1, Math.floor((width - 2 * ROPE_END) / FLAG))
+  if (letters.length <= most) return [word]
+  return Array.from({ length: Math.ceil(letters.length / most) }, (_, place) =>
+    letters.slice(place * most, (place + 1) * most).join("")
+  )
+}
+
 /** Splits words into ropes that fit the width. */
 function ropesOf(text: string, width: number): string[][] {
   const ropes: string[][] = []
-  for (const word of text.split(/\s+/).filter(Boolean)) {
+  const words = text.split(/\s+/).filter(Boolean)
+  for (const word of words.flatMap((whole) => piecesOf(whole, width))) {
     const rope = ropes.at(-1)
     if (rope && ropeLength([...rope, word]) <= width) rope.push(word)
     else ropes.push([word])

@@ -5,6 +5,7 @@ import claySheet from "../../../../docs/mockups/indiecraft/clay.jpg";
 import { Button } from "../../../../registry/indiecraft/base-ui/button.tsx";
 import { Clay } from "../../../../registry/indiecraft/base-ui/clay.tsx";
 import { Input } from "../../../../registry/indiecraft/base-ui/input.tsx";
+import { GITHUB_URL } from "../../../lib/layout.shared.tsx";
 import { COMPONENT_DEMOS } from "./component-demos.tsx";
 
 export const metadata: Metadata = {
@@ -51,7 +52,7 @@ function NavBar() {
       <span className="ic-heading ic-rolled text-4xl">{library.name}</span>
       <a className={LINK} href="#components">Docs</a>
       <a className={LINK} href="#components">Components</a>
-      <a className={LINK} href="https://github.com/sandervw/stylesheaf">GitHub</a>
+      <a className={LINK} href={GITHUB_URL}>GitHub</a>
       <div className="w-full sm:ml-auto sm:w-64">
         <Input aria-label="Search" placeholder="Search..." />
       </div>

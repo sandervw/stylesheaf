@@ -24,6 +24,26 @@ function lettersOf(input: HTMLInputElement): string {
   return input.type === "password" ? "•".repeat(input.value.length) : input.value
 }
 
+/** Calls back when code sets a field's value, which fires no event. */
+function watchValue(input: HTMLInputElement, onSet: () => void): () => void {
+  const own = Object.getOwnPropertyDescriptor(input, "value")
+  const value = own ?? Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")
+  if (!value) return () => {}
+  Object.defineProperty(input, "value", {
+    configurable: true,
+    enumerable: value.enumerable,
+    get: () => value.get?.call(input),
+    set: (text) => {
+      value.set?.call(input, text)
+      onSet()
+    },
+  })
+  return () => {
+    if (own) Object.defineProperty(input, "value", own)
+    else Reflect.deleteProperty(input, "value")
+  }
+}
+
 /** Spells a field's text in wooden blocks, over its own hidden letters. */
 function WoodLetters({ field }: { field: React.RefObject<HTMLInputElement | null> }) {
   const [letters, setLetters] = React.useState("")
@@ -48,9 +68,11 @@ function WoodLetters({ field }: { field: React.RefObject<HTMLInputElement | null
     const changes = ["input", "change", "scroll", "keydown", "blur"]
     for (const change of changes) input.addEventListener(change, readNextFrame)
     input.form?.addEventListener("reset", readNextFrame)
+    const stopWatching = watchValue(input, readNextFrame)
     return () => {
       for (const change of changes) input.removeEventListener(change, readNextFrame)
       input.form?.removeEventListener("reset", readNextFrame)
+      stopWatching()
     }
   }, [field, read])
 
