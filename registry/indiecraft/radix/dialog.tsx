@@ -146,7 +146,7 @@ function DialogDescription({
     <DialogPrimitive.Description
       data-slot="dialog-description"
       className={classNames(
-        "*:[a]:ic-link *:[a]:focus-visible:ic-focus",
+        "*:[a]:ic-link",
         className
       )}
       {...props}

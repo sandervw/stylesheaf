@@ -8,7 +8,7 @@ import { GITHUB_URL } from "../../lib/layout.shared.tsx";
 import { SearchDish } from "./search-dish.tsx";
 
 const library = libraryBySlug("indiecraft");
-const LINK = "rounded-md leading-[1.7] outline-none hover:ic-link focus-visible:ic-focus";
+const LINK = "leading-[1.7] hover:ic-link focus-visible:ic-link";
 
 /** A slab of clay; the open page's component is underlined. */
 const LIST_LOOK: ComponentListLook = {
@@ -26,7 +26,7 @@ function NavBar() {
   return (
     <nav aria-label="Site" className="ic-ground ic-ink relative isolate flex flex-wrap items-center gap-x-8 gap-y-4 rounded-[40px] px-9 py-5 text-xl">
       <Clay size="md" />
-      <a href="/" className="rounded-md outline-none focus-visible:ic-focus">
+      <a href="/" className="focus-visible:ic-link">
         <span className="ic-heading ic-rolled text-4xl">Stylesheaf</span>
       </a>
       <a href="/install" className={LINK}>

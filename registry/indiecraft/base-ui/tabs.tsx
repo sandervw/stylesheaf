@@ -72,13 +72,16 @@ function TabsTrigger({ className, children, ...props }: TabsPrimitive.Tab.Props)
 }
 
 /** The panel a tab shows. */
-function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {
+function TabsContent({ className, children, ...props }: TabsPrimitive.Panel.Props) {
   return (
     <TabsPrimitive.Panel
       data-slot="tabs-content"
-      className={classNames("ic-ink flex-1 text-xl outline-none focus-visible:ic-focus", className)}
+      className={classNames("ic-ink relative isolate flex-1 rounded-[24px] text-xl outline-none [--ic-coil-gap:-15px]", className)}
       {...props}
-    />
+    >
+      <Coil />
+      {children}
+    </TabsPrimitive.Panel>
   )
 }
 

@@ -112,6 +112,7 @@ SHARP_SCREEN = "(min-resolution: 2dppx) and (forced-colors: none)"
 SHARE = 0.5
 PLAIN_LUMP = ".ic-lump:not(.ic-loop) > *"
 STRIP_SIZE, STRIP_CAP = (120, 18), 12
+STRIPS = {"strip": "#479a22", "strip-black": "#2d2a2f"}
 STRIP = Roll(4, 9, 0, 0, False, ".3 0 .1", ROLL_LIGHT)
 HAND_CUT = (
     "<filter id='c' x='-5%' y='-10%' width='110%' height='120%'><feTurbulence type='fractalNoise' baseFrequency='.022' numOctaves='1' seed='4'/>"
@@ -237,12 +238,12 @@ def filter_url(markup: str) -> str:
     return 'url("data:image/svg+xml,' + quote(document, safe="/:=' ,") + '#c")'
 
 
-def strip_url() -> str:
-    """A thin roll of green clay, for underlines."""
+def strip_url(colour: str) -> str:
+    """A thin roll of clay, for underlines."""
     width, height = STRIP_SIZE
     document = (
         f"<svg xmlns='http://www.w3.org/2000/svg' width='{width}' height='{height}'>{roll_filter(STRIP)}"
-        f"<g filter='url(#c)'><rect width='{width}' height='{height}' fill='none'/><path fill='#479a22' d='{strip_outline(width, STRIP_CAP)}'/></g></svg>"
+        f"<g filter='url(#c)'><rect width='{width}' height='{height}' fill='none'/><path fill='{colour}' d='{strip_outline(width, STRIP_CAP)}'/></g></svg>"
     )
     return 'url("data:image/svg+xml,' + quote(document, safe="/:=' ,") + '")'
 
@@ -284,7 +285,7 @@ def kit_rules(kit: Path) -> list[str]:
         rules.append(f"  --ic-{name}-edge: {outline(drawn)};")
     rules += [f"  --ic-seam-{name}: {image_url(picture, 20, 20)};" for name, picture in seam_pictures(kit).items()]
     rules += [f"  --ic-grain-{name}: {wood_grain(*grain)};" for name, grain in GRAINS.items()]
-    rules.append(f"  --ic-strip: {strip_url()};")
+    rules += [f"  --ic-{name}: {strip_url(colour)};" for name, colour in STRIPS.items()]
     thumb = Image.open(kit / "thumb.webp").resize((93, 100), Image.Resampling.LANCZOS)
     rules += [
         "}",

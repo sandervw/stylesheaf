@@ -3,7 +3,7 @@
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion"
 
 import { cn as classNames } from "@/lib/utils"
-import { Clay, FreshClay } from "./clay"
+import { Clay, Coil, FreshClay } from "./clay"
 
 /** A stack of clay slabs that open and close. */
 function Accordion({ className, ...props }: AccordionPrimitive.Root.Props) {
@@ -17,9 +17,12 @@ function Accordion({ className, ...props }: AccordionPrimitive.Root.Props) {
 }
 
 /** One slab. */
-function AccordionItem({ className, ...props }: AccordionPrimitive.Item.Props) {
+function AccordionItem({ className, children, ...props }: AccordionPrimitive.Item.Props) {
   return (
-    <AccordionPrimitive.Item data-slot="accordion-item" className={classNames("ic-slab relative", className)} {...props} />
+    <AccordionPrimitive.Item data-slot="accordion-item" className={classNames("ic-slab relative isolate rounded-[30px]", className)} {...props}>
+      <Coil />
+      {children}
+    </AccordionPrimitive.Item>
   )
 }
 
