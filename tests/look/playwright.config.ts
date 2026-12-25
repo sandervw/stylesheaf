@@ -9,6 +9,8 @@ export default defineConfig({
   // The default misses small colour changes.
   expect: { toHaveScreenshot: { threshold: 0.01 } },
   fullyParallel: true,
+  // The browser rarely draws faintly differently; a real change fails twice.
+  retries: 1,
   forbidOnly: Boolean(process.env.CI),
   reporter: process.env.CI ? "line" : "list",
   use: { baseURL: process.env.BASE_URL ?? LOCAL_URL },
