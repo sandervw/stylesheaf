@@ -1,4 +1,6 @@
 """Generate a round's images from its prompts.json, skipping finished ones."""
+# Usage: python generate.py <round> [id ...]
+# prompts.json holds frame (sheet or page), library, and images (id, style).
 import json
 import pathlib
 import sys

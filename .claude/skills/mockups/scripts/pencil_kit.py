@@ -1,4 +1,6 @@
 """Draw red-pencil marks with pressure and paper tooth, as theme masks."""
+# Usage: python pencil_kit.py <prefix> [colour] [stroke width] [lightest pressure] [preview folder]
+# Width 2.9 for both libraries; Mission School's lightest pressure is 0.75.
 import base64
 import io
 import sys

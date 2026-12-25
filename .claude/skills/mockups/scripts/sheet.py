@@ -1,4 +1,6 @@
 """A sheet: each group's references above its generated images."""
+# Usage: python sheet.py <layout.json> <out.jpg> docs/inspiration/<library>
+# The layout maps each group to its refs and image paths.
 import json
 import pathlib
 import sys

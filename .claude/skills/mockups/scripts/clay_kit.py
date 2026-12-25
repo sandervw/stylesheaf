@@ -1,4 +1,5 @@
 """Write Indiecraft's clay filters and pictures into its theme."""
+# Usage: python clay_kit.py docs/mockups/indiecraft/clay-kit registry/indiecraft/theme.css
 import base64
 import io
 import re

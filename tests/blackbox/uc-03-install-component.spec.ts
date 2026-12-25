@@ -31,7 +31,7 @@ async function lookOf(button: Locator) {
     return {
       color: text.color,
       font: text.font,
-      hasFont: document.fonts.check(text.font),
+      hasFont: document.fonts.check(text.font, element.textContent ?? ""),
       size: [text.height, text.padding],
       paper: paper.backgroundColor,
       textures: [paper.backgroundImage, paper.backgroundBlendMode, paper.maskImage],
@@ -41,13 +41,15 @@ async function lookOf(button: Locator) {
   return { ...look, textures: textures.map((texture) => createHash("sha256").update(texture).digest("hex")) };
 }
 
-/** Opens a project's build as a site of its own. */
+/** Opens a project's build as a site of its own, fonts loaded. */
 async function openBuild(page: Page, project: string) {
   await page.route(`${INSTALLED_URL}/**`, (route) => {
     const { pathname } = new URL(route.request().url());
     return route.fulfill({ path: path.join(project, "dist", pathname === "/" ? "index.html" : pathname) });
   });
   await page.goto(INSTALLED_URL);
+  // Fonts count as ready until something drawn asks for one.
+  await expect(page.getByRole("button", { name: "Primary" })).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
 }
 

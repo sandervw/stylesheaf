@@ -1,4 +1,5 @@
 """A vision model scores unlabelled page designs, shuffled each run."""
+# Usage: python judge.py <image> ...
 import base64
 import io
 import json
