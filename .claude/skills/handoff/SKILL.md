@@ -13,7 +13,7 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 - Mission School is signed off: theme, twelve components, and the noindex pages `/mockups/mission-school` and `/mockups/mission-school/study` are live. Its torn edges, shadows, and grain come from `paper_kit.py` in the `mockups` skill, reading `docs/mockups/mission-school/paper-kit/`.
 - Mission School's faces add-on is signed off: `face`, `empty`, and a `character` slot on Alert, Tooltip, and Dialog; sheet at `/mockups/mission-school/faces`.
 - Proof is signed off: theme, fourteen components with print-shop reactions, and noindex pages under `/mockups/proof`. Its ink masks come from `press_kit.py`; both libraries' red-pencil marks come from `pencil_kit.py`.
-- Indiecraft is signed off: theme, thirteen components, and noindex pages under `/mockups/indiecraft`. Its clay and wood are materials that install with its components. `clay_kit.py` writes the theme's filters; `clay_slab.mjs` makes `site/app/indiecraft/slab.webp`, the tiled clay behind the props tables.
+- Indiecraft is live, and the CEO plans to rework its latest details: theme, thirteen components, and noindex pages under `/mockups/indiecraft`. Its clay and wood are materials that install with its components. `clay_kit.py` writes the theme's filters; `clay_slab.mjs` makes `site/app/indiecraft/slab.webp`, the tiled clay behind the props tables.
 - The showcase site has the home page's slices, each library's own library and component pages, and search. All three libraries are `live`; the catalog's order is the home page's.
 - The icon is Leaf S: `site/app/icon.svg`, `site/app/apple-icon.png`, and `docs/brand/icon-one-colour.svg` for the shadcn listing.
 - The registry serves every live library's components and theme for both bases, by full URL until shadcn lists us. UC-03 installs into the projects in `tests/fixtures/`; the look lock compares every signed-off component on CI.
@@ -22,8 +22,10 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 
 ## Next
 
-1. The `@stylesheaf` directory PR waits on shadcn's team: `gh pr list -R shadcn-ui/ui --author sandervw --state all`. Once listed, move the site's install commands and UC-03 to the namespace.
-2. Ask the CEO which library comes next (#15 to #18).
+1. Ask the CEO what to change in Indiecraft before touching it. Parts the CEO has not signed off: the tab's clay ring, the thicker green link underline on focus, the tooltip pole's yellow dab, the checkbox's near rim, the accordion's cracks and shadow, the dialog's clay "×", and Proof's smaller focus crop marks.
+2. Faults the `look-reviewer` still reports in Indiecraft: square green tint on selected letters, the accordion's tight focus coil, flat dish bottoms, no thumbprint on the checkbox, flat bunting rope and knots, a tooltip flag that doesn't wrap its pole, and the flat "No homework yet" heading. Fix only those the CEO picks.
+3. The `@stylesheaf` directory PR waits on shadcn's team: `gh pr list -R shadcn-ui/ui --author sandervw --state all`. Once listed, move the site's install commands and UC-03 to the namespace.
+4. Corporate Cyberspace comes next, once the CEO says go: sort its references into directions on one sheet.
 
 ## Parked
 
