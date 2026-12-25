@@ -1,4 +1,4 @@
-import { type Base, basesOf, type Component, componentTitle, type Library } from "./library.ts";
+import { type Base, basesOf, type Component, componentTitle, installedComponents, type Library } from "./library.ts";
 import { componentItemName, itemUrl, SITE_URL, themeItemName } from "./registry-item.ts";
 
 /** A stylesheet as nested objects, keyed by selector, at-rule, or property. */
@@ -111,7 +111,7 @@ export function registryManifest(base: Base, sources: readonly LibrarySource[]):
     homepage: SITE_URL,
     items: sources.flatMap((source) => [
       themeItem(source),
-      ...source.library.components.map((component) => componentItem(source, component, base)),
+      ...installedComponents(source.library).map((component) => componentItem(source, component, base)),
     ]),
   };
 }

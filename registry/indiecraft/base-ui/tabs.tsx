@@ -25,7 +25,7 @@ const tabsListVariants = cva(
     variants: {
       variant: {
         default: "ic-shelf",
-        line: "ic-line pb-3",
+        line: "py-3",
       },
     },
     defaultVariants: {

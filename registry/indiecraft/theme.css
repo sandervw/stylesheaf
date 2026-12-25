@@ -153,6 +153,7 @@
     transition: opacity 120ms, transform 300ms cubic-bezier(0.3, 1.7, 0.5, 1);
   }
   .ic-coil::before { content: ""; position: absolute; inset: 0; border: 6px solid var(--color-ic-black); border-radius: inherit; }
+  .ic-ground > .ic-coil { display: none; }
   :focus-visible > .ic-coil, .ic-field:focus-within > .ic-coil { opacity: 1; transform: none; }
 
   /* A wooden toy block, seen almost front-on. */
@@ -270,15 +271,8 @@
   .ic-tab > .ic-ring { position: absolute; inset: auto -22px -34px -18px; height: 62px; will-change: transform, opacity; opacity: 0; transform: scale(0.6, 0.15); transition: transform 350ms cubic-bezier(0.3, 1.7, 0.5, 1), opacity 100ms; }
   .ic-tab:is([data-active], [data-state="active"]) > .ic-ring { opacity: 1; transform: none; }
 
-  /* Plain words, the chosen one on a roll of green clay. */
-  .ic-line .ic-tab { --ic-coil-gap: -4px -10px -14px; transform: none; }
-  .ic-line .ic-tab-block { height: 40px !important; }
-  .ic-line .ic-block::before, .ic-line .ic-block::after { display: none; }
-  .ic-line .ic-wood { padding: 0 6px; color: inherit; background: none; box-shadow: none !important; }
-  .ic-line .ic-ring { inset: auto -4px -9px; height: 0.56em; clip-path: none; background: none; }
-
   /* A thin roll of green clay: underlines and rules. */
-  .ic-strip, .ic-line .ic-ring, .ic-underlined::after {
+  .ic-strip, .ic-underlined::after {
     border: solid transparent;
     border-width: 0 0.37em 0.56em;
     border-image: var(--ic-strip) 0 10% 100% round;
@@ -360,7 +354,7 @@
     .ic-typed[data-lettered] { letter-spacing: normal; color: FieldText; -webkit-text-fill-color: FieldText; }
     .ic-pennant, .ic-cloth { border: 1px solid ButtonBorder; }
     .ic-skin { border: 1px solid ButtonBorder; }
-    .ic-strip, .ic-line .ic-ring, .ic-underlined::after { border-width: 0 0 3px; border-image: none; }
+    .ic-strip, .ic-underlined::after { border-width: 0 0 3px; border-image: none; }
     .ic-coil::before { border: 3px solid Highlight; }
     .ic-block { border: 1px solid ButtonBorder; }
     .ic-ball, .ic-ring, .ic-cross, .ic-wedge { forced-color-adjust: none; background: CanvasText; }

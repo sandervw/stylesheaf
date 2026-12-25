@@ -2,7 +2,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import postcss, { type ChildNode, type Container } from "postcss";
 import typescript from "typescript";
-import { type Base, BASES, type CssRules, liveLibraries, type LibrarySource, registryManifest, sourcePath } from "../core/catalog/index.ts";
+import { type Base, BASES, type CssRules, installedComponents, liveLibraries, type LibrarySource, registryManifest, sourcePath } from "../core/catalog/index.ts";
 
 const MANIFEST_FOLDER = ".registry";
 
@@ -34,7 +34,7 @@ function readSources(base: Base): LibrarySource[] {
     library,
     theme: addRules(postcss.parse(readFileSync(`registry/${library.slug}/theme.css`, "utf8")), {}),
     imports: Object.fromEntries(
-      library.components.map((component) => {
+      installedComponents(library).map((component) => {
         const source = readFileSync(sourcePath(library, component, base), "utf8");
         return [component.name, typescript.preProcessFile(source).importedFiles.map((imported) => imported.fileName)];
       }),

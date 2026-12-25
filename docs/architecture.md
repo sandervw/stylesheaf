@@ -37,7 +37,7 @@ No other context imports another. A shell calls contexts in turn and passes plai
 
 ## 3. Domain model
 
-- **Library:** slug, name, era, one-line description, inspiration source, status (`mocking`, `signed-off`, `live`), components. Slugs are unique kebab-case. Only `live` libraries appear in the registry and the site's library list; a `signed-off` library's pages are unlisted and noindex; a `mocking` library shows only on its mock-up page.
+- **Library:** slug, name, era, one-line description, inspiration source, status (`mocking`, `signed-off`, `live`), components, materials. Slugs are unique kebab-case. Only `live` libraries appear in the registry and the site's library list; a `signed-off` library's pages are unlisted and noindex; a `mocking` library shows only on its mock-up page.
 - **Component:** shadcn name (such as `button`), whether it is primitive-backed. A primitive-backed component has both a Base UI and a Radix variant; a plain component has one source shared by both bases.
 - **Base:** `base-ui` or `radix`. A shadcn style beginning `base-` maps to `base-ui`; every other style, and no style, maps to `radix`.
 - **Registry item:** `<library>-<component>` installing to `@ui/<component>.tsx`, depending on `<library>-theme` and on each component it imports; its npm packages come from its imports. The theme item carries the library's CSS variables, fonts, and textures as rules the CLI merges. Install command, one per base: `npx shadcn@latest add https://stylesheaf.dev/r/<base>/<library>-<component>.json`.

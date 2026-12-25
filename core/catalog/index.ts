@@ -6,6 +6,7 @@ export {
   baseOfStyle,
   basesOf,
   componentTitle,
+  installedComponents,
   isLive,
   libraryBySlug,
   liveLibraries,

@@ -12,6 +12,7 @@ The ubiquitous language of Stylesheaf, one line per term, grouped by bounded con
 - **Component:** one UI element in a library, named as in shadcn.
 - **Primitive-backed component:** a component that wraps a headless primitive, so it has a variant per base.
 - **Plain component:** a component built from styled HTML, with one source for both bases.
+- **Material:** a plain component that a library's other components are made of, installed with them and left out of its component list.
 - **Base:** the headless primitive library a developer's project uses: `base-ui` or `radix`.
 - **Variant:** one base's source for a primitive-backed component.
 - **Style:** the shadcn style named in a developer's `components.json`; it decides their base.

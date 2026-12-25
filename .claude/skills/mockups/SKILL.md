@@ -73,6 +73,8 @@ Draw each filtered piece once, then move it. The target is 60 frames a second.
 9. **Blind benchmark.** Generate one baseline page in the nearest known web style with the same `page` frame, then run `judge.py` on the finalists and the baseline. The script shows the images unlabelled, shuffled, with no hints, eight times. Lower familiarity and higher distinctness win; usability flags what the code must fix.
 10. **Pick.** The CEO decides. Save the chosen set to `docs/mockups/<library>/` as JPEG, with a `README.md` naming the direction, its elements, and each file. A runner-up the CEO loves can become a library issue of its own. Check off the CEO to-do and close the issue.
 11. **Code it.** Build the theme, the twelve components, and the coded mock-up page on the library's branch. Only CSS, inline SVG, fonts, and images embedded in the theme carry the look. Compare full-page screenshots beside the chosen images and fix what differs.
+    - Copy the newest library's coded mock-up page: same sections, elements, words, and order. Change only the look, the library's name, and the lines that describe its look.
+    - Every library has the twelve components and `empty`. Ask the CEO before adding any other component, variant, or example.
     - Give each effect a per-component size.
     - Every control, state, and focus ring stays visible with `forced-colors: active`, and no movement is animated under `prefers-reduced-motion: reduce`.
     - Keep the theme's embedded images within a size budget the CEO knows; Mission School's is about 70KB.
