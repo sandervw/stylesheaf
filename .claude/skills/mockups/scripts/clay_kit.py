@@ -104,7 +104,6 @@ ROLLS = {
     ".ic-rolled": Roll(3.3, 12, 0.05, 0.42, True, ".36 .25 .24", ROLL_LIGHT),
     ".ic-coil::before": Roll(3, 4, 0.14, 0.8, False, ".4 0 .14", ROLL_LIGHT),
     ".ic-loop > .ic-skin": Roll(3, 4, 0.14, 0.8, False, ".4 0 .14", PINK_LIGHT),
-    ".ic-ground .ic-loop > .ic-skin": Roll(3, 4, 0.14, 0.8, False, ".36 .25 .24", ROLL_LIGHT),
 }
 # Safari drops a filter that is followed by a CSS drop-shadow.
 CONTACT = "<feDropShadow dx='0' dy='{size}' stdDeviation='{size}' flood-color='#280008' flood-opacity='.72'/>"
