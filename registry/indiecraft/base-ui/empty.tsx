@@ -77,7 +77,7 @@ function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <p
       data-slot="empty-description"
-      className={classNames("[&>a]:ic-link [&>a]:focus-visible:ic-focus", className)}
+      className={classNames("[&>a]:ic-anchor", className)}
       {...props}
     />
   )

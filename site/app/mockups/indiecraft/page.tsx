@@ -18,7 +18,7 @@ const IMAGE_MOCKUPS: { image: StaticImageData; caption: string }[] = [
 ];
 
 const SLAB = "ic-ground ic-ink relative isolate";
-const LINK = "rounded-md leading-[1.7] outline-none hover:ic-link focus-visible:ic-focus";
+const LINK = "leading-[1.7] hover:ic-anchor focus-visible:ic-anchor";
 
 const library = libraryBySlug("indiecraft");
 
@@ -33,7 +33,7 @@ function ImageMockups() {
         {IMAGE_MOCKUPS.map(({ image, caption }) => (
           <figure key={caption} className={`${SLAB} grid gap-3 rounded-[36px] p-6`}>
             <Clay size="lg" />
-            <a href={image.src} className="block rounded-2xl outline-none focus-visible:ic-focus">
+            <a href={image.src} className="block rounded-2xl focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ic-black">
               <img src={image.src} width={image.width} height={image.height} alt={caption} loading="lazy" className="h-72 w-full rounded-2xl object-cover object-top" />
             </a>
             <figcaption className="text-lg">{caption}</figcaption>

@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { Tabs as TabsPrimitive } from "radix-ui"
 
 import { cn as classNames } from "@/lib/utils"
-import { Coil } from "./clay"
+import { Coil, Seat } from "./clay"
 import { WoodBlock } from "./wood"
 
 /** Tabs: a row of wooden blocks and the panel they switch. */
@@ -22,7 +22,7 @@ function Tabs({ className, orientation = "horizontal", ...props }: React.Compone
 }
 
 const tabsListVariants = cva(
-  "group/tabs-list relative isolate inline-flex w-fit max-w-full flex-wrap items-end gap-x-6 gap-y-10 group-data-[orientation=vertical]/tabs:h-fit group-data-[orientation=vertical]/tabs:flex-col group-data-[orientation=vertical]/tabs:items-stretch group-data-[orientation=vertical]/tabs:gap-10",
+  "group/tabs-list relative isolate inline-flex w-fit max-w-full flex-wrap items-end gap-x-8 gap-y-10 group-data-[orientation=vertical]/tabs:h-fit group-data-[orientation=vertical]/tabs:flex-col group-data-[orientation=vertical]/tabs:items-stretch group-data-[orientation=vertical]/tabs:gap-10",
   {
     variants: {
       variant: {
@@ -64,20 +64,24 @@ function TabsTrigger({ className, children, ...props }: React.ComponentProps<typ
       {...props}
     >
       <Coil />
+      <Seat half="back" />
       <WoodBlock className="ic-tab-block">{children}</WoodBlock>
-      <span aria-hidden className="ic-ring ic-green" />
+      <Seat half="front" />
     </TabsPrimitive.Trigger>
   )
 }
 
 /** The panel a tab shows. */
-function TabsContent({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Content>) {
+function TabsContent({ className, children, ...props }: React.ComponentProps<typeof TabsPrimitive.Content>) {
   return (
     <TabsPrimitive.Content
       data-slot="tabs-content"
-      className={classNames("ic-ink flex-1 text-xl outline-none focus-visible:ic-focus", className)}
+      className={classNames("ic-ink relative isolate flex-1 rounded-[24px] text-xl outline-none", className)}
       {...props}
-    />
+    >
+      <Coil className="[--ic-coil-gap:-15px]" />
+      {children}
+    </TabsPrimitive.Content>
   )
 }
 
