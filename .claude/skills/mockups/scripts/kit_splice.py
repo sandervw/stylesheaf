@@ -1,4 +1,5 @@
 """Replace a theme's generated :root block with fresh kit output."""
+# Usage: python kit_splice.py <theme.css> <kit.css>
 import re
 import sys
 from pathlib import Path

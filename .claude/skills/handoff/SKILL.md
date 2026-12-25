@@ -37,7 +37,7 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 - `gh pr merge` is blocked by `.claude/hooks/require_reviews.py` until each required review has a PASS comment on the PR.
 - `pnpm test:blackbox` serves the last build in `site/out`; run `pnpm build` first.
 - Each library's theme and fonts load from `library.css` in its own mock-up folder; `global.css` holds only the site's styles and scans no library's pages.
-- Check every look with graphics on; the `mockups` skill says how.
+- `BASE_URL=<site> pnpm test:look page-match` checks a running dev server without a build.
 - When CI runs the black-box suite slower than your machine, split the suite across runners; never raise the worker count.
 - A new outside script, font, or image host goes in `scripts/write-content-policies.ts`.
 - Pages carry their CSS inline, so a link to another page loads no stylesheet; measure page load on a first visit.

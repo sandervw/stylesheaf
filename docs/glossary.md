@@ -40,4 +40,6 @@ The ubiquitous language of Stylesheaf, one line per term, grouped by bounded con
 - **Coded mock-up:** a real page in the site showing a library's components, reviewed locally beside the image mock-ups.
 - **Preview link:** the URL where a pull request's build is deployed for review.
 - **Sign-off:** the CEO's approval of a look, in a local review or on a preview link.
+- **Page match:** the check that every library's coded mock-up page has the same sections, elements, and words.
+- **Look review:** a fresh agent's faults in a library's component photos, before the CEO sees them.
 - **Look lock:** screenshot comparisons of signed-off pages that fail CI when the look changes.

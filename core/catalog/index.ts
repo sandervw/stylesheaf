@@ -1,6 +1,7 @@
 /** The catalog's public entry: libraries, bases, install commands, and the registry manifest. */
 export type { Base, Component, Library, LibraryStatus } from "./library.ts";
 export {
+  allLibraries,
   BASE_NAMES,
   BASES,
   baseOfStyle,

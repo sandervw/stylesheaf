@@ -1,12 +1,6 @@
-import { expect, test, type Locator } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { signedOffLibraries } from "../../core/catalog/index.ts";
-
-/** Components that need opening to show their look, and how. */
-const OPENERS: Record<string, (section: Locator) => Promise<void>> = {
-  dialog: (section) => section.getByRole("button", { name: "Open dialog" }).click(),
-  select: (section) => section.getByRole("combobox").click(),
-  tooltip: (section) => section.getByRole("button", { name: "Hover me" }).hover(),
-};
+import { OPENERS } from "./openers.ts";
 
 for (const library of signedOffLibraries()) {
   for (const { name } of library.components) {

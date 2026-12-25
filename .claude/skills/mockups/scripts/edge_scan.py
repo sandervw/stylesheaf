@@ -1,4 +1,5 @@
 """List the straightest lines just inside component box edges, per scale."""
+# Usage: python edge_scan.py <folder from screens.mjs>
 import json
 import sys
 from pathlib import Path

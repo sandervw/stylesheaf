@@ -1,4 +1,5 @@
 """Shrink slice_art.mjs screenshots into the home page's WebP pictures."""
+# Usage: python slice_art.py <folder> <library> "site/app/(home)/slices"
 import sys
 from pathlib import Path
 

@@ -11,7 +11,7 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   reporter: process.env.CI ? "line" : "list",
-  use: { baseURL: LOCAL_URL },
+  use: { baseURL: process.env.BASE_URL ?? LOCAL_URL },
   projects: [{ name: "desktop", use: { ...devices["Desktop Chrome"] } }],
-  webServer: LOCAL_SERVER,
+  webServer: process.env.BASE_URL ? undefined : LOCAL_SERVER,
 });

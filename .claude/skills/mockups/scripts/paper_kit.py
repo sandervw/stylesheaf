@@ -1,4 +1,6 @@
 """Print Mission School's torn edges and paper grain as tiles."""
+# Usage: python paper_kit.py <kit folder>
+# The folder holds texture.jpg and strips.jpg.
 import base64
 import io
 import sys

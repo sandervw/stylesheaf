@@ -1,4 +1,5 @@
 """Print Proof's inked frames, rules, crop marks, and rolled ink as masks."""
+# Usage: python press_kit.py <prefix>
 import sys
 from urllib.parse import quote
 
