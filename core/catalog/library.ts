@@ -20,6 +20,8 @@ export interface Library {
   inspirationSource?: string;
   status: LibraryStatus;
   components: readonly Component[];
+  /** Plain components the listed ones are made of. */
+  materials?: readonly Component[];
 }
 
 const SHADCN_TWELVE: readonly Component[] = [
@@ -49,6 +51,22 @@ const LIBRARIES: readonly Library[] = [
       ...SHADCN_TWELVE,
       { name: "empty", primitiveBacked: false },
       { name: "face", primitiveBacked: false },
+    ],
+  },
+  {
+    slug: "indiecraft",
+    name: "Indiecraft",
+    era: "2000s",
+    description: "Soft clay and wooden toy blocks, squashed and thumbprinted by hand.",
+    inspirationSource: "https://cari.institute/aesthetics/indiecraft",
+    status: "live",
+    components: [
+      ...SHADCN_TWELVE,
+      { name: "empty", primitiveBacked: false },
+    ],
+    materials: [
+      { name: "clay", primitiveBacked: false },
+      { name: "wood", primitiveBacked: false },
     ],
   },
   {
@@ -92,6 +110,11 @@ export function libraryBySlug(slug: string): Library {
     throw new Error(`No library ${slug}`);
   }
   return library;
+}
+
+/** Every component a library installs, its materials included. */
+export function installedComponents(library: Library): readonly Component[] {
+  return [...library.components, ...(library.materials ?? [])];
 }
 
 /** A component's name as a heading: `button` becomes `Button`. */

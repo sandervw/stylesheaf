@@ -8,6 +8,7 @@ import cutoutMarks from "../../../../docs/mockups/mission-school/cutout-marks.jp
 import faceKit from "../../../../docs/mockups/mission-school/face-kit.jpg";
 import { Button } from "../../../../registry/mission-school/base-ui/button.tsx";
 import { Input } from "../../../../registry/mission-school/base-ui/input.tsx";
+import { GITHUB_URL } from "../../../lib/layout.shared.tsx";
 import { COMPONENT_DEMOS } from "./component-demos.tsx";
 
 export const metadata: Metadata = {
@@ -53,7 +54,7 @@ function NavBar() {
       <span className="text-xl font-bold">{library.name}</span>
       <a href="#components" className="ms-focus hover:ms-mark-underline">Docs</a>
       <a href="#components" className="ms-focus hover:ms-mark-underline">Components</a>
-      <a href="https://github.com/sandervw/stylesheaf" className="ms-focus hover:ms-mark-underline">GitHub</a>
+      <a href={GITHUB_URL} className="ms-focus hover:ms-mark-underline">GitHub</a>
       <Input aria-label="Search" placeholder="Search..." className="ml-auto w-48" />
     </nav>
   );

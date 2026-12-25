@@ -2,7 +2,7 @@
 
 Open-source React and Tailwind component libraries, one per aesthetic. Each library commits fully to one period look and keeps shadcn's component names and props, so it drops into a shadcn project.
 
-Two libraries are live: **Mission School**, inspired by the [CARI aesthetic](https://cari.institute/aesthetics/mission-school), and **Proof**, a printer's press proof marked up in red pencil.
+Three libraries are live: **Mission School**, inspired by the [CARI aesthetic](https://cari.institute/aesthetics/mission-school); **Indiecraft**, soft clay and wooden toy blocks, inspired by [its own](https://cari.institute/aesthetics/indiecraft); and **Proof**, a printer's press proof marked up in red pencil.
 
 ## Install a component
 

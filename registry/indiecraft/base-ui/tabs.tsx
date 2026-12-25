@@ -1,0 +1,85 @@
+"use client"
+
+import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
+import { cva, type VariantProps } from "class-variance-authority"
+
+import { cn as classNames } from "@/lib/utils"
+import { Coil } from "./clay"
+import { WoodBlock } from "./wood"
+
+/** Tabs: a row of wooden blocks and the panel they switch. */
+function Tabs({ className, orientation = "horizontal", ...props }: TabsPrimitive.Root.Props) {
+  return (
+    <TabsPrimitive.Root
+      data-slot="tabs"
+      data-orientation={orientation}
+      orientation={orientation}
+      className={classNames("group/tabs flex gap-4 data-[orientation=horizontal]:flex-col", className)}
+      {...props}
+    />
+  )
+}
+
+const tabsListVariants = cva(
+  "group/tabs-list relative isolate inline-flex w-fit max-w-full flex-wrap items-end gap-x-6 gap-y-10 group-data-[orientation=vertical]/tabs:h-fit group-data-[orientation=vertical]/tabs:flex-col group-data-[orientation=vertical]/tabs:items-stretch group-data-[orientation=vertical]/tabs:gap-10",
+  {
+    variants: {
+      variant: {
+        default: "ic-shelf",
+        line: "py-3",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+    },
+  }
+)
+
+/** The row of blocks. */
+function TabsList({
+  className,
+  variant = "default",
+  activateOnFocus = true,
+  ...props
+}: TabsPrimitive.List.Props & VariantProps<typeof tabsListVariants>) {
+  return (
+    <TabsPrimitive.List
+      data-slot="tabs-list"
+      data-variant={variant}
+      activateOnFocus={activateOnFocus}
+      className={classNames(tabsListVariants({ variant }), className)}
+      {...props}
+    />
+  )
+}
+
+/** One block; the chosen one stands taller, on green clay. */
+function TabsTrigger({ className, children, ...props }: TabsPrimitive.Tab.Props) {
+  return (
+    <TabsPrimitive.Tab
+      data-slot="tabs-trigger"
+      className={classNames(
+        "ic-tab ic-ink relative isolate inline-flex cursor-pointer items-center justify-center text-xl whitespace-nowrap outline-none data-disabled:ic-dry [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+        className
+      )}
+      {...props}
+    >
+      <Coil />
+      <WoodBlock className="ic-tab-block">{children}</WoodBlock>
+      <span aria-hidden className="ic-ring ic-green" />
+    </TabsPrimitive.Tab>
+  )
+}
+
+/** The panel a tab shows. */
+function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {
+  return (
+    <TabsPrimitive.Panel
+      data-slot="tabs-content"
+      className={classNames("ic-ink flex-1 text-xl outline-none focus-visible:ic-focus", className)}
+      {...props}
+    />
+  )
+}
+
+export { Tabs, TabsList, TabsTrigger, TabsContent, tabsListVariants }

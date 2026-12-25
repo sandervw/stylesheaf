@@ -5,6 +5,7 @@
   "dependencies": {
     "@base-ui/react": "1.10.0",
     "@fontsource-variable/literata": "5.3.1",
+    "@fontsource-variable/playpen-sans": "5.3.1",
     "@fontsource/caveat": "5.3.1",
     "@fontsource/courier-prime": "5.3.1",
     "@fontsource/kalam": "5.3.1",

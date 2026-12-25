@@ -1,5 +1,5 @@
 /** A component's parts and props, dressed by its library. */
-import type { ComponentType, ReactNode } from "react";
+import { type ComponentType, Fragment, type ReactNode } from "react";
 import { type Base, BASE_NAMES } from "../../core/catalog/index.ts";
 import type { Part, Property } from "../lib/component-parts.ts";
 
@@ -15,6 +15,8 @@ export interface PartsLook {
   type: string;
   soft: string;
   mark: string;
+  /** What holds each part; plain sections when left out. */
+  PartFrame?: ComponentType<{ children: ReactNode }>;
 }
 
 /** Text with backticked words as code, and links and keys as words. */
@@ -49,32 +51,35 @@ function PropertyRow({ property, look }: { property: Property; look: PartsLook }
 /** One part: what it is, then the props it adds. */
 function PartSection({ part, look }: { part: Part; look: PartsLook }) {
   const cell = `${CELL} ${look.line}`;
+  const Frame = look.PartFrame ?? Fragment;
   return (
     <section className="mt-9 first:mt-4">
-      <h3 className="text-xl font-bold">{part.name}</h3>
-      <p>
-        <InlineCode text={part.description} />
-      </p>
-      {part.props.length === 0 ? (
-        <p className={`mt-2 ${look.soft}`}>Takes the same props as its HTML element.</p>
-      ) : (
-        <div className="mt-2 overflow-x-auto">
-          <table className="w-full min-w-md text-sm">
-            <thead>
-              <tr className="text-left">
-                <th scope="col" className={cell}>Prop</th>
-                <th scope="col" className={cell}>Type</th>
-                <th scope="col" className={cell}>Default</th>
-              </tr>
-            </thead>
-            <tbody>
-              {part.props.map((property) => (
-                <PropertyRow key={property.name} property={property} look={look} />
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+      <Frame>
+        <h3 className="text-xl font-bold">{part.name}</h3>
+        <p>
+          <InlineCode text={part.description} />
+        </p>
+        {part.props.length === 0 ? (
+          <p className={`mt-2 ${look.soft}`}>Takes the same props as its HTML element.</p>
+        ) : (
+          <div className="mt-2 overflow-x-auto">
+            <table className="w-full min-w-md text-sm">
+              <thead>
+                <tr className="text-left">
+                  <th scope="col" className={cell}>Prop</th>
+                  <th scope="col" className={cell}>Type</th>
+                  <th scope="col" className={cell}>Default</th>
+                </tr>
+              </thead>
+              <tbody>
+                {part.props.map((property) => (
+                  <PropertyRow key={property.name} property={property} look={look} />
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </Frame>
     </section>
   );
 }

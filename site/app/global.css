@@ -5,6 +5,7 @@
 @source not './mockups';
 @source not './mission-school';
 @source not './proof';
+@source not './indiecraft';
 
 html {
   scrollbar-gutter: stable;

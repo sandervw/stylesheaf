@@ -1,7 +1,7 @@
 {
   "sheet": {
     "aspect": "4:3",
-    "text": "A UI component sheet for a web design system, shown flat and straight-on like a desktop screenshot. The components sit in a tidy grid with small labels: a primary and a secondary button, a card with a title and two lines of text, a labeled text input, a textarea, a checked and an unchecked checkbox, an open select dropdown showing three options, three small badges, an alert banner, a row of three tabs, an accordion with one item open, a small modal dialog with OK and Cancel buttons, and a tooltip. All text is short, legible English placeholder words. No logos and no real brand names."
+    "text": "Every word is short, correctly spelled and easy to read, and there are no words other than the ones quoted. No logos or brand names."
   },
   "page": {
     "aspect": "3:4",

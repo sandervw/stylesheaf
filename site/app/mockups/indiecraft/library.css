@@ -1,0 +1,13 @@
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@import '../../../../registry/indiecraft/theme.css';
+
+@source '../../../../registry/indiecraft';
+@source '.';
+@source '../slice-sheet.tsx';
+@source '../../indiecraft';
+
+/* The paper also shows behind the scrollbar's strip. */
+:is(html, body):has(.ic-paper) {
+  background: var(--color-ic-paper);
+}

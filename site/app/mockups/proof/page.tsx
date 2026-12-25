@@ -5,6 +5,7 @@ import proofComponents from "../../../../docs/mockups/proof/proof-components.jpg
 import proofPage from "../../../../docs/mockups/proof/proof-page.jpg";
 import { Button } from "../../../../registry/proof/base-ui/button.tsx";
 import { Input } from "../../../../registry/proof/base-ui/input.tsx";
+import { GITHUB_URL } from "../../../lib/layout.shared.tsx";
 import { ColourBar, Registration } from "../../proof/printer-marks.tsx";
 import { COMPONENT_DEMOS } from "./component-demos.tsx";
 
@@ -48,7 +49,7 @@ function NavBar() {
       <span className="border-r-2 border-pf-ink pr-6 text-4xl font-[800] tracking-tight">{library.name}</span>
       <a className="pf-label text-[17px] focus-visible:pf-aim hover:pf-mark-underline" href="#components">Docs</a>
       <a className="pf-label text-[17px] focus-visible:pf-aim hover:pf-mark-underline" href="#components">Components</a>
-      <a className="pf-label text-[17px] focus-visible:pf-aim hover:pf-mark-underline" href="https://github.com/sandervw/stylesheaf">GitHub</a>
+      <a className="pf-label text-[17px] focus-visible:pf-aim hover:pf-mark-underline" href={GITHUB_URL}>GitHub</a>
       <Input aria-label="Search" placeholder="Search..." className="ml-auto h-9 w-52" />
     </nav>
   );

@@ -4,6 +4,10 @@ import type { CSSProperties } from "react";
 import type { Library } from "../../../core/catalog/index.ts";
 import { SiteLinks } from "./site-links.tsx";
 import styles from "./home-slices.module.css";
+import indiecraftLabel from "./slices/indiecraft/label.webp";
+import indiecraftPlate from "./slices/indiecraft/plate.webp";
+import indiecraftScene from "./slices/indiecraft/scene.webp";
+import indiecraftSceneSmall from "./slices/indiecraft/scene-small.webp";
 import missionSchoolLabel from "./slices/mission-school/label.webp";
 import missionSchoolPlate from "./slices/mission-school/plate.webp";
 import missionSchoolScene from "./slices/mission-school/scene.webp";
@@ -27,6 +31,7 @@ const SLICE_ART: Record<string, SliceArt> = {
     plate: missionSchoolPlate,
     label: missionSchoolLabel,
   },
+  indiecraft: { scene: indiecraftScene, sceneSmall: indiecraftSceneSmall, plate: indiecraftPlate, label: indiecraftLabel },
   proof: { scene: proofScene, sceneSmall: proofSceneSmall, plate: proofPlate, label: proofLabel },
 };
 
