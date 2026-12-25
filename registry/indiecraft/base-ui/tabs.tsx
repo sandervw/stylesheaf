@@ -77,10 +77,10 @@ function TabsContent({ className, children, ...props }: TabsPrimitive.Panel.Prop
   return (
     <TabsPrimitive.Panel
       data-slot="tabs-content"
-      className={classNames("ic-ink relative isolate flex-1 rounded-[24px] text-xl outline-none [--ic-coil-gap:-15px]", className)}
+      className={classNames("ic-ink relative isolate flex-1 rounded-[24px] text-xl outline-none", className)}
       {...props}
     >
-      <Coil />
+      <Coil className="[--ic-coil-gap:-15px]" />
       {children}
     </TabsPrimitive.Panel>
   )

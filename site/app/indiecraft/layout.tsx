@@ -26,7 +26,7 @@ function NavBar() {
   return (
     <nav aria-label="Site" className="ic-ground ic-ink relative isolate flex flex-wrap items-center gap-x-8 gap-y-4 rounded-[40px] px-9 py-5 text-xl">
       <Clay size="md" />
-      <a href="/" className="focus-visible:ic-anchor">
+      <a href="/" className="leading-[1.7] focus-visible:ic-anchor">
         <span className="ic-heading ic-rolled text-4xl">Stylesheaf</span>
       </a>
       <a href="/install" className={LINK}>

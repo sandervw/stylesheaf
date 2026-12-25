@@ -4,7 +4,7 @@ Black-box test script for Stylesheaf. A tester needs only the product's public s
 
 Each use case reads: `**UC-NN Title.** Steps: ... Expected: ...`
 
-Actors: **Developer** (anyone with a browser and a terminal; no account), **CEO** (reviews looks on preview links; no account).
+Actors: **Developer**, **CEO**.
 
 The surface is the built site in a browser, and the shadcn CLI run in the empty Base UI and Radix projects in `tests/fixtures/`.
 
@@ -15,7 +15,5 @@ The surface is the built site in a browser, and the shadcn CLI run in the empty 
 
 ## Not covered
 
-- Look fidelity to a signed-off design: the look-lock screenshot comparisons.
-- Performance, SEO, and accessibility scores: Lighthouse CI on each preview.
-- Analytics: not observable from the page; checked by eye in the Cloudflare dashboard.
-- Listing in the shadcn registry index: an external approval; until then UC-03 uses the full registry URL.
+- Look fidelity: the look lock.
+- Performance, SEO, and accessibility: Lighthouse CI.

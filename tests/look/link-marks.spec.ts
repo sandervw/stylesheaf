@@ -30,6 +30,18 @@ async function placesAround(link: Locator): Promise<{ whole: Area; letters: Area
   }, BELOW);
 }
 
+/** Where each link's words stand on the page, to the nearest pixel. */
+async function wordPlaces(links: Locator): Promise<number[][]> {
+  return links.evaluateAll((elements) =>
+    elements.map((element) => {
+      const words = document.createRange();
+      words.selectNodeContents(element);
+      const { x, y } = words.getBoundingClientRect();
+      return [Math.round(x + scrollX), Math.round(y + scrollY)];
+    }),
+  );
+}
+
 for (const library of allLibraries()) {
   test(`${library.name} links keep their underline and leave the next letters alone`, async ({ page }) => {
     const isUnderline = UNDERLINE[library.slug as keyof typeof UNDERLINE];
@@ -58,5 +70,22 @@ for (const library of allLibraries()) {
     await link.hover();
     await settle();
     expect.soft(shareOf(await readPixels(page, whole), isUnderline), "hovered underline").toBeGreaterThan(underline * KEPT);
+  });
+
+  test(`${library.name} menu links never move the page`, async ({ page }) => {
+    await page.goto(`/${library.slug}`, { waitUntil: "networkidle" });
+    const links = page.locator("nav a:visible");
+    const rest = await wordPlaces(links);
+    expect(rest.length).toBeGreaterThan(5);
+    for (const link of [...(await links.all()).slice(0, 5), links.last()]) {
+      const name = await link.innerText();
+      await link.hover();
+      expect.soft(await wordPlaces(links), `hovering ${name}`).toEqual(rest);
+      await page.mouse.move(0, 0);
+      await page.keyboard.press("Shift");
+      await link.focus();
+      expect.soft(await wordPlaces(links), `focusing ${name}`).toEqual(rest);
+      await link.blur();
+    }
   });
 }

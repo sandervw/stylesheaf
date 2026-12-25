@@ -515,7 +515,8 @@
 
 /* A link in running text, on a thin roll of green clay. */
 @utility ic-anchor {
-  margin: 0 -0.3em;
+  /* Its room for the roll never moves the page. */
+  margin: -0.1em -0.3em calc(-1 * var(--ic-link-room, 0.42em));
   padding: 0.1em 0.3em var(--ic-link-room, 0.42em);
   line-height: 1.7;
   background: var(--ic-strip) 0 100% / 100% 100% no-repeat;
@@ -524,5 +525,5 @@
   &:hover { background-image: var(--ic-strip-hover); }
   /* A ring would cover the next letter, so the green roll thickens. */
   &:focus-visible { --ic-link-room: calc(0.42em + 3px); background-image: var(--ic-strip-focus); outline: none; --ic-link-line: 7px; }
-  @media (forced-colors: active) { margin: 0; padding: 0; background: none; border-bottom: var(--ic-link-line, 2px) solid; }
+  @media (forced-colors: active) { margin: 0 0 calc(-1 * var(--ic-link-line, 2px)); padding: 0; background: none; border-bottom: var(--ic-link-line, 2px) solid; }
 }

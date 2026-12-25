@@ -116,20 +116,20 @@ STRIP = Roll(2.7, 9, 0.16, 1.1, False, ".3 0 .1", ROLL_LIGHT)
 # The clear box keeps the filter's area full size.
 LAID_ROLL = (
     "<g filter='url(#c)' fill='none'><rect width='100%' height='100%'/>"
-    "<rect fill='{colour}' x='3' rx='4.2' style='y:calc(100% - {up}px);width:calc(100% - 5px);height:{thick}px'/></g>"
+    "<rect fill='{{green}}' x='3' rx='4.2' style='y:calc(100% - {up}px);width:calc(100% - 5px);height:{thick}px'/></g>"
 )
 STRIPS = {
-    "strip": LAID_ROLL.format(colour="#479a22", up=8, thick=5.4),
-    "strip-hover": LAID_ROLL.format(colour="#479a22", up=9, thick=6.4),
-    "strip-focus": LAID_ROLL.format(colour="#479a22", up=11, thick=8.4),
-    "cross": "<g filter='url(#c)' fill='none'><rect width='100%' height='100%'/><path stroke='#2d2a2f' stroke-width='4.4' stroke-linecap='round' d='M7 5L16 14M16 5L7 14'/></g>",
+    "strip": LAID_ROLL.format(up=8, thick=5.4),
+    "strip-hover": LAID_ROLL.format(up=9, thick=6.4),
+    "strip-focus": LAID_ROLL.format(up=11, thick=8.4),
+    "cross": "<g filter='url(#c)' fill='none'><rect width='100%' height='100%'/><path stroke='{black}' stroke-width='4.4' stroke-linecap='round' d='M7 5L16 14M16 5L7 14'/></g>",
 }
 HAND_CUT = (
     "<filter id='c' x='-5%' y='-10%' width='110%' height='120%'><feTurbulence type='fractalNoise' baseFrequency='.022' numOctaves='1' seed='4'/>"
     "<feDisplacementMap in='SourceGraphic' scale='9' xChannelSelector='R' yChannelSelector='G'/><feGaussianBlur stdDeviation='.6'/></filter>"
 )
 GRAINS = {"across": (320, 160, ".016 .28", ".12 .34"), "up": (200, 320, ".28 .016", ".34 .12")}
-PICTURES = {"ball": ((192, 166), "#479a22"), "dish": ((224, 164), "#ead6cf")}
+PICTURES = {"ball": ((192, 166), "green"), "dish": ((224, 164), "white")}
 
 
 def table(curve: list[tuple[float, float]]) -> str:
@@ -282,16 +282,22 @@ def sharp_rules() -> list[str]:
     return [*rules, "  }"]
 
 
-def kit_rules(kit: Path) -> list[str]:
+def theme_colours(theme: str) -> dict[str, str]:
+    """The theme's named colours."""
+    block = theme[theme.index("@theme {") :].partition("}")[0]
+    return dict(re.findall(r"--color-ic-([\w-]+): (#\w+);", block))
+
+
+def kit_rules(kit: Path, colours: dict[str, str]) -> list[str]:
     """The pictures as variables, then one filter rule per piece."""
     rules = [":root {"]
     for name, (size, colour) in PICTURES.items():
         drawn = Image.open(kit / f"{name}.png").convert("RGBA").resize(size, Image.Resampling.LANCZOS)
-        rules.append(f"  --ic-{name}: {image_url(recolourable(drawn, colour), 72)};")
+        rules.append(f"  --ic-{name}: {image_url(recolourable(drawn, colours[colour]), 72)};")
         rules.append(f"  --ic-{name}-edge: {outline(drawn)};")
     rules += [f"  --ic-seam-{name}: {image_url(picture, 20, 20)};" for name, picture in seam_pictures(kit).items()]
     rules += [f"  --ic-grain-{name}: {wood_grain(*grain)};" for name, grain in GRAINS.items()]
-    rules += [f"  --ic-{name}: {stretchy_url(STRIP, shapes)};" for name, shapes in STRIPS.items()]
+    rules += [f"  --ic-{name}: {stretchy_url(STRIP, shapes.format(**colours))};" for name, shapes in STRIPS.items()]
     thumb = Image.open(kit / "thumb.webp").resize((93, 100), Image.Resampling.LANCZOS)
     rules += [
         "}",
@@ -310,8 +316,8 @@ def kit_rules(kit: Path) -> list[str]:
 
 def main(kit: Path, theme: Path) -> None:
     """Replace the theme's generated block with fresh rules."""
-    block = "\n".join(kit_rules(kit))
     text = theme.read_text(encoding="utf-8")
+    block = "\n".join(kit_rules(kit, theme_colours(text)))
     pattern = re.compile(r"(/\* Generated:[^\n]*\n).*?(/\* End generated \*/)", re.DOTALL)
     fresh, count = pattern.subn(lambda found: f"{found[1]}{block}\n{found[2]}", text)
     if count != 1:
