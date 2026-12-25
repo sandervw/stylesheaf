@@ -116,12 +116,12 @@ STRIP = Roll(2.7, 9, 0.16, 1.1, False, ".3 0 .1", ROLL_LIGHT)
 # The clear box keeps the filter's area full size.
 LAID_ROLL = (
     "<g filter='url(#c)' fill='none'><rect width='100%' height='100%'/>"
-    "<rect fill='{colour}' x='3' rx='2.7' style='y:calc(100% - {up}px);width:calc(100% - 5px);height:{thick}px'/></g>"
+    "<rect fill='{colour}' x='3' rx='4.2' style='y:calc(100% - {up}px);width:calc(100% - 5px);height:{thick}px'/></g>"
 )
 STRIPS = {
     "strip": LAID_ROLL.format(colour="#479a22", up=8, thick=5.4),
     "strip-hover": LAID_ROLL.format(colour="#479a22", up=9, thick=6.4),
-    "link-focus": LAID_ROLL.format(colour="#2d2a2f", up=8.5, thick=6) + LAID_ROLL.format(colour="#479a22", up=13.6, thick=5.4),
+    "strip-focus": LAID_ROLL.format(colour="#479a22", up=11, thick=8.4),
     "cross": "<g filter='url(#c)' fill='none'><rect width='100%' height='100%'/><path stroke='#2d2a2f' stroke-width='4.4' stroke-linecap='round' d='M7 5L16 14M16 5L7 14'/></g>",
 }
 HAND_CUT = (
