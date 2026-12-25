@@ -15,6 +15,8 @@ NEAR = 4
 MOST_STRAYS = 1 / 3
 # Patches with weaker edges are too plain to place.
 PLAIN = 8
+# Fits this close tie: a straight line fits anywhere along itself.
+TIE = 0.02
 
 
 def corners(box: str) -> tuple[int, int, int, int]:
@@ -36,15 +38,17 @@ def edges(image: Image.Image) -> numpy.ndarray:
     return numpy.sqrt(sum(ndimage.gaussian_gradient_magnitude(pixels[..., colour], 2) ** 2 for colour in range(3)))
 
 
-def offset(patch: numpy.ndarray, window: numpy.ndarray) -> tuple[int, int]:
-    """Where in the window the patch fits best, as left and top."""
+def offset(patch: numpy.ndarray, window: numpy.ndarray, home: tuple[int, int]) -> tuple[int, int]:
+    """How far from home the patch fits best, the nearest winning ties."""
     ones = numpy.ones_like(patch)
     centred = patch - patch.mean()
     totals = signal.fftconvolve(window, ones, "valid")
     spread = signal.fftconvolve(window**2, ones, "valid") - totals**2 / patch.size
-    fit = signal.fftconvolve(window, centred[::-1, ::-1], "valid") / numpy.sqrt(numpy.maximum(spread, 1e-3))
-    top, left = numpy.unravel_index(fit.argmax(), fit.shape)
-    return int(left), int(top)
+    fit = signal.fftconvolve(window, centred[::-1, ::-1], "valid") / numpy.sqrt(numpy.maximum(spread, 1e-3) * (centred**2).sum())
+    downs, acrosses = numpy.nonzero(fit >= fit.max() - TIE)
+    acrosses, downs = acrosses - home[0], downs - home[1]
+    nearest = numpy.hypot(acrosses, downs).argmin()
+    return int(acrosses[nearest]), int(downs[nearest])
 
 
 def moves(reference: Image.Image, study: Image.Image) -> list[tuple[int, int, int, int]]:
@@ -59,8 +63,7 @@ def moves(reference: Image.Image, study: Image.Image) -> list[tuple[int, int, in
                 continue
             first_top, first_left = max(0, top - REACH), max(0, left - REACH)
             window = found[first_top:top + PATCH + REACH, first_left:left + PATCH + REACH]
-            across, down = offset(patch, window)
-            placed.append((left, top, across + first_left - left, down + first_top - top))
+            placed.append((left, top, *offset(patch, window, (left - first_left, top - first_top))))
     return placed
 
 

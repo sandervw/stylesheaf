@@ -2,9 +2,9 @@
 // Usage: node look_photos.mjs <site url> <library> <out folder>
 import { spawnSync } from "node:child_process";
 import { mkdirSync } from "node:fs";
-import { chromium } from "@playwright/test";
 import { libraryBySlug } from "../../../../core/catalog/index.ts";
 import { OPENERS } from "../../../../tests/look/openers.ts";
+import { launchOnGraphics, openClean } from "./graphics_browser.mjs";
 
 const [site, slug, folder] = process.argv.slice(2);
 const library = libraryBySlug(slug);
@@ -47,8 +47,7 @@ async function roomyBox(section) {
 /** One picture of a component in every state, labelled. */
 async function photograph(name) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1.5 });
-  await page.goto(`${site}/mockups/${slug}`, { waitUntil: "networkidle" });
-  await page.addStyleTag({ content: "nextjs-portal { display: none !important; }" });
+  await openClean(page, `${site}/mockups/${slug}`);
   const section = page.locator(`#components > #${name}`);
   await section.evaluate((element) => element.scrollIntoView({ block: "center" }));
   const shots = [];
@@ -60,7 +59,7 @@ async function photograph(name) {
   if (OPENERS[name]) {
     for (const [state, height, block] of [["open", 900, "center"], ["open with no room above", 420, "start"]]) {
       await page.setViewportSize({ width: 1280, height });
-      await page.reload({ waitUntil: "networkidle" });
+      await openClean(page, `${site}/mockups/${slug}`);
       await section.locator(CONTROLS).first().evaluate((element, place) => element.scrollIntoView({ block: place }), block);
       await OPENERS[name](section);
       await page.waitForTimeout(800);
@@ -76,7 +75,7 @@ async function photograph(name) {
 
 requireMatchingPage();
 mkdirSync(folder, { recursive: true });
-const browser = await chromium.launch({ channel: "chromium", args: ["--enable-gpu", "--ignore-gpu-blocklist"] });
+const browser = await launchOnGraphics();
 const names = library.components.map(({ name }) => name);
 for (let first = 0; first < names.length; first += BATCH) await Promise.all(names.slice(first, first + BATCH).map(photograph));
 await browser.close();
