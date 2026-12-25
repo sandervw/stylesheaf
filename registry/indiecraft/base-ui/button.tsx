@@ -16,7 +16,7 @@ const buttonVariants = cva(
         outline: "ic-on-paper",
         ghost: "[&:not(:hover,:focus-visible,:active)>[data-slot=clay]]:opacity-0",
         destructive: "ic-chalk",
-        link: "ic-underlined",
+        link: "ic-underroll",
       },
       size: {
         default: "h-14 rounded-[28px] px-7 text-2xl",

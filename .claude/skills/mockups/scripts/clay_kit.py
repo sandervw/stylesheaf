@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 import numpy
-from clay_seams import outline, outline_rules, seam_pictures, strip_outline
+from clay_seams import outline, outline_rules, seam_pictures
 from PIL import Image
 
 LIGHT_ANGLE, LIGHT_HEIGHT = 288, 46
@@ -104,6 +104,7 @@ ROLLS = {
     ".ic-rolled": Roll(3.3, 12, 0.05, 0.42, True, ".36 .25 .24", ROLL_LIGHT),
     ".ic-coil::before": Roll(3, 4, 0.14, 0.8, False, ".4 0 .14", ROLL_LIGHT),
     ".ic-loop > .ic-skin": Roll(3, 4, 0.14, 0.8, False, ".4 0 .14", PINK_LIGHT),
+    ".ic-ground .ic-loop > .ic-skin": Roll(3, 4, 0.14, 0.8, False, ".36 .25 .24", ROLL_LIGHT),
 }
 # Safari drops a filter that is followed by a CSS drop-shadow.
 CONTACT = "<feDropShadow dx='0' dy='{size}' stdDeviation='{size}' flood-color='#280008' flood-opacity='.72'/>"
@@ -111,15 +112,24 @@ CONTACT = "<feDropShadow dx='0' dy='{size}' stdDeviation='{size}' flood-color='#
 SHARP_SCREEN = "(min-resolution: 2dppx) and (forced-colors: none)"
 SHARE = 0.5
 PLAIN_LUMP = ".ic-lump:not(.ic-loop) > *"
-STRIP_SIZE, STRIP_CAP = (120, 18), 12
-STRIPS = {"strip": "#479a22", "strip-black": "#2d2a2f"}
-STRIP = Roll(4, 9, 0, 0, False, ".3 0 .1", ROLL_LIGHT)
+STRIP = Roll(2.7, 9, 0.16, 1.1, False, ".3 0 .1", ROLL_LIGHT)
+# The clear box keeps the filter's area full size.
+LAID_ROLL = (
+    "<g filter='url(#c)' fill='none'><rect width='100%' height='100%'/>"
+    "<rect fill='{colour}' x='3' rx='2.7' style='y:calc(100% - {up}px);width:calc(100% - 5px);height:{thick}px'/></g>"
+)
+STRIPS = {
+    "strip": LAID_ROLL.format(colour="#479a22", up=8, thick=5.4),
+    "strip-hover": LAID_ROLL.format(colour="#479a22", up=9, thick=6.4),
+    "link-focus": LAID_ROLL.format(colour="#2d2a2f", up=8.5, thick=6) + LAID_ROLL.format(colour="#479a22", up=13.6, thick=5.4),
+    "cross": "<g filter='url(#c)' fill='none'><rect width='100%' height='100%'/><path stroke='#2d2a2f' stroke-width='4.4' stroke-linecap='round' d='M7 5L16 14M16 5L7 14'/></g>",
+}
 HAND_CUT = (
     "<filter id='c' x='-5%' y='-10%' width='110%' height='120%'><feTurbulence type='fractalNoise' baseFrequency='.022' numOctaves='1' seed='4'/>"
     "<feDisplacementMap in='SourceGraphic' scale='9' xChannelSelector='R' yChannelSelector='G'/><feGaussianBlur stdDeviation='.6'/></filter>"
 )
 GRAINS = {"across": (320, 160, ".016 .28", ".12 .34"), "up": (200, 320, ".28 .016", ".34 .12")}
-PICTURES = {"ball": ((192, 166), "#479a22"), "dish": ((224, 164), "#ead6cf"), "ring": ((330, 174), "#479a22")}
+PICTURES = {"ball": ((192, 166), "#479a22"), "dish": ((224, 164), "#ead6cf")}
 
 
 def table(curve: list[tuple[float, float]]) -> str:
@@ -238,13 +248,9 @@ def filter_url(markup: str) -> str:
     return 'url("data:image/svg+xml,' + quote(document, safe="/:=' ,") + '#c")'
 
 
-def strip_url(colour: str) -> str:
-    """A thin roll of clay, for underlines."""
-    width, height = STRIP_SIZE
-    document = (
-        f"<svg xmlns='http://www.w3.org/2000/svg' width='{width}' height='{height}'>{roll_filter(STRIP)}"
-        f"<g filter='url(#c)'><rect width='{width}' height='{height}' fill='none'/><path fill='{colour}' d='{strip_outline(width, STRIP_CAP)}'/></g></svg>"
-    )
+def stretchy_url(roll: Roll, shapes: str) -> str:
+    """Rolls of clay that redraw at any size, without joins."""
+    document = f"<svg xmlns='http://www.w3.org/2000/svg' width='100%' height='100%'>{roll_filter(roll)}{shapes}</svg>"
     return 'url("data:image/svg+xml,' + quote(document, safe="/:=' ,") + '")'
 
 
@@ -285,12 +291,12 @@ def kit_rules(kit: Path) -> list[str]:
         rules.append(f"  --ic-{name}-edge: {outline(drawn)};")
     rules += [f"  --ic-seam-{name}: {image_url(picture, 20, 20)};" for name, picture in seam_pictures(kit).items()]
     rules += [f"  --ic-grain-{name}: {wood_grain(*grain)};" for name, grain in GRAINS.items()]
-    rules += [f"  --ic-{name}: {strip_url(colour)};" for name, colour in STRIPS.items()]
+    rules += [f"  --ic-{name}: {stretchy_url(STRIP, shapes)};" for name, shapes in STRIPS.items()]
     thumb = Image.open(kit / "thumb.webp").resize((93, 100), Image.Resampling.LANCZOS)
     rules += [
         "}",
         "@layer components {",
-        f"  .ic-skin, .ic-cloth::before, .ic-lump:not(.ic-loop) > .ic-skin::before, .ic-pinch > .ic-skin::before {{ background-image: {image_url(Image.open(kit / 'skin.webp'), 60)}; }}",
+        f"  .ic-skin, .ic-cloth::before, .ic-lump:not(.ic-loop) > .ic-skin::before, .ic-pinch > .ic-skin::before, .ic-seat > .ic-skin::before {{ background-image: {image_url(Image.open(kit / 'skin.webp'), 60)}; }}",
         f"  .ic-print::before {{ background-image: {image_url(Image.open(kit / 'dent.webp'), 60)}; }}",
         f"  .ic-print::after {{ background-image: {image_url(thumb, 45)}; }}",
     ]

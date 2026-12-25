@@ -18,7 +18,7 @@ const IMAGE_MOCKUPS: { image: StaticImageData; caption: string }[] = [
 ];
 
 const SLAB = "ic-ground ic-ink relative isolate";
-const LINK = "leading-[1.7] hover:ic-link focus-visible:ic-link";
+const LINK = "leading-[1.7] hover:ic-anchor focus-visible:ic-anchor";
 
 const library = libraryBySlug("indiecraft");
 

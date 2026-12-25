@@ -149,7 +149,7 @@ function AlertDescription({ className, children, ...props }: React.ComponentProp
     <div
       data-slot="alert-description"
       className={classNames(
-        "relative isolate rounded-[28px] px-6 py-4 leading-snug text-balance group-has-[>svg]/alert:col-start-2 group-data-[variant=destructive]/alert:text-ic-error md:text-pretty [&_a]:ic-link [&_p:not(:last-child)]:mb-4",
+        "relative isolate rounded-[28px] px-6 py-4 leading-snug text-balance group-has-[>svg]/alert:col-start-2 group-data-[variant=destructive]/alert:text-ic-error md:text-pretty [&_a]:ic-anchor [&_p:not(:last-child)]:mb-4",
         className
       )}
       {...props}

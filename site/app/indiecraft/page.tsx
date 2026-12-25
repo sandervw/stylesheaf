@@ -23,7 +23,7 @@ export default function IndiecraftPage() {
         {library.components.map((component) => (
           <section key={component.name} aria-labelledby={component.name} className={`grid grid-cols-1 content-start justify-items-start gap-5 ${component.name === "button" ? "xl:col-span-2" : ""}`}>
             <h2 id={component.name} className="ic-ink text-2xl">
-              <a href={`/${library.slug}/${component.name}`} className="ic-link">
+              <a href={`/${library.slug}/${component.name}`} className="ic-anchor">
                 {componentTitle(component)}
               </a>
             </h2>

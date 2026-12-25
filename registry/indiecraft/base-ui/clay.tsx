@@ -114,6 +114,15 @@ function Clay({
   )
 }
 
+/** Half of the green ring that a chosen block stands in. */
+function Seat({ half }: { half: "back" | "front" }) {
+  return (
+    <span aria-hidden className={classNames("ic-seat ic-green", half === "back" ? "ic-seat-back" : "ic-seat-front")}>
+      <span className="ic-skin ic-skin-sm" />
+    </span>
+  )
+}
+
 /** The thumbprint a chosen option keeps. */
 function KeptPrint({ className }: { className?: string }) {
   return <span aria-hidden className={classNames("ic-print ic-print-kept", className)} />
@@ -133,11 +142,10 @@ function FreshClay({ edge }: { edge: "top" | "bottom" }) {
   )
 }
 
-/** A yellow pennant on a stick, pushed up out of a hole. */
+/** A yellow pennant on a stick, stuck in a dab of clay. */
 function ClayFlag({ children }: { children?: React.ReactNode }) {
   return (
     <>
-      <span aria-hidden className="ic-hole" />
       <span className="ic-mast">
         <span aria-hidden className="ic-stick" />
         <span className="ic-pennant ic-yellow">
@@ -145,8 +153,11 @@ function ClayFlag({ children }: { children?: React.ReactNode }) {
           {children}
         </span>
       </span>
+      <span aria-hidden className="ic-dab ic-yellow">
+        <span className="ic-skin ic-skin-sm rounded-full" />
+      </span>
     </>
   )
 }
 
-export { Clay, ClayFlag, Coil, FreshClay, KeptPrint }
+export { Clay, ClayFlag, Coil, FreshClay, KeptPrint, Seat }

@@ -25,6 +25,9 @@ function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
           <span className="ic-ball ic-green" />
         </span>
       </CheckboxPrimitive.Indicator>
+      <span aria-hidden className="ic-rim">
+        <span className="ic-dish" />
+      </span>
     </CheckboxPrimitive.Root>
   )
 }

@@ -17,7 +17,7 @@ const badgeVariants = cva(
         destructive: "",
         outline: "",
         ghost: "[&:not(:hover,:focus-visible)>[data-slot=clay]]:opacity-0",
-        link: "ic-underlined",
+        link: "ic-underroll",
       },
     },
     defaultVariants: {

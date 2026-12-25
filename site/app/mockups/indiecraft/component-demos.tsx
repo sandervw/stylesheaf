@@ -92,7 +92,7 @@ export const COMPONENT_DEMOS: Record<string, ReactNode> = {
     </div>
   ),
   textarea: (
-    <label className="grid w-full max-w-sm gap-2 ic-ink text-xl">
+    <label className="grid w-full max-w-sm gap-3 ic-ink text-xl">
       Message
       <Textarea placeholder="Write a short message..." />
     </label>

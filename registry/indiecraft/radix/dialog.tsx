@@ -74,7 +74,7 @@ function DialogContent({
         {showCloseButton && (
           <DialogPrimitive.Close data-slot="dialog-close" asChild>
             <Button variant="ghost" className="absolute top-3 right-3" size="icon-xs">
-              <span aria-hidden className="ic-cross size-4" />
+              <span aria-hidden className="ic-close size-5" />
               <span className="sr-only">Close</span>
             </Button>
           </DialogPrimitive.Close>
@@ -146,7 +146,7 @@ function DialogDescription({
     <DialogPrimitive.Description
       data-slot="dialog-description"
       className={classNames(
-        "*:[a]:ic-link",
+        "*:[a]:ic-anchor",
         className
       )}
       {...props}

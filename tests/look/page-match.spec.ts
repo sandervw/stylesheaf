@@ -1,11 +1,17 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Locator, test } from "@playwright/test";
 import { allLibraries, componentTitle } from "../../core/catalog/index.ts";
 import { OPENERS } from "./openers.ts";
-import { redShare } from "./red-share.ts";
+import { isRed, readPixels, shareOf } from "./pixels.ts";
 import { expectedComponents, expectedContent, expectedDemo, expectedFrame, SHARED_DEMOS } from "./shared-page.ts";
 
 /** How many more percent of an error must be red. */
 const REDDER = 3;
+
+/** The percentage of a piece that reads as red. */
+async function redShare(piece: Locator): Promise<number> {
+  await piece.scrollIntoViewIfNeeded();
+  return shareOf(await readPixels(piece.page(), (await piece.boundingBox())!), isRed);
+}
 
 for (const library of allLibraries()) {
   test(`${library.name} page matches the other libraries`, async ({ page }) => {

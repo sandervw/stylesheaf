@@ -77,7 +77,7 @@ function DialogContent({
               />
             }
           >
-            <span aria-hidden className="ic-cross size-4" />
+            <span aria-hidden className="ic-close size-5" />
             <span className="sr-only">Close</span>
           </DialogPrimitive.Close>
         )}
@@ -145,7 +145,7 @@ function DialogDescription({
     <DialogPrimitive.Description
       data-slot="dialog-description"
       className={classNames(
-        "*:[a]:ic-link",
+        "*:[a]:ic-anchor",
         className
       )}
       {...props}

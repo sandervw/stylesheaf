@@ -33,7 +33,7 @@ function AccordionTrigger({ className, children, ...props }: AccordionPrimitive.
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={classNames(
-          "ic-ink relative isolate flex min-h-17 flex-1 cursor-pointer items-center rounded-[30px] px-7 py-4 text-left text-2xl leading-tight outline-none data-disabled:ic-dry",
+          "ic-ink relative isolate flex min-h-17 flex-1 cursor-pointer items-center rounded-[30px] py-4 pr-[12%] pl-7 text-left text-2xl leading-tight outline-none data-disabled:ic-dry",
           className
         )}
         {...props}
@@ -57,7 +57,7 @@ function AccordionContent({ className, children, ...props }: AccordionPrimitive.
     >
       <div
         className={classNames(
-          "ic-ink relative isolate rounded-[30px] pt-3 pr-[18%] pb-6 pl-7 text-xl leading-snug [&_a]:ic-link [&_p:not(:last-child)]:mb-4",
+          "ic-ink relative isolate rounded-[30px] pt-3 pr-[23%] pb-6 pl-7 text-xl leading-snug [&_a]:ic-anchor [&_p:not(:last-child)]:mb-4",
           className
         )}
       >

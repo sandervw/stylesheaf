@@ -15,15 +15,19 @@ In `scripts/`; the top of each says how to run it. Run the Python ones after `py
 
 - **Images:** `generate.py` makes a round, `sheet.py` lays it beside its references, and `judge.py` runs the blind benchmark.
 - **Matching:** `close_match.py` names each misplaced piece of a coded study, and scores its look only once the layout matches.
-- **Review:** `look_photos.mjs` photographs every component's states, once the page passes `tests/look/page-match.spec.ts`. `screens.mjs` then `edge_scan.py` find stray lines at fractional display scales.
+- **Review:** `look_photos.mjs` photographs every component's states, enlarged beside the picked image's piece, once the page passes `page-match` and `link-marks` in `tests/look/`. `screens.mjs` then `edge_scan.py` find stray lines at fractional display scales.
 - **Kits:** `paper_kit.py` draws Mission School's look, `press_kit.py` Proof's, `clay_kit.py` and `clay_slab.mjs` Indiecraft's, and `pencil_kit.py` the red pencil that Mission School and Proof share. `kit_splice.py` puts a kit's output in its theme.
 - **Site pictures:** after `pnpm build`, with `pnpm preview` running, `slice_art.mjs` then `slice_art.py` retake a library's home page pictures. Then run `social_picture.mjs`, as after any change to the home page's look.
 
 ## Before the CEO sees a new or changed page
 
-1. Run `look_photos.mjs`.
-2. Brief the `look-reviewer` agent with only the photo folder and the picked image's path. Confirm each FAIL in the photo, fix it, and run both again. Take any FAIL on a signed-off look to the CEO.
-3. Run `screens.mjs` and `edge_scan.py`, and zoom in on every edge the scan lists.
+1. Mark each component's place in the picked image in `pieces.json` beside it, then run `look_photos.mjs`.
+2. Open every changed component's sheet yourself, and compare it with the picked image's piece.
+3. Brief the `look-reviewer` agent with only the photo folder and the library's `docs/mockups/<library>/README.md`. Fix every FAIL and run both again.
+4. Run `screens.mjs` and `edge_scan.py`, and zoom in on every edge the scan lists.
+5. Tell the CEO every FAIL still open, in the reviewer's words. Never sort them into old, small, or signed off.
+
+When the CEO finds a fault, first make a check that fails on it, then fix it.
 
 Carry each mark, colour, and state to every component, in both bases, and to every library that shares it, in the same change. Name each unstyled part to the CEO. Only what the CEO has been shown counts as signed off.
 
