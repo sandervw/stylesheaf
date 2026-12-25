@@ -1,10 +1,9 @@
-/** The built site served locally by Wrangler, for both Playwright suites. */
-export const LOCAL_URL = "http://localhost:8787";
+const LOCAL_URL = "http://localhost:8787";
 
-/** Playwright's web server settings for the local site. */
-export const LOCAL_SERVER = {
-  command: "pnpm preview",
-  url: LOCAL_URL,
-  reuseExistingServer: !process.env.CI,
-  cwd: "../..",
-};
+/** The site both Playwright suites test: `BASE_URL`, or the local build. */
+export const SITE_URL = process.env.BASE_URL ?? LOCAL_URL;
+
+/** Playwright's settings for serving the local build, when it's tested. */
+export const SITE_SERVER = process.env.BASE_URL
+  ? undefined
+  : { command: "pnpm preview", url: LOCAL_URL, reuseExistingServer: !process.env.CI, cwd: "../.." };

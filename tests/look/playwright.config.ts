@@ -1,5 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
-import { LOCAL_SERVER, LOCAL_URL } from "../local-site.ts";
+import { SITE_SERVER, SITE_URL } from "../local-site.ts";
 
 /** Screenshots of the signed-off mock-up pages, compared on every run. */
 export default defineConfig({
@@ -13,7 +13,7 @@ export default defineConfig({
   retries: 1,
   forbidOnly: Boolean(process.env.CI),
   reporter: process.env.CI ? "line" : "list",
-  use: { baseURL: process.env.BASE_URL ?? LOCAL_URL },
+  use: { baseURL: SITE_URL },
   projects: [{ name: "desktop", use: { ...devices["Desktop Chrome"] } }],
-  webServer: process.env.BASE_URL ? undefined : LOCAL_SERVER,
+  webServer: SITE_SERVER,
 });

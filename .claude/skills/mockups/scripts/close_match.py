@@ -17,6 +17,8 @@ MOST_STRAYS = 1 / 3
 PLAIN = 8
 # Fits this close tie: a straight line fits anywhere along itself.
 TIE = 0.02
+# A patch is missing when nothing nearby fits this well.
+ALIKE = 0.3
 
 
 def corners(box: str) -> tuple[int, int, int, int]:
@@ -38,20 +40,22 @@ def edges(image: Image.Image) -> numpy.ndarray:
     return numpy.sqrt(sum(ndimage.gaussian_gradient_magnitude(pixels[..., colour], 2) ** 2 for colour in range(3)))
 
 
-def offset(patch: numpy.ndarray, window: numpy.ndarray, home: tuple[int, int]) -> tuple[int, int]:
-    """How far from home the patch fits best, the nearest winning ties."""
+def offset(patch: numpy.ndarray, window: numpy.ndarray, home: tuple[int, int]) -> tuple[int, int] | None:
+    """How far from home the patch fits best; None when missing."""
     ones = numpy.ones_like(patch)
     centred = patch - patch.mean()
     totals = signal.fftconvolve(window, ones, "valid")
     spread = signal.fftconvolve(window**2, ones, "valid") - totals**2 / patch.size
-    fit = signal.fftconvolve(window, centred[::-1, ::-1], "valid") / numpy.sqrt(numpy.maximum(spread, 1e-3) * (centred**2).sum())
+    fit = signal.fftconvolve(window, centred[::-1, ::-1], "valid") / numpy.sqrt(numpy.maximum(spread, patch.size) * (centred**2).sum())
+    if fit.max() < ALIKE:
+        return None
     downs, acrosses = numpy.nonzero(fit >= fit.max() - TIE)
     acrosses, downs = acrosses - home[0], downs - home[1]
     nearest = numpy.hypot(acrosses, downs).argmin()
     return int(acrosses[nearest]), int(downs[nearest])
 
 
-def moves(reference: Image.Image, study: Image.Image) -> list[tuple[int, int, int, int]]:
+def moves(reference: Image.Image, study: Image.Image) -> list[tuple[int, int, tuple[int, int] | None]]:
     """Each detailed patch's place, and how far the study moved it."""
     wanted, found = edges(reference), edges(study)
     height, width = wanted.shape
@@ -63,20 +67,22 @@ def moves(reference: Image.Image, study: Image.Image) -> list[tuple[int, int, in
                 continue
             first_top, first_left = max(0, top - REACH), max(0, left - REACH)
             window = found[first_top:top + PATCH + REACH, first_left:left + PATCH + REACH]
-            placed.append((left, top, *offset(patch, window, (left - first_left, top - first_top))))
+            placed.append((left, top, offset(patch, window, (left - first_left, top - first_top))))
     return placed
 
 
 def check_layout(reference: Image.Image, study: Image.Image) -> None:
-    """List misplaced patches; stop when too many are."""
+    """List missing and misplaced patches; stop when there are too many."""
     placed = moves(reference, study)
-    strays = [move for move in placed if numpy.hypot(move[2], move[3]) > NEAR]
-    for left, top, across, down in strays:
-        print(f"misplaced: the patch at {left},{top} is {across:+d} across, {down:+d} down")
+    strays = [move for move in placed if move[2] is None or numpy.hypot(*move[2]) > NEAR]
+    for left, top, shift in strays:
+        fault = "is missing" if shift is None else f"is {shift[0]:+d} across, {shift[1]:+d} down"
+        print(f"the patch at {left},{top} {fault}")
     if not placed:
         sys.exit("NO SCORE: the crop is too plain to check its layout. Pick one with more in it.")
     print(f"layout: {len(placed) - len(strays)} of {len(placed)} patches in place")
-    across, down = (int(numpy.median([move[side] for move in placed])) for side in (2, 3))
+    shifts = [move[2] for move in placed if move[2]] or [(0, 0)]
+    across, down = (int(middle) for middle in numpy.median(shifts, axis=0))
     if max(abs(across), abs(down)) > 1:
         print(f"the whole study sits {across:+d} across, {down:+d} down: check the crop's corner")
     if len(strays) > MOST_STRAYS * len(placed):
