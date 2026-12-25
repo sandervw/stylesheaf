@@ -86,7 +86,7 @@ export const COMPONENT_DEMOS: Record<string, ReactNode> = {
       <label className="grid gap-2 ic-ink text-xl">
         Email
         <Input aria-invalid defaultValue="ada@" />
-        Needs a full address
+        <Badge variant="destructive">Needs a full address</Badge>
       </label>
       <label className="grid gap-2 ic-ink text-xl">
         Password
@@ -102,6 +102,7 @@ export const COMPONENT_DEMOS: Record<string, ReactNode> = {
     <label className="grid w-full max-w-sm gap-2 ic-ink text-xl">
       Message
       <Textarea placeholder="Write a short message..." />
+      <Textarea aria-invalid aria-label="Message to fix" defaultValue="Too short." />
     </label>
   ),
   checkbox: (

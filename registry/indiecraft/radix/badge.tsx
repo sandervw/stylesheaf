@@ -14,7 +14,7 @@ const badgeVariants = cva(
       variant: {
         default: "",
         secondary: "",
-        destructive: "ic-chalk",
+        destructive: "",
         outline: "",
         ghost: "[&:not(:hover,:focus-visible)>[data-slot=clay]]:opacity-0",
         link: "ic-underlined",
@@ -29,7 +29,7 @@ const badgeVariants = cva(
 const TONES = {
   default: "green",
   secondary: "yellow",
-  destructive: "black",
+  destructive: "red",
   outline: "white",
   ghost: "white",
   link: "white",

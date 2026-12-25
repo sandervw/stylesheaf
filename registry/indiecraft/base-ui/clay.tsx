@@ -4,7 +4,7 @@ import * as React from "react"
 
 import { cn as classNames } from "@/lib/utils"
 
-type Tone = "white" | "green" | "yellow" | "black"
+type Tone = "white" | "green" | "yellow" | "red" | "black"
 type Size = "sm" | "md" | "lg"
 
 interface Print {
@@ -21,6 +21,7 @@ const TONES: Record<Tone, string> = {
   white: "ic-white",
   green: "ic-green",
   yellow: "ic-yellow",
+  red: "ic-red",
   black: "ic-black",
 }
 const REACHES: Record<Size, string> = {

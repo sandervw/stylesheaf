@@ -75,7 +75,7 @@ TONES = {
     "white": Tone((0.82, 0.42, 0.43), 0),
     "green": Tone((0.60, 0.44, 0.05), 0.18),
     "yellow": Tone((0.80, 0.52, 0.02), 0.12),
-    "red": Tone((0.80, 0.36, 0.34), 0.12),
+    "red": Tone((0.66, 0.30, 0.30), 0.14),
     "warm": Tone((0.82, 0.60, 0.48), 0),
 }
 # Clay standing on clay, and black clay, share the warm shade.
@@ -83,7 +83,7 @@ SELECTORS = {
     "white": ".ic-skin-{size}",
     "green": ".ic-green > .ic-skin-{size}",
     "yellow": ".ic-yellow > .ic-skin-{size}",
-    "red": "[aria-invalid='true'] > .ic-lump > .ic-skin-{size}, .ic-field:has([aria-invalid='true']) > .ic-lump > .ic-skin-{size}",
+    "red": ".ic-red > .ic-skin-{size}, [aria-invalid='true'] > .ic-lump > .ic-skin-{size}, .ic-field:has([aria-invalid='true']) > .ic-lump > .ic-skin-{size}",
     "warm": ".ic-black > .ic-skin-{size}, .ic-ground > * .ic-white:not(.ic-loop) > .ic-skin-{size}",
 }
 ROLL_DOME = "0.04 0.04 0.04 0.04 0.043 0.059 0.074 0.09 0.1 0.12 0.14 0.15 0.18 0.41 0.51 0.59 0.65 0.7 0.74 0.79 0.82 0.86 0.89 0.93 0.97"
