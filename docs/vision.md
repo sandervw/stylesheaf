@@ -21,10 +21,10 @@ Stylesheaf is an open-source site of React and Tailwind component libraries, one
 Built one at a time, in this order; each is inspired by its CARI page, and Proof by `docs/mockups/proof/`.
 
 1. [Mission School](https://cari.institute/aesthetics/mission-school)
-2. Not yet ordered:
-   - [Indiecraft](https://cari.institute/aesthetics/indiecraft)
+2. Proof: a printer's proof marked up in red pencil
+3. [Indiecraft](https://cari.institute/aesthetics/indiecraft)
+4. Not yet ordered:
    - [Ultramodern Revival](https://cari.institute/aesthetics/ultramodern-revival)
    - [Googie Kitsch](https://cari.institute/aesthetics/googie-kitsch)
    - [Corporate Cyberspace](https://cari.institute/aesthetics/corporate-cyberspace)
    - [Wacky Pomo](https://cari.institute/aesthetics/wacky-pomo)
-   - Proof: a printer's proof marked up in red pencil

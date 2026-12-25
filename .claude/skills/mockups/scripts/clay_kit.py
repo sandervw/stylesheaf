@@ -3,7 +3,7 @@ import base64
 import io
 import re
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from urllib.parse import quote
 
@@ -105,7 +105,11 @@ ROLLS = {
     ".ic-loop > .ic-skin": Roll(3, 4, 0.14, 0.8, False, ".4 0 .14", PINK_LIGHT),
 }
 # Safari drops a filter that is followed by a CSS drop-shadow.
-CONTACT = "<feDropShadow dx='0' dy='1' stdDeviation='1' flood-color='#280008' flood-opacity='.72'/>"
+CONTACT = "<feDropShadow dx='0' dy='{size}' stdDeviation='{size}' flood-color='#280008' flood-opacity='.72'/>"
+# Sharp screens draw plain lumps at half size, then double them.
+SHARP_SCREEN = "(min-resolution: 2dppx) and (forced-colors: none)"
+SHARE = 0.5
+PLAIN_LUMP = ".ic-lump:not(.ic-loop) > *"
 STRIP_SIZE, STRIP_CAP = (120, 18), 12
 STRIP = Roll(4, 9, 0, 0, False, ".3 0 .1", ROLL_LIGHT)
 HAND_CUT = (
@@ -150,7 +154,7 @@ def wet_gloss(lump: Lump, gloss: float) -> str:
     )
 
 
-def clay_filter(lump: Lump, tone: Tone) -> str:
+def clay_filter(lump: Lump, tone: Tone, contact: float = 1) -> str:
     """Cut the edge by hand, dent the face, and shade the underside."""
     scale = lump.scale
     red, green, blue = tone.shade
@@ -168,7 +172,7 @@ def clay_filter(lump: Lump, tone: Tone) -> str:
         f"<feComponentTransfer in='d' result='shade'>{transfer(shade_table(red, RED_CURVE), shade_table(green, SHADE_CURVE), shade_table(blue, SHADE_CURVE))}</feComponentTransfer>"
         f"<feComponentTransfer in='d' result='lift'>{transfer(lift, lift, lift)}</feComponentTransfer>"
         "<feComposite in='s' in2='shade' operator='arithmetic' k1='1'/><feComposite in2='lift' operator='arithmetic' k2='1' k3='1'/><feComposite in2='m' operator='in' result='lit'/>"
-        f"{wet_gloss(lump, tone.gloss)}{CONTACT}</filter>"
+        f"{wet_gloss(lump, tone.gloss)}{CONTACT.format(size=contact)}</filter>"
     )
 
 
@@ -260,6 +264,16 @@ def recolourable(picture: Image.Image, colour: str) -> Image.Image:
     return Image.fromarray((numpy.dstack([layer, pixels[..., 3]]) * 255).round().astype("uint8"), "RGBA")
 
 
+def sharp_rules() -> list[str]:
+    """The half-size filters, for screens with fine pixels."""
+    rules = [f"  @media {SHARP_SCREEN} {{"]
+    for tone, selector in SELECTORS.items():
+        for size, lump in LUMPS.items():
+            half = clay_filter(replace(lump, scale=lump.scale * SHARE), TONES[tone], SHARE)
+            rules.append(f"    :is({selector.format(size=size)}):is({PLAIN_LUMP}) {{ filter: {filter_url(half)}; }}")
+    return [*rules, "  }"]
+
+
 def kit_rules(kit: Path) -> list[str]:
     """The pictures as variables, then one filter rule per piece."""
     rules = [":root {"]
@@ -274,7 +288,7 @@ def kit_rules(kit: Path) -> list[str]:
     rules += [
         "}",
         "@layer components {",
-        f"  .ic-skin, .ic-cloth::before, .ic-pinch > .ic-skin::before {{ background-image: {image_url(Image.open(kit / 'skin.webp'), 60)}; }}",
+        f"  .ic-skin, .ic-cloth::before, .ic-lump:not(.ic-loop) > .ic-skin::before, .ic-pinch > .ic-skin::before {{ background-image: {image_url(Image.open(kit / 'skin.webp'), 60)}; }}",
         f"  .ic-print::before {{ background-image: {image_url(Image.open(kit / 'dent.webp'), 60)}; }}",
         f"  .ic-print::after {{ background-image: {image_url(thumb, 45)}; }}",
     ]
@@ -283,7 +297,7 @@ def kit_rules(kit: Path) -> list[str]:
     for tone, selector in SELECTORS.items():
         for size, lump in LUMPS.items():
             rules.append(f"  {selector.format(size=size)} {{ filter: {filter_url(clay_filter(lump, TONES[tone]))}; }}")
-    return [*rules, *outline_rules(), "}"]
+    return [*rules, *sharp_rules(), *outline_rules(), "}"]
 
 
 def main(kit: Path, theme: Path) -> None:

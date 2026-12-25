@@ -27,11 +27,13 @@ function Scene({ demos, papers }: { demos: Record<string, ReactNode>; papers: st
 }
 
 /** The scene tile, the title's plate, and the name label. */
-export function SliceSheet({ demos, papers, ground, plate, title, label }: {
+export function SliceSheet({ demos, papers, ground, plate, plateBacking, title, label }: {
   demos: Record<string, ReactNode>;
   papers: string[];
   ground: string;
   plate: string;
+  /** What lies under the title, when classes cannot draw it. */
+  plateBacking?: ReactNode;
   title: string;
   label: ReactNode;
 }) {
@@ -48,6 +50,7 @@ export function SliceSheet({ demos, papers, ground, plate, title, label }: {
       </div>
       <div className="w-[960px] p-5" data-slice="plate">
         <div className={plate}>
+          {plateBacking}
           <svg viewBox="0 0 1000 200" className="block w-full">
             <text x="60" y="146" textLength="860" lengthAdjust="spacingAndGlyphs" fill="currentColor" className={title}>
               Stylesheaf

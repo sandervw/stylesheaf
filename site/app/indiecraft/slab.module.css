@@ -1,0 +1,16 @@
+/* The picture holds a 24px margin and a 60px corner around each side. */
+@media (forced-colors: none) {
+  .tall:global(.ic-lump) > :global(.ic-skin) {
+    inset: -24px;
+    background: none;
+    border: 84px solid transparent;
+    border-image: var(--slab) 168 fill / 84px round;
+    border-radius: 0;
+    filter: none;
+    transform: none;
+  }
+
+  .tall:global(.ic-lump) > :global(.ic-skin)::before {
+    display: none;
+  }
+}

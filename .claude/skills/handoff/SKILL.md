@@ -13,16 +13,17 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 - Mission School is signed off: theme, twelve components, and the noindex pages `/mockups/mission-school` and `/mockups/mission-school/study` are live. Its torn edges, shadows, and grain come from `paper_kit.py` in the `mockups` skill, reading `docs/mockups/mission-school/paper-kit/`.
 - Mission School's faces add-on is signed off: `face`, `empty`, and a `character` slot on Alert, Tooltip, and Dialog; sheet at `/mockups/mission-school/faces`.
 - Proof is signed off: theme, fourteen components with print-shop reactions, and noindex pages under `/mockups/proof`. Its ink masks come from `press_kit.py`; both libraries' red-pencil marks come from `pencil_kit.py`.
-- The showcase site has the home page's slices, each library's own library and component pages, and search. Mission School and Proof are `live` in the catalog.
+- Indiecraft is signed off: theme, thirteen components, and noindex pages under `/mockups/indiecraft`. Its clay and wood are materials that install with its components. `clay_kit.py` writes the theme's filters; `clay_slab.mjs` makes `site/app/indiecraft/slab.webp`, the tiled clay behind the props tables.
+- The showcase site has the home page's slices, each library's own library and component pages, and search. All three libraries are `live`; the catalog's order is the home page's.
 - The icon is Leaf S: `site/app/icon.svg`, `site/app/apple-icon.png`, and `docs/brand/icon-one-colour.svg` for the shadcn listing.
 - The registry serves every live library's components and theme for both bases, by full URL until shadcn lists us. UC-03 installs into the projects in `tests/fixtures/`; the look lock compares every signed-off component on CI.
-- Backlog: enhancements #7 to #12; one issue per remaining library, #14 to #18.
+- Backlog: enhancements #7 to #12; one issue per remaining library, #15 to #18.
 - Reference images are local only, in `docs/inspiration/<library>/` (gitignored).
 
 ## Next
 
 1. The `@stylesheaf` directory PR waits on shadcn's team: `gh pr list -R shadcn-ui/ui --author sandervw --state all`. Once listed, move the site's install commands and UC-03 to the namespace.
-2. Indiecraft (#14), on the `indiecraft` branch: the look is signed off in `docs/mockups/indiecraft/clay-v5.html`. Port it to a theme and components for both bases, then the coded review.
+2. Ask the CEO which library comes next (#15 to #18).
 
 ## Parked
 
@@ -41,6 +42,7 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 - A new outside script, font, or image host goes in `scripts/write-content-policies.ts`.
 - Pages carry their CSS inline, so a link to another page loads no stylesheet; measure page load on a first visit.
 - Pages built on Windows log 404s for Next's prefetch files, which the build misnames there.
+- WebKit draws SVG filters without the graphics card and repaints the whole piece as it scrolls in; follow "Keep filtered looks fast" in the `mockups` skill.
 - An unquoted `: ` in an agent `description` breaks loading. Agent, skill, and hook changes need a session restart.
 - Escape backslashes in the blackbox-tester's `safeFlags` regexes as `\\`.
 - `CLAUDE.md` is at the 500-word limit; cut a clause for every one added.

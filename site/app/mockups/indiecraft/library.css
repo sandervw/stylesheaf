@@ -4,6 +4,8 @@
 
 @source '../../../../registry/indiecraft';
 @source '.';
+@source '../slice-sheet.tsx';
+@source '../../indiecraft';
 
 /* The paper also shows behind the scrollbar's strip. */
 :is(html, body):has(.ic-paper) {

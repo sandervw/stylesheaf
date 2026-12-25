@@ -23,6 +23,10 @@ The ubiquitous language of Stylesheaf, one line per term, grouped by bounded con
 - **Install command:** the one-line shadcn command that adds a registry item to a project.
 - **Part:** one piece a component exports, with its own props.
 - **Face:** Mission School's generated character; a seed picks its parts, a mood its expression.
+- **Clay:** Indiecraft's main material: a lump behind a component's words that takes thumbprints.
+- **Wood:** Indiecraft's second material: toy blocks for tabs and typed letters.
+- **Thumbprint:** the dent a press leaves in clay, which slowly heals.
+- **Bunting:** Indiecraft's alert title, one letter to a flag.
 - **Character slot:** a component prop that places a face beside or behind the component.
 
 ## Site
