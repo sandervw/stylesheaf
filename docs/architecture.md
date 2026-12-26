@@ -15,7 +15,7 @@ A functional core with adapter shells. The build turns the catalog and the libra
 | `catalog` | `site/` | Libraries, components, install commands |
 | `catalog` | `scripts/` | The registry manifest |
 | `catalog` | `worker/` | The style-to-base rule, the production URL |
-| `catalog` | `tests/look/` | Libraries, components, and status |
+| `catalog` | `tests/look/` | The signed-off libraries and their components |
 
 No other context imports another. A shell calls contexts in turn and passes plain values; it makes no rule of its own. A new arrow or a new context changes this section.
 
@@ -61,7 +61,7 @@ site/                    Next.js and Fumadocs app
 scripts/                 registry manifests and content policies
 worker/                  the Worker in front of the static site
 tests/blackbox/          one spec per use case
-tests/look/              look checks and signed-off screenshots
+tests/look/              look-lock spec and signed-off screenshots
 tests/fixtures/          empty shadcn projects for install specs
 docs/mockups/<library>/  mock-ups the CEO picked
 ```

@@ -79,7 +79,7 @@ jobs:
       # Sign-off on a new look means committing these fresh screenshots.
       - name: Take fresh look-lock screenshots
         if: failure() && matrix.suite == 'look'
-        run: pnpm test:look look-lock --update-snapshots=all --output=test-results/fresh
+        run: pnpm test:look --update-snapshots=all --output=test-results/fresh
 
       - name: Upload the look differences and fresh screenshots
         if: failure() && matrix.suite == 'look'
