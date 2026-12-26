@@ -1,4 +1,6 @@
 """Score a coded study against its reference crop, side by side."""
+# Usage: python close_match.py <image> <left,top,width,height> <screenshot> <out.jpg> [plain patch]
+# A plain patch box adds fine and coarse grain strength.
 import sys
 from pathlib import Path
 

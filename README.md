@@ -27,7 +27,7 @@ pnpm dev
 |---|---|
 | `pnpm build` | Builds the registry and the static site |
 | `pnpm test:blackbox` | Runs the use-case specs in `tests/blackbox/` |
-| `pnpm test:look` | Checks every mock-up page's words and red errors, and on Linux compares screenshots against the look lock |
+| `pnpm test:look` | Compares component screenshots against the look lock, on Linux only |
 | `pnpm check:architecture` | Checks import boundaries |
 | `pnpm check:types` | Type-checks core, scripts, the Worker, and tests |
 

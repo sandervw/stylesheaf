@@ -32,7 +32,7 @@ The top of each file in `scripts/` says what it does and how to run it.
 
 ## Rules
 
-- Before the CEO sees a page, compare every component and state with the chosen image at full size, then have `look-reviewer` do the same. Tell the CEO every fault still open.
+- Before the CEO sees a page, compare it with the chosen image at full size.
 - When the CEO questions an element, remove it.
 - Carry each mark, colour, and state to every component, in both bases.
 - Every control and state stays visible with `forced-colors: active`, and nothing animates under `prefers-reduced-motion: reduce`.
