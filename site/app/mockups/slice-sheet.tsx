@@ -14,7 +14,7 @@ function Scene({ demos, papers }: { demos: Record<string, ReactNode>; papers: st
   return SCENE_ROWS.map((cells, row) => (
     <div key={row} className="flex h-[340px] items-center" style={{ marginLeft: row * -150, marginRight: row * 150 }}>
       {cells.map((names, column) => (
-        <div key={column} className="w-[440px] shrink-0 px-5">
+        <div key={column} className="w-[440px] shrink-0 px-4.5">
           <div className={`grid gap-5 ${papers[(row + column) % papers.length]}`}>
             {names.map((name) => (
               <div key={name} className="grid">{demos[name]}</div>
