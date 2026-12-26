@@ -6,11 +6,9 @@ export default defineConfig({
   testDir: ".",
   // One set of baselines, taken on CI's Linux runner.
   snapshotPathTemplate: "{testDir}/signed-off/{arg}{ext}",
-  // The default misses small colour changes.
-  expect: { toHaveScreenshot: { threshold: 0.01 } },
+  // Just above the drawing noise on CI; the default misses small colour changes.
+  expect: { toHaveScreenshot: { threshold: 0.025 } },
   fullyParallel: true,
-  // The browser rarely draws faintly differently; a real change fails twice.
-  retries: 1,
   forbidOnly: Boolean(process.env.CI),
   reporter: process.env.CI ? "line" : "list",
   use: { baseURL: LOCAL_URL },

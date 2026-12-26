@@ -48,6 +48,8 @@ function watchValue(input: HTMLInputElement, onSet: () => void): () => void {
 function WoodLetters({ field }: { field: React.RefObject<HTMLInputElement | null> }) {
   const [letters, setLetters] = React.useState("")
   const [scrolled, setScrolled] = React.useState(0)
+  const [start, setStart] = React.useState(0)
+  const [end, setEnd] = React.useState(0)
 
   const read = React.useCallback(() => {
     const input = field.current
@@ -56,6 +58,9 @@ function WoodLetters({ field }: { field: React.RefObject<HTMLInputElement | null
     input.toggleAttribute("data-lettered", spelled !== "")
     setLetters(spelled)
     setScrolled(input.scrollLeft)
+    // Email fields never say what is selected.
+    setStart(input.selectionStart ?? 0)
+    setEnd(input.selectionEnd ?? 0)
   }, [field])
 
   // A controlled field changes its value without an event.
@@ -68,10 +73,12 @@ function WoodLetters({ field }: { field: React.RefObject<HTMLInputElement | null
     const changes = ["input", "change", "scroll", "keydown", "blur"]
     for (const change of changes) input.addEventListener(change, readNextFrame)
     input.form?.addEventListener("reset", readNextFrame)
+    document.addEventListener("selectionchange", readNextFrame)
     const stopWatching = watchValue(input, readNextFrame)
     return () => {
       for (const change of changes) input.removeEventListener(change, readNextFrame)
       input.form?.removeEventListener("reset", readNextFrame)
+      document.removeEventListener("selectionchange", readNextFrame)
       stopWatching()
     }
   }, [field, read])
@@ -85,7 +92,7 @@ function WoodLetters({ field }: { field: React.RefObject<HTMLInputElement | null
           ) : (
             <WoodBlock
               key={`${place}${letter}`}
-              className="ic-letter"
+              className={classNames("ic-letter", place >= start && place < end && "ic-stained")}
               style={{ "--ic-grain-x": `${place * -37}px`, "--ic-grain-y": `${place * -23}px` } as React.CSSProperties}
             >
               {letter}
