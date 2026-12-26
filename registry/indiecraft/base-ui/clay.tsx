@@ -142,19 +142,17 @@ function FreshClay({ edge }: { edge: "top" | "bottom" }) {
   )
 }
 
-/** A yellow pennant on a stick, stuck in a dab of clay. */
+/** A yellow pennant on a stick, pushed up out of a hole. */
 function ClayFlag({ children }: { children?: React.ReactNode }) {
   return (
     <>
+      <span aria-hidden className="ic-hole" />
       <span className="ic-mast">
         <span aria-hidden className="ic-stick" />
         <span className="ic-pennant ic-yellow">
           <span aria-hidden className="ic-skin ic-skin-sm ic-cloth" />
           {children}
         </span>
-      </span>
-      <span aria-hidden className="ic-dab ic-yellow">
-        <span className="ic-skin ic-skin-sm rounded-full" />
       </span>
     </>
   )
