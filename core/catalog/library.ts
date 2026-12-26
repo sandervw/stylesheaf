@@ -93,11 +93,6 @@ export function liveLibraries(): Library[] {
   return LIBRARIES.filter(isLive);
 }
 
-/** Every library, those still being mocked up included. */
-export function allLibraries(): readonly Library[] {
-  return LIBRARIES;
-}
-
 /** The libraries whose look the CEO has approved, live or not. */
 export function signedOffLibraries(): Library[] {
   return LIBRARIES.filter((library) => library.status !== "mocking");
