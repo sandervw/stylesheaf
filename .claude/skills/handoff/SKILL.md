@@ -14,7 +14,7 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 
 ## Next
 
-1. Corporate Cyberspace (#17), on the `corporate-cyberspace` branch: the CEO reviews `docs/mockups/corporate-cyberspace/film-blocks-v1.html` and picks the warning's lettering, film-blocks or LCD.
+1. Corporate Cyberspace (#17), on the `corporate-cyberspace` branch: build the components to match `docs/mockups/corporate-cyberspace/film-blocks-v2.html`, then tune the motion with the CEO on the real components.
 
 ## Parked
 
