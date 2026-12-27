@@ -19,6 +19,7 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
         className="cc-well size-full min-w-0 px-4 file:mr-3 file:h-full file:border-0 file:bg-transparent disabled:cursor-not-allowed"
         {...props}
       />
+      <span aria-hidden className="cc-frames" />
     </span>
   )
 }

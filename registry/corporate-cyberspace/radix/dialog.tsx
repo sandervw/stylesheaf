@@ -43,7 +43,7 @@ function DialogOverlay({
   return (
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
-      className={classNames("fixed inset-0 isolate z-50 bg-cc-ground/85", className)}
+      className={classNames("fixed inset-0 isolate z-50 cc-slats", className)}
       {...props}
     />
   )

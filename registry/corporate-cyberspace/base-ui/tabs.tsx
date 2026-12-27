@@ -77,7 +77,7 @@ function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {
   return (
     <TabsPrimitive.Panel
       data-slot="tabs-content"
-      className={classNames("relative flex-1 pt-4 pl-10 cc-text text-base leading-relaxed text-cc-white outline-none cc-wire [--cc-wire-drop:1.85rem] focus-visible:cc-ring group-data-[orientation=vertical]/tabs:before:hidden", className)}
+      className={classNames("relative flex-1 pt-4 pl-10 cc-text text-base leading-relaxed text-cc-white outline-none cc-wire [--cc-wire-drop:1.85rem] focus-visible:cc-ring group-data-[orientation=vertical]/tabs:before:hidden group-data-[orientation=vertical]/tabs:after:hidden", className)}
       {...props}
     />
   )

@@ -18,7 +18,9 @@ function Checkbox({
         className
       )}
       {...props}
-    />
+    >
+      <span aria-hidden className="cc-frames" />
+    </CheckboxPrimitive.Root>
   )
 }
 

@@ -123,7 +123,6 @@
     border-radius: calc(var(--cc-rim) * 0.4);
     background: radial-gradient(70% 80% at 50% 52%, var(--cc-light), var(--cc-face) 62%, var(--cc-dark));
     box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--cc-light) 55%, #fff), inset 0 0 14px #0002;
-    transition: filter 120ms;
   }
   .cc-push::after {
     content: "";
@@ -155,7 +154,7 @@
     color: var(--cc-haze, currentColor);
     mask: linear-gradient(90deg, transparent calc(100% - 1.5em - var(--cc-reach)), #000 calc(100% - 0.85em - var(--cc-reach)));
   }
-  .cc-slide { position: relative; left: var(--cc-reach); display: block; transition: transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1); will-change: transform; }
+  .cc-slide { position: relative; left: var(--cc-reach); display: block; transition: transform 90ms steps(2); will-change: transform; }
   .cc-slide > span { display: block; width: fit-content; opacity: 0.65; }
   .cc-slide > span::before { content: attr(data-letters); }
   :is([data-trail="far"], [data-trail="both"]) .cc-ghost { --cc-reach: 0.8em; }
@@ -163,7 +162,7 @@
   .cc-name .cc-ghost-lead { inset: 0 100% 0 -1.2em; color: #cda6ff; -webkit-text-stroke: 0.045em; mask: linear-gradient(90deg, #000 62%, transparent); }
   .cc-ghost-lead .cc-slide { left: 0.5em; }
   .cc-push:hover .cc-slide { transform: translateX(0.16em); }
-  .cc-push:active .cc-slide { transform: translateX(0.5em); transition-duration: 80ms; }
+  .cc-push:active .cc-slide { transform: translateX(-0.3em); transition-duration: 0s; }
 }
 
 /* The black everything sits on. */
@@ -225,6 +224,7 @@
 @utility cc-lit {
   color: #f3ffd2;
   text-shadow: 0 0 6px var(--color-cc-lime), 0 0 14px #7fd000;
+  animation: cc-buzz 190ms steps(1);
 }
 
 /* Linked text. */
@@ -277,7 +277,7 @@
   border-radius: 6px;
   background: var(--color-cc-ink);
   box-shadow: inset 0 0 0 1px #8d86b0;
-  &::before { content: ""; position: absolute; inset: 6px; border-radius: 4px; border: 2px solid var(--color-cc-white); transition: inset 120ms; }
+  &::before { content: ""; position: absolute; inset: 6px; border-radius: 4px; border: 2px solid var(--color-cc-white); }
   &:hover::before { inset: 5px; }
   &[aria-checked="true"] { background: #7a3c34; box-shadow: 0 0 14px -4px var(--color-cc-orange); }
   &[aria-checked="true"]::before { inset: 4px; border-width: 0; border-radius: 3px; background: linear-gradient(#ff6310, #fa4a00); }
@@ -380,21 +380,101 @@
   background: var(--color-cc-white);
 }
 
+/* Motion: everything moves sideways, in a straight line, and stops dead. */
+@layer components {
+  /* Smear: film arrives as a long streak and snaps to size. */
+  .cc-dialog { animation: cc-smear 150ms linear; }
+  .cc-dialog:is([data-closed], [data-state="closed"]) { animation: cc-smear-out 110ms linear forwards; }
+  .cc-dialog .cc-reel { transform-origin: 100% 50%; animation: cc-tail 230ms linear; }
+  .cc-dialog > :not(.cc-reel) { animation: cc-cut 150ms steps(1); }
+  .cc-strip { animation: cc-retract 260ms linear; }
+  .cc-strip > * { animation: cc-cut 170ms steps(1); }
+
+  /* Live wire: a pulse runs the line, and what it hits lights up. */
+  .cc-wire { animation: cc-arrive 260ms steps(1); }
+  .cc-wire::before { animation: cc-draw 120ms linear; }
+  .cc-wire::after { content: ""; position: absolute; left: 12px; top: -4px; width: 9px; height: 9px; border-radius: 50%; opacity: 0; pointer-events: none; background: #f3ffd2; box-shadow: 0 0 8px 3px var(--color-cc-lime); animation: cc-pulse 150ms linear; }
+  .cc-spark { position: relative; }
+  .cc-spark::after { content: ""; position: absolute; inset: auto 5px 0; height: 3px; opacity: 0; pointer-events: none; background: linear-gradient(90deg, #fff, var(--color-cc-lime) 40%, transparent) 0 0 / 40% 100% no-repeat; }
+  .cc-spark[aria-expanded="true"]::after { animation: cc-run 150ms linear; }
+  .cc-plug { transform-origin: 50% 0; animation: cc-plug 190ms linear; }
+  .cc-panel { animation: cc-charge 240ms steps(1); }
+
+  /* Ghost launch: letting go fires the letters out in hard steps. */
+  .cc-name { --cc-hop: linear(0 0% 20%, 0.08 20% 45%, 0.16 45% 70%, 0.24 70% 99%, 1); }
+  .cc-ghost { text-shadow: none; }
+  .cc-push .cc-heavy { text-shadow: 3em 0 transparent, 6.2em 0 transparent, 9.6em 0 transparent; transition: text-shadow 280ms var(--cc-hop); }
+  .cc-push:active .cc-heavy { text-shadow: 0 0 var(--color-cc-ink), 0 0 var(--cc-face), 0 0 var(--cc-face); transition-duration: 0s; }
+  .cc-card:hover .cc-cap .cc-heavy { animation: cc-launch 280ms var(--cc-hop); }
+  .cc-dialog [data-slot="dialog-title"] .cc-heavy { animation: cc-launch 280ms var(--cc-hop) 150ms; }
+
+  /* Ticker: lamp text clicks in from the right, a few dots at a time. */
+  .cc-board.cc-lamp { overflow: clip; animation: cc-indent 480ms steps(24); }
+  .cc-board [data-slot="alert-title"] { animation: cc-ticker 480ms steps(24); }
+  input.cc-well[aria-invalid="true"] { animation: cc-indent 360ms steps(18); }
+
+  /* Slats: strips shoot in from alternate sides and lock. */
+  [data-slot="select-item"] { --cc-from: -100%; animation: cc-shoot 130ms linear; }
+  [data-slot="select-item"]:nth-child(even) { --cc-from: 100%; }
+  [data-slot="select-item"]:is([data-selected], [data-state="checked"]) { --cc-from: 0%; }
+  .cc-slats { --cc-shade: color-mix(in srgb, var(--color-cc-ground) 85%, transparent); --cc-slat: round(up, 12.5vh, 1px); background: var(--cc-shade); animation: cc-bare 150ms steps(1); }
+  .cc-slats::before, .cc-slats::after { content: ""; position: absolute; inset: 0; visibility: hidden; animation: cc-shoot 150ms linear; }
+  .cc-slats::before { --cc-from: -100%; background: repeating-linear-gradient(var(--cc-shade) 0 var(--cc-slat), transparent 0 calc(var(--cc-slat) * 2)); }
+  .cc-slats::after { --cc-from: 100%; background: repeating-linear-gradient(transparent 0 var(--cc-slat), var(--cc-shade) 0 calc(var(--cc-slat) * 2)); }
+  .cc-slats:is([data-closed], [data-state="closed"]) { animation: cc-bare-out 110ms steps(1) forwards; }
+  .cc-slats:is([data-closed], [data-state="closed"])::before, .cc-slats:is([data-closed], [data-state="closed"])::after { animation: cc-shoot-out 110ms linear forwards; }
+
+  /* Frames: offset outlines snap into one. */
+  .cc-frames { position: absolute; inset: 0; pointer-events: none; }
+  .cc-frames::before, .cc-frames::after { content: ""; position: absolute; inset: 0; visibility: hidden; }
+  .cc-frames::before { --cc-apart: -16px -9px; }
+  .cc-frames::after { --cc-apart: 14px 11px; }
+  .cc-field .cc-frames::before, .cc-field .cc-frames::after { background: var(--color-cc-lime); clip-path: var(--cc-line); }
+  .cc-square .cc-frames::before, .cc-square .cc-frames::after { border: 2px solid var(--color-cc-white); border-radius: 6px; }
+  .cc-field:focus-within .cc-frames::before, .cc-field:focus-within .cc-frames::after,
+  .cc-square[aria-checked="true"] .cc-frames::before, .cc-square[aria-checked="true"] .cc-frames::after { animation: cc-lock 170ms linear; }
+
+  /* Neon: one stutter, then lit. */
+  .cc-strike { animation: cc-strike 190ms steps(1); }
+}
+
+@keyframes cc-smear { from { transform: translateX(-170%) scaleX(2.4); } }
+@keyframes cc-smear-out { to { transform: translateX(170%) scaleX(2.4); } }
+@keyframes cc-tail { from, 65% { transform: scaleX(2.2); } }
+@keyframes cc-cut { from { opacity: 0; } }
+@keyframes cc-retract { from, 60% { background-size: 100% 1200%, auto; } }
+@keyframes cc-arrive { from { color: transparent; } 55% { color: var(--color-cc-lime); } }
+@keyframes cc-draw { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes cc-pulse { from { opacity: 1; } 75% { transform: translateY(var(--cc-wire-drop, 24px)); } to { opacity: 1; transform: translate(14px, var(--cc-wire-drop, 24px)); } }
+@keyframes cc-run { from { opacity: 1; background-position: 100% 0; } to { opacity: 1; background-position: 0 0; } }
+@keyframes cc-plug { from, 75% { transform: scaleY(0); } }
+@keyframes cc-charge { from { --cc-fill: var(--color-cc-lime); } }
+@keyframes cc-launch { from { text-shadow: 0 0 var(--color-cc-ink), 0 0 var(--color-cc-ink), 0 0 var(--color-cc-ink); } to { text-shadow: 3em 0 transparent, 6.2em 0 transparent, 9.6em 0 transparent; } }
+@keyframes cc-indent { from { text-indent: 100%; } }
+@keyframes cc-ticker { from { transform: translateX(100%); clip-path: inset(0 100% 0 0); } to { transform: none; clip-path: inset(0); } }
+@keyframes cc-shoot { from { transform: translateX(var(--cc-from)); visibility: visible; } to { transform: none; visibility: visible; } }
+@keyframes cc-shoot-out { from { transform: none; visibility: visible; } to { transform: translateX(var(--cc-from)); visibility: visible; } }
+@keyframes cc-bare { from { background: transparent; } }
+@keyframes cc-bare-out { from, to { background: transparent; } }
+@keyframes cc-lock { from { translate: var(--cc-apart); visibility: visible; } to { visibility: visible; } }
+@keyframes cc-strike { from { opacity: 1; } 35% { opacity: 0.15; } 60% { opacity: 1; } }
+@keyframes cc-buzz { from { color: #f3ffd2; } 35% { color: #77805f; text-shadow: none; } 60% { color: #f3ffd2; text-shadow: 0 0 6px var(--color-cc-lime), 0 0 14px #7fd000; } }
 @keyframes cc-unfold { from { height: 0; } to { height: var(--radix-accordion-content-height); } }
 @keyframes cc-fold { from { height: var(--radix-accordion-content-height); } to { height: 0; } }
 
 /* High contrast mode: the system's colours, with an outline on whatever is lit. */
 @media (forced-colors: active) {
   .cc-card, .cc-field, .cc-tab, .cc-panel, .cc-key, .cc-dialog, .cc-push, .cc-square, .cc-bar, .cc-row, .cc-bead, .cc-board { border: 1px solid ButtonText; }
-  .cc-ghost { display: none; }
+  .cc-ghost, .cc-frames { display: none; }
   .cc-square::before { border-color: transparent; }
   .cc-square[aria-checked="true"]::before, .cc-square[aria-checked="mixed"]::before { forced-color-adjust: none; background: Highlight; }
   .cc-tab[aria-selected="true"], .cc-row[aria-expanded="true"], .cc-glow { outline: 3px solid Highlight; outline-offset: -3px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [class*="cc-"], [class*="cc-"]::before, [class*="cc-"]::after {
+  .cc-dialog > *, .cc-strip > *, [class*="cc-"], [class*="cc-"]::before, [class*="cc-"]::after {
     animation-duration: 0s !important;
+    animation-delay: 0s !important;
     transition-duration: 0s !important;
   }
 }

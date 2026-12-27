@@ -13,6 +13,7 @@ function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
       )}
     >
       <textarea data-slot="textarea" className="cc-well field-sizing-content w-full flex-1 resize-y px-4 py-3 disabled:cursor-not-allowed" {...props} />
+      <span aria-hidden className="cc-frames" />
     </span>
   )
 }

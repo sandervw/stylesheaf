@@ -37,7 +37,7 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={classNames(
-          "cc-row flex min-h-13 flex-1 cursor-pointer items-center justify-between gap-4 px-5 py-2.5 text-left cc-label text-xl text-cc-white hover:bg-[#17131c] hover:bg-none focus-visible:cc-ring aria-expanded:cc-lit aria-expanded:font-bold data-disabled:cc-dim",
+          "cc-row cc-spark flex min-h-13 flex-1 cursor-pointer items-center justify-between gap-4 px-5 py-2.5 text-left cc-label text-xl text-cc-white hover:bg-[#17131c] hover:bg-none focus-visible:cc-ring aria-expanded:cc-lit aria-expanded:font-bold data-disabled:cc-dim",
           className
         )}
         {...props}
@@ -62,7 +62,7 @@ function AccordionContent({
   return (
     <AccordionPrimitive.Panel
       data-slot="accordion-content"
-      className="h-(--accordion-panel-height) overflow-hidden transition-[height] duration-200 data-ending-style:h-0 data-starting-style:h-0"
+      className="h-(--accordion-panel-height) overflow-hidden transition-[height] duration-130 ease-linear motion-reduce:transition-none data-ending-style:h-0 data-starting-style:h-0"
       {...props}
     >
       <div

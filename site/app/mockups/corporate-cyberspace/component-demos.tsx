@@ -46,7 +46,7 @@ import {
 } from "../../../../registry/corporate-cyberspace/base-ui/select.tsx";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../../../../registry/corporate-cyberspace/base-ui/tabs.tsx";
 import { Textarea } from "../../../../registry/corporate-cyberspace/base-ui/textarea.tsx";
-import { Tooltip, TooltipContent, TooltipTrigger } from "../../../../registry/corporate-cyberspace/base-ui/tooltip.tsx";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../../../../registry/corporate-cyberspace/base-ui/tooltip.tsx";
 
 const ROLES = [
   { label: "Student", value: "student" },
@@ -186,10 +186,12 @@ export const COMPONENT_DEMOS: Record<string, ReactNode> = {
     </Dialog>
   ),
   tooltip: (
-    <Tooltip>
-      <TooltipTrigger render={<Button variant="outline" />}>Hover me</TooltipTrigger>
-      <TooltipContent>A helpful tip.</TooltipContent>
-    </Tooltip>
+    <TooltipProvider>
+      <Tooltip>
+        <TooltipTrigger render={<Button variant="outline" />}>Hover me</TooltipTrigger>
+        <TooltipContent>A helpful tip.</TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
   ),
   empty: (
     <Empty className="w-full max-w-lg">
