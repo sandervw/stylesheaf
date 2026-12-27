@@ -60,7 +60,6 @@ const MOTIONS: { name: string; hint: string; demos: ReactNode[] }[] = [
     ],
   },
   { name: "Live wire", hint: "Open a row. Switch tabs.", demos: [COMPONENT_DEMOS.accordion, COMPONENT_DEMOS.tabs] },
-  { name: "Ghost launch", hint: "Press and let go. Hover over the card.", demos: [COMPONENT_DEMOS.button, COMPONENT_DEMOS.card] },
   {
     name: "Ticker",
     hint: "Send the bad address. Replay the warning.",
@@ -76,11 +75,6 @@ const MOTIONS: { name: string; hint: string; demos: ReactNode[] }[] = [
   },
   { name: "Slats", hint: "Open the select. The dialog's backdrop does it too.", demos: [COMPONENT_DEMOS.select, COMPONENT_DEMOS.dialog] },
   { name: "Frames lock", hint: "Tick a box. Click into a field.", demos: [COMPONENT_DEMOS.checkbox, COMPONENT_DEMOS.textarea] },
-  {
-    name: "Neon strike",
-    hint: "Hover over both buttons.",
-    demos: [COMPONENT_DEMOS.tooltip, <Button key="ghost" variant="ghost">Ghost</Button>],
-  },
 ];
 
 /** Every motion beside the components that use it, with slow motion. */

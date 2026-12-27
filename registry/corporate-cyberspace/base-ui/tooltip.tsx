@@ -54,7 +54,7 @@ function TooltipContent({
         <TooltipPrimitive.Popup
           data-slot="tooltip-content"
           className={classNames(
-            "cc-row cc-strike relative z-50 inline-flex w-fit max-w-xs origin-(--transform-origin) items-center gap-1.5 px-3.5 py-2 cc-label text-base text-cc-white",
+            "cc-row relative z-50 inline-flex w-fit max-w-xs origin-(--transform-origin) items-center gap-1.5 px-3.5 py-2 cc-label text-base text-cc-white",
             className
           )}
           {...props}

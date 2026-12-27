@@ -18,7 +18,7 @@ function Tabs({
       data-orientation={orientation}
       orientation={orientation}
       className={classNames(
-        "group/tabs flex data-[orientation=horizontal]:flex-col",
+        "group/tabs relative flex data-[orientation=horizontal]:flex-col",
         className
       )}
       {...props}
@@ -78,14 +78,18 @@ function TabsTrigger({
 /** The panel a tab shows, wired to the strip. */
 function TabsContent({
   className,
+  children,
   ...props
 }: React.ComponentProps<typeof TabsPrimitive.Content>) {
   return (
     <TabsPrimitive.Content
       data-slot="tabs-content"
-      className={classNames("relative flex-1 pt-4 pl-10 cc-text text-base leading-relaxed text-cc-white outline-none cc-wire [--cc-wire-drop:1.85rem] focus-visible:cc-ring group-data-[orientation=vertical]/tabs:before:hidden group-data-[orientation=vertical]/tabs:after:hidden", className)}
+      className={classNames("flex-1 pt-4 pl-10 cc-text text-base leading-relaxed text-cc-white outline-none cc-wire [--cc-wire-drop:1.85rem] [--cc-wire-rise:1rem] focus-visible:cc-ring group-data-[orientation=vertical]/tabs:before:hidden", className)}
       {...props}
-    />
+    >
+      <span aria-hidden className="cc-bolt group-data-[orientation=vertical]/tabs:hidden" />
+      {children}
+    </TabsPrimitive.Content>
   )
 }
 
