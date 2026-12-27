@@ -23,10 +23,11 @@ test("UC-01 Browse a library", async ({ page }) => {
 
   // The home page lists each live library with its name and era.
   const libraries = page.getByRole("main").getByRole("listitem").getByRole("link");
-  await expect(libraries).toHaveCount(3);
+  await expect(libraries).toHaveCount(4);
   await expect(libraries.nth(0)).toHaveAccessibleName(/Mission School.*1990s/);
   await expect(libraries.nth(1)).toHaveAccessibleName(/Indiecraft.*2000s/);
-  await expect(libraries.nth(2)).toHaveAccessibleName(/Proof.*1950s/);
+  await expect(libraries.nth(2)).toHaveAccessibleName(/Corporate Cyberspace.*2000s/);
+  await expect(libraries.nth(3)).toHaveAccessibleName(/Proof.*1950s/);
 
   await libraries.nth(0).click();
   await expect(page).toHaveURL(/\/mission-school$/);

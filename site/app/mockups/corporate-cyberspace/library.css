@@ -4,6 +4,8 @@
 
 @source '../../../../registry/corporate-cyberspace';
 @source '.';
+@source '../slice-sheet.tsx';
+@source '../../corporate-cyberspace';
 
 /* A circuit line down the left edge, into the next block. */
 .loop {

@@ -6,7 +6,6 @@ import { Input } from "../../../../registry/corporate-cyberspace/base-ui/input.t
 import { Lettering } from "../../../../registry/corporate-cyberspace/base-ui/lettering.tsx";
 import { GITHUB_URL } from "../../../lib/layout.shared.tsx";
 import { COMPONENT_DEMOS } from "./component-demos.tsx";
-import { MotionBench } from "./motion-bench.tsx";
 
 export const metadata: Metadata = {
   title: "Corporate Cyberspace mock-ups",
@@ -113,13 +112,12 @@ function CodedMockup() {
   );
 }
 
-/** Corporate Cyberspace's mock-ups: motion, the coded page, the image. */
+/** Corporate Cyberspace's mock-ups: the picked image, then the coded page. */
 export default function CorporateCyberspaceMockups() {
   return (
     <div className="cc-ground grid min-h-screen grid-cols-1 gap-16 px-6 py-10 lowercase md:px-12">
-      <MotionBench />
-      <CodedMockup />
       <ImageMockups />
+      <CodedMockup />
     </div>
   );
 }

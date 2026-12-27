@@ -9,12 +9,12 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 
 ## State
 
-- stylesheaf.dev is live with three libraries: Mission School, Indiecraft, and Proof.
-- Open issues: enhancements #7 to #12, and one per remaining library, #15 to #18.
+- stylesheaf.dev is live with four libraries: Mission School, Indiecraft, Corporate Cyberspace, and Proof.
+- Open issues: enhancements #7 to #12, and one per remaining library, #15, #16, and #18.
 
 ## Next
 
-1. Corporate Cyberspace (#17), on the `corporate-cyberspace` branch: tune the look and motion with the CEO at `/mockups/corporate-cyberspace`. After sign-off, add its site pages and home slice, set it `live`, and open the PR.
+1. Ask the CEO.
 
 ## Parked
 
