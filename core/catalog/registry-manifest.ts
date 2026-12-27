@@ -14,6 +14,13 @@ export interface LibrarySource {
   imports: Record<string, readonly string[]>;
 }
 
+/** One file an item copies into a project. */
+export interface RegistryFile {
+  path: string;
+  type: "registry:ui";
+  target: string;
+}
+
 export interface RegistryItem {
   name: string;
   type: "registry:ui" | "registry:style";
@@ -21,7 +28,7 @@ export interface RegistryItem {
   description: string;
   dependencies: string[];
   registryDependencies: string[];
-  files: { path: string; type: "registry:ui"; target: string }[];
+  files: RegistryFile[];
   cssVars?: { theme: CssRules };
   css?: CssRules;
 }
@@ -87,18 +94,28 @@ function themeItem({ library, theme }: LibrarySource): RegistryItem {
   };
 }
 
+/** A component's own-folder imports: stylesheets, then sibling components. */
+function ownImports(specifiers: readonly string[]): [stylesheets: string[], siblings: string[]] {
+  const names = specifiers.filter((specifier) => specifier.startsWith("./")).map((specifier) => specifier.slice(2));
+  return [names.filter((name) => name.endsWith(".css")), names.filter((name) => !name.endsWith(".css"))];
+}
+
 /** The item for one component, with its theme and sibling components. */
 function componentItem({ library, imports }: LibrarySource, component: Component, base: Base): RegistryItem {
   const specifiers = imports[component.name];
-  const siblings = specifiers.filter((specifier) => specifier.startsWith("./")).map((specifier) => componentItemName(library, specifier.slice(2)));
+  const [stylesheets, siblings] = ownImports(specifiers);
+  const source = sourcePath(library, component, base);
   return {
     name: componentItemName(library, component.name),
     type: "registry:ui",
     title: `${library.name} ${componentTitle(component)}`,
     description: library.description,
     dependencies: packagesOf(specifiers),
-    registryDependencies: [themeItemName(library), ...siblings].map((item) => itemUrl(item, base)),
-    files: [{ path: sourcePath(library, component, base), type: "registry:ui", target: `@ui/${component.name}.tsx` }],
+    registryDependencies: [themeItemName(library), ...siblings.map((sibling) => componentItemName(library, sibling))].map((item) => itemUrl(item, base)),
+    files: [
+      { path: source, type: "registry:ui", target: `@ui/${component.name}.tsx` },
+      ...stylesheets.map((name): RegistryFile => ({ path: source.replace(/[^/]+$/, name), type: "registry:ui", target: `@ui/${name}` })),
+    ],
   };
 }
 

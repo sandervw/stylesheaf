@@ -70,6 +70,19 @@ const LIBRARIES: readonly Library[] = [
     ],
   },
   {
+    slug: "corporate-cyberspace",
+    name: "Corporate Cyberspace",
+    era: "2000s",
+    description: "Glossy colour film and clear plastic on black, wired like a circuit board.",
+    inspirationSource: "https://cari.institute/aesthetics/corporate-cyberspace",
+    status: "mocking",
+    components: [
+      ...SHADCN_TWELVE,
+      { name: "empty", primitiveBacked: false },
+    ],
+    materials: [{ name: "lettering", primitiveBacked: false }],
+  },
+  {
     slug: "proof",
     name: "Proof",
     era: "1950s",

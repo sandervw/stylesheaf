@@ -14,7 +14,7 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 
 ## Next
 
-1. Corporate Cyberspace (#17), on the `corporate-cyberspace` branch: build the components to match `docs/mockups/corporate-cyberspace/film-blocks-v2.html`, then tune the motion with the CEO on the real components.
+1. Corporate Cyberspace (#17), on the `corporate-cyberspace` branch: tune the look and motion with the CEO at `/mockups/corporate-cyberspace`. After sign-off, add its site pages and home slice, set it `live`, and open the PR.
 
 ## Parked
 

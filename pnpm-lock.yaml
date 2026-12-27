@@ -221,6 +221,9 @@ importers:
       '@base-ui/react':
         specifier: 1.10.0
         version: 1.10.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@fontsource-variable/doto':
+        specifier: 5.3.1
+        version: 5.3.1
       '@fontsource-variable/literata':
         specifier: 5.3.1
         version: 5.3.1
@@ -234,6 +237,9 @@ importers:
         specifier: 5.3.1
         version: 5.3.1
       '@fontsource/kalam':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource/michroma':
         specifier: 5.3.1
         version: 5.3.1
       class-variance-authority:
@@ -754,6 +760,9 @@ packages:
   '@floating-ui/utils@0.2.13':
     resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
 
+  '@fontsource-variable/doto@5.3.1':
+    resolution: {integrity: sha512-fmmf2LUvvSi1iyvhQ0GLLj5JEiCcZj8A7DdSFKeLfpkYvMwaxATZP9hlQwhfgRet282l8wilLyoQO2QJf80hJw==}
+
   '@fontsource-variable/literata@5.3.1':
     resolution: {integrity: sha512-7RoXGs8zRVm1XR8YIkRrc07hTm+63elDGzMLqBpxI4k99USlITpRBhAYUK7gpl/rNY1ZrMGAdHbi9yg7omPthA==}
 
@@ -768,6 +777,9 @@ packages:
 
   '@fontsource/kalam@5.3.1':
     resolution: {integrity: sha512-QpaS1JPtB6h3nSMars+m4XQzTmPFzIjLbpufaRO1V3CuLLbYFkCnw2T75BoHvGsvAveIM/0FMV9K9NnayEDtZw==}
+
+  '@fontsource/michroma@5.3.1':
+    resolution: {integrity: sha512-02TsooD/EBlsHUoYR2XUrr3oyAivHKzzOtf9oF1p6qAtjY6PbwlMzNZ1FysB6GO8Ze7DKu7UK4zrm+DUuLt3KQ==}
 
   '@formatjs/fast-memoize@3.1.8':
     resolution: {integrity: sha512-Y9YFFfeBDkAWmLWD3LVNHbHlyELsP2lYRNoY6+QhtPh1/ujCiX5QYBzAqe0cWdkCxKVezHLt0qjWz1veEUV7UA==}
@@ -5423,6 +5435,8 @@ snapshots:
 
   '@floating-ui/utils@0.2.13': {}
 
+  '@fontsource-variable/doto@5.3.1': {}
+
   '@fontsource-variable/literata@5.3.1': {}
 
   '@fontsource-variable/playpen-sans@5.3.1': {}
@@ -5432,6 +5446,8 @@ snapshots:
   '@fontsource/courier-prime@5.3.1': {}
 
   '@fontsource/kalam@5.3.1': {}
+
+  '@fontsource/michroma@5.3.1': {}
 
   '@formatjs/fast-memoize@3.1.8': {}
 
