@@ -9,8 +9,8 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 
 ## State
 
-- stylesheaf.dev is live with three libraries: Mission School, Indiecraft, and Proof.
-- Open issues: enhancements #7 to #12, and one per remaining library, #15 to #18.
+- stylesheaf.dev is live with four libraries: Mission School, Indiecraft, Corporate Cyberspace, and Proof.
+- Open issues: enhancements #7 to #12, and one per remaining library, #15, #16, and #18.
 
 ## Next
 

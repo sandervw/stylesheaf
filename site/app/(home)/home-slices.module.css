@@ -79,6 +79,16 @@
   left: calc(50% + max((var(--from) + var(--to)) / 2, var(--to) - var(--reach)));
 }
 
+/* With an even count, two bands share the title; both names move clear. */
+.slice[data-over-title] .label {
+  --drop: calc(var(--band) * 0.3);
+}
+
+.slice[data-under-links] .label {
+  --drop: calc(var(--band) * -0.3);
+  left: calc(50% + max((var(--from) + var(--to)) / 2, var(--to) - var(--reach)));
+}
+
 .link:hover .scene {
   filter: brightness(1.12);
 }
@@ -146,6 +156,15 @@
 @media (max-width: 48rem) {
   .scene {
     background: var(--scene-small) center / 1100px;
+  }
+
+  .slice[data-over-title] .label {
+    --drop: calc(var(--band) * -0.3);
+  }
+
+  .slice[data-under-links] .label {
+    --drop: calc(var(--band) * 0.33);
+    left: calc(50% + min((var(--from) + var(--to)) / 2, var(--from) + var(--reach)));
   }
 }
 

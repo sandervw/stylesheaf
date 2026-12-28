@@ -6,6 +6,7 @@
 @source not './mission-school';
 @source not './proof';
 @source not './indiecraft';
+@source not './corporate-cyberspace';
 
 html {
   scrollbar-gutter: stable;

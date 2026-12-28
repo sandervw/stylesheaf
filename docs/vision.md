@@ -17,4 +17,4 @@ Stylesheaf is an open-source site of React and Tailwind component libraries, one
 
 ## Libraries
 
-Live: Mission School, Proof, Indiecraft. Not started: Corporate Cyberspace, Ultramodern Revival, Googie Kitsch, Wacky Pomo. Each is inspired by its page at [cari.institute](https://cari.institute/aesthetics); Proof is our own.
+Live: Mission School, Proof, Indiecraft, Corporate Cyberspace. Not started: Ultramodern Revival, Googie Kitsch, Wacky Pomo. Each is inspired by its page at [cari.institute](https://cari.institute/aesthetics); Proof is our own.

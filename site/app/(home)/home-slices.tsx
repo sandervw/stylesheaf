@@ -4,6 +4,10 @@ import type { CSSProperties } from "react";
 import type { Library } from "../../../core/catalog/index.ts";
 import { SiteLinks } from "./site-links.tsx";
 import styles from "./home-slices.module.css";
+import corporateCyberspaceLabel from "./slices/corporate-cyberspace/label.webp";
+import corporateCyberspacePlate from "./slices/corporate-cyberspace/plate.webp";
+import corporateCyberspaceScene from "./slices/corporate-cyberspace/scene.webp";
+import corporateCyberspaceSceneSmall from "./slices/corporate-cyberspace/scene-small.webp";
 import indiecraftLabel from "./slices/indiecraft/label.webp";
 import indiecraftPlate from "./slices/indiecraft/plate.webp";
 import indiecraftScene from "./slices/indiecraft/scene.webp";
@@ -32,11 +36,17 @@ const SLICE_ART: Record<string, SliceArt> = {
     label: missionSchoolLabel,
   },
   indiecraft: { scene: indiecraftScene, sceneSmall: indiecraftSceneSmall, plate: indiecraftPlate, label: indiecraftLabel },
+  "corporate-cyberspace": {
+    scene: corporateCyberspaceScene,
+    sceneSmall: corporateCyberspaceSceneSmall,
+    plate: corporateCyberspacePlate,
+    label: corporateCyberspaceLabel,
+  },
   proof: { scene: proofScene, sceneSmall: proofSceneSmall, plate: proofPlate, label: proofLabel },
 };
 
 /** One library's slice: its components, name, and share of the title. */
-function Slice({ library, place, isMiddle }: { library: Library; place: number; isMiddle: boolean }) {
+function Slice({ library, place, count }: { library: Library; place: number; count: number }) {
   const art = SLICE_ART[library.slug];
   if (art === undefined) throw new Error(`No slice art for ${library.slug}`);
   const pictures = {
@@ -45,7 +55,7 @@ function Slice({ library, place, isMiddle }: { library: Library; place: number; 
     "--scene-small": `url(${art.sceneSmall.src})`,
   } as CSSProperties;
   return (
-    <li className={styles.slice} style={pictures} data-middle={isMiddle || undefined}>
+    <li className={styles.slice} style={pictures} data-middle={place * 2 + 1 === count || undefined} data-over-title={place * 2 + 2 === count || undefined} data-under-links={place * 2 === count || undefined}>
       <a href={`/${library.slug}`} className={styles.link}>
         <span className={styles.scene} />
         <img className={styles.label} src={art.label.src} width={art.label.width} height={art.label.height} alt={`${library.name}, ${library.era}`} />
@@ -62,7 +72,7 @@ export function HomeSlices({ libraries }: { libraries: Library[] }) {
       <h1 className="sr-only">Stylesheaf</h1>
       <ul className={styles.slices}>
         {libraries.map((library, place) => (
-          <Slice key={library.slug} library={library} place={place} isMiddle={place * 2 + 1 === libraries.length} />
+          <Slice key={library.slug} library={library} place={place} count={libraries.length} />
         ))}
       </ul>
       <SiteLinks />
