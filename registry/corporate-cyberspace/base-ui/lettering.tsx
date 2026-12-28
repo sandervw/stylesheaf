@@ -71,9 +71,20 @@ function Name({ text, trail }: { text: string; trail: Trail }) {
 
 /** Wide lettering for names; anything that is not text passes through. */
 function Lettering({ children, trail = "near" }: { children?: React.ReactNode; trail?: Trail }) {
-  return textRuns(children).map((run, place) =>
-    typeof run === "string" && run.trim() !== "" ? <Name key={place} text={run.trim()} trail={trail} /> : run
-  )
+  return textRuns(children).map((run, place) => {
+    if (typeof run !== "string" || run.trim() === "") {
+      return run
+    }
+    const name = run.trim()
+    const [before, after] = run.split(name)
+    return (
+      <React.Fragment key={place}>
+        {before}
+        <Name text={name} trail={trail} />
+        {after}
+      </React.Fragment>
+    )
+  })
 }
 
 export { Lettering }

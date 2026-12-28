@@ -190,7 +190,7 @@
   --cc-light: #c6ff4a;
   --cc-dark: #8bea00;
   --cc-haze: #1d3a00;
-  --cc-flat: linear-gradient(#e6e4f5, #d6d3ea);
+  --cc-flat: linear-gradient(var(--color-cc-paper), #d6d3ea);
 }
 @utility cc-violet {
   --cc-face: var(--color-cc-violet);
