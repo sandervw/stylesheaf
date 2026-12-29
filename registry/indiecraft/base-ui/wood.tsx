@@ -63,8 +63,10 @@ function WoodLetters({ field }: { field: React.RefObject<HTMLInputElement | null
     setEnd(input.selectionEnd ?? 0)
   }, [field])
 
-  // A controlled field changes its value without an event.
-  React.useEffect(read)
+  // A new render can change the field without an event.
+  React.useEffect(() => {
+    requestAnimationFrame(read)
+  })
 
   React.useEffect(() => {
     const input = field.current

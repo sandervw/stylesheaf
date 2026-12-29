@@ -42,12 +42,13 @@ const THUMB_SHARE = 0.72
 function printAt(event: PointerEvent, host: HTMLElement): Print {
   const box = host.getBoundingClientRect()
   const thumb = Math.min(THUMB, host.offsetHeight * THUMB_SHARE)
-  const keepOn = (place: number, length: number, margin: number) =>
+  const margin = thumb * 0.4
+  const keepOn = (place: number, length: number) =>
     Math.max(margin, Math.min(length - margin, place * length))
   return {
     id: event.timeStamp,
-    left: keepOn((event.clientX - box.left) / box.width, host.offsetWidth, thumb * 0.4),
-    top: keepOn((event.clientY - box.top) / box.height, host.offsetHeight, host.offsetHeight * 0.3),
+    left: keepOn((event.clientX - box.left) / box.width, host.offsetWidth),
+    top: keepOn((event.clientY - box.top) / box.height, host.offsetHeight),
     thumb,
     turn: Math.round(Math.random() * 70 - 30),
   }
@@ -77,23 +78,17 @@ function Clay({
   children?: React.ReactNode
 }) {
   const lump = React.useRef<HTMLSpanElement>(null)
-  const [hovering, setHovering] = React.useState<Print | null>(null)
   const [pressed, setPressed] = React.useState<Print[]>([])
 
   React.useEffect(() => {
     const host = lump.current?.parentElement
     if (!host) return
-    const hover = (event: PointerEvent) => setHovering(printAt(event, host))
     const press = (event: PointerEvent) => {
       const nearest = (event.target as Element).closest(":has(> [data-slot=clay])")
       if (nearest === host) setPressed((prints) => [...prints, printAt(event, host)])
     }
-    host.addEventListener("pointerenter", hover)
     host.addEventListener("pointerdown", press)
-    return () => {
-      host.removeEventListener("pointerenter", hover)
-      host.removeEventListener("pointerdown", press)
-    }
+    return () => host.removeEventListener("pointerdown", press)
   }, [])
 
   const heal = (id: number) => setPressed((prints) => prints.filter((print) => print.id !== id))
@@ -103,7 +98,6 @@ function Clay({
         <span className={classNames("ic-skin", SKINS[size])} />
         {children}
         <span className="ic-marks">
-          {hovering && <span className="ic-print ic-print-faint" style={printStyle(hovering)} />}
           {pressed.map((print) => (
             <span key={print.id} className="ic-print ic-print-healing" style={printStyle(print)} onAnimationEnd={() => heal(print.id)} />
           ))}
