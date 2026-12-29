@@ -159,29 +159,30 @@
   }
   .ic-print::before, .ic-print::after { content: ""; position: absolute; inset: 0; background-size: 100% 100%; }
   .ic-print::after { rotate: var(--ic-turn, 0deg); opacity: 0.95; }
-  .ic-print-faint { transition: opacity 160ms; }
-  :hover > .ic-lump .ic-print-faint { opacity: 0.5; }
   .ic-print-healing { animation: ic-heal 2.6s; opacity: 0; }
   .ic-print-kept { opacity: 1; animation: ic-kept 150ms; }
 
   /* Keyboard focus: a rolled black coil laid around the piece. */
+  /* Unlaid, it takes no room; its scale would widen a phone's page. */
   .ic-coil {
+    display: none;
     position: absolute;
     inset: var(--ic-coil-gap, -9px);
     z-index: -2;
     border-radius: inherit;
     pointer-events: none;
     opacity: 0;
-    transform: scale(1.08);
-    transition: opacity 120ms, transform 300ms cubic-bezier(0.3, 1.7, 0.5, 1);
+    --ic-unlaid: scale(1.08);
+    transform: var(--ic-unlaid);
+    transition: opacity 120ms, transform 300ms cubic-bezier(0.3, 1.7, 0.5, 1), display 120ms allow-discrete;
   }
   .ic-coil::before { content: ""; position: absolute; inset: 0; border: 6px solid var(--color-ic-black); border-radius: inherit; }
+  :focus-visible > .ic-coil, .ic-field:focus-within > .ic-coil { display: block; opacity: 1; transform: none; }
   .ic-ground > .ic-coil { display: none; }
-  :focus-visible > .ic-coil, .ic-field:focus-within > .ic-coil { opacity: 1; transform: none; }
 
   /* An open slab swaps its heading's coil for one around it all. */
-  .ic-slab > .ic-coil { visibility: hidden; transition: none; }
-  .ic-slab:is([data-open], [data-state="open"]):has([data-slot="accordion-trigger"]:focus-visible) > .ic-coil { visibility: visible; opacity: 1; transform: none; transition: opacity 120ms 300ms, visibility 0s 300ms; }
+  .ic-slab > .ic-coil { display: block; visibility: hidden; transform: none; transition: none; }
+  .ic-slab:is([data-open], [data-state="open"]):has([data-slot="accordion-trigger"]:focus-visible) > .ic-coil { visibility: visible; opacity: 1; transition: opacity 120ms 300ms, visibility 0s 300ms; }
   .ic-slab:is([data-open], [data-state="open"]) [data-slot="accordion-trigger"] > .ic-coil { opacity: 0; transition-delay: 300ms; }
 
   /* A wooden toy block, seen almost front-on. */
@@ -295,7 +296,11 @@
     opacity: 1;
     transform: none;
     transition: opacity 0s calc(var(--ic-step) * 105ms), transform 200ms calc(var(--ic-step) * 105ms) cubic-bezier(0.25, 1.7, 0.5, 1);
-    @starting-style { opacity: 0; transform: scale(0.8); }
+  }
+  /* One block, after its rules: the CLI breaks nested or repeated ones. */
+  @starting-style {
+    :focus-visible > .ic-coil, .ic-field:focus-within > .ic-coil { opacity: 0; transform: var(--ic-unlaid); }
+    .ic-slab:is([data-open], [data-state="open"]) .ic-pinch { opacity: 0; transform: scale(0.8); }
   }
   .ic-panel-radix[data-state="open"] { animation: ic-unroll 250ms ease-out; }
   .ic-panel-radix[data-state="closed"] { animation: ic-rollup 250ms ease-out; }
@@ -311,6 +316,8 @@
   .ic-tab:is([data-active], [data-state="active"]) { z-index: 1; transform: translateY(-12px); --ic-coil-gap: -22px -29px -33px; }
   .ic-tab:is([data-active], [data-state="active"]) .ic-tab-block { height: 74px; --ic-grain: var(--ic-grain-up); }
   .ic-tab-block > .ic-wood { padding: 0 18px; }
+  /* A layer of its own keeps coloured fringes off its words. */
+  [data-slot="tabs-content"]:has(> .ic-coil) { will-change: opacity; }
   .ic-tab:is([data-active], [data-state="active"]) .ic-wood { box-shadow: inset 0 2px 2px -1px #ffe6cd, inset 0 -13px 7px -7px #2f420cb3; }
   /* Its shadow slides off the paper and fades on the ring. */
   .ic-tab:is([data-active], [data-state="active"]) .ic-tab-block::after { bottom: 12px; background: linear-gradient(#0000, var(--color-ic-cast) 58%, #0000); }
