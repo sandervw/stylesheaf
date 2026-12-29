@@ -316,6 +316,8 @@
   .ic-tab:is([data-active], [data-state="active"]) { z-index: 1; transform: translateY(-12px); --ic-coil-gap: -22px -29px -33px; }
   .ic-tab:is([data-active], [data-state="active"]) .ic-tab-block { height: 74px; --ic-grain: var(--ic-grain-up); }
   .ic-tab-block > .ic-wood { padding: 0 18px; }
+  /* A layer of its own keeps coloured fringes off its words. */
+  [data-slot="tabs-content"]:has(> .ic-coil) { will-change: opacity; }
   .ic-tab:is([data-active], [data-state="active"]) .ic-wood { box-shadow: inset 0 2px 2px -1px #ffe6cd, inset 0 -13px 7px -7px #2f420cb3; }
   /* Its shadow slides off the paper and fades on the ring. */
   .ic-tab:is([data-active], [data-state="active"]) .ic-tab-block::after { bottom: 12px; background: linear-gradient(#0000, var(--color-ic-cast) 58%, #0000); }
