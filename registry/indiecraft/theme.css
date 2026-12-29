@@ -172,7 +172,8 @@
     border-radius: inherit;
     pointer-events: none;
     opacity: 0;
-    transform: scale(1.08);
+    --ic-unlaid: scale(1.08);
+    transform: var(--ic-unlaid);
     transition: opacity 120ms, transform 300ms cubic-bezier(0.3, 1.7, 0.5, 1), display 120ms allow-discrete;
   }
   .ic-coil::before { content: ""; position: absolute; inset: 0; border: 6px solid var(--color-ic-black); border-radius: inherit; }
@@ -298,7 +299,7 @@
   }
   /* One block, after its rules: the CLI breaks nested or repeated ones. */
   @starting-style {
-    :focus-visible > .ic-coil, .ic-field:focus-within > .ic-coil { opacity: 0; transform: scale(1.08); }
+    :focus-visible > .ic-coil, .ic-field:focus-within > .ic-coil { opacity: 0; transform: var(--ic-unlaid); }
     .ic-slab:is([data-open], [data-state="open"]) .ic-pinch { opacity: 0; transform: scale(0.8); }
   }
   .ic-panel-radix[data-state="open"] { animation: ic-unroll 250ms ease-out; }
