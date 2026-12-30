@@ -15,7 +15,7 @@ SPREAD = 0.95
 
 # Light pressure only marks the paper's peaks; TINT colours the result.
 FILTER = (
-    "<filter id='f' filterUnits='userSpaceOnUse'>"
+    "<filter id='f' filterUnits='userSpaceOnUse' x='0' y='0' width='100%' height='100%'>"
     "<feGaussianBlur stdDeviation='.35' result='h'/>"
     "<feTurbulence type='fractalNoise' baseFrequency='.75 .65' seed='4'/>"
     "<feComposite in2='h' operator='arithmetic' k2='7' k3='9' k4='-6.8'/>"
