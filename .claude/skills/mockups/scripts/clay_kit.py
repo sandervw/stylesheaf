@@ -229,6 +229,18 @@ def roll_filter(roll: Roll) -> str:
     )
 
 
+def shortest(number: re.Match[str]) -> str:
+    """The same decimal without needless zeros."""
+    whole, part = number[1].lstrip("0"), number[2].rstrip("0")
+    return f"{whole}.{part}" if part else whole or "0"
+
+
+def svg_url(document: str, part: str = "") -> str:
+    """SVG as a data URL."""
+    short = re.sub(r"(?<![\w.])(\d*)\.(\d+)", shortest, document)
+    return 'url("data:image/svg+xml,' + quote(short, safe="/:=' ,()") + part + '")'
+
+
 def wood_grain(width: int, height: int, streaks: str, flecks: str) -> str:
     """A repeating tile of wood grain."""
     region = "x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'"
@@ -238,24 +250,24 @@ def wood_grain(width: int, height: int, streaks: str, flecks: str) -> str:
         f"<filter id='f' {region}><feTurbulence type='fractalNoise' baseFrequency='{flecks}' numOctaves='1' seed='12' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .4 0 0 0 0 .14 0 0 0 0 .05 12 0 0 0 -8.3'/></filter>"
         "<rect width='100%' height='100%' filter='url(#g)' opacity='.2'/><rect width='100%' height='100%' filter='url(#f)' opacity='.38'/></svg>"
     )
-    return 'url("data:image/svg+xml,' + quote(document, safe="/:=' ,") + '")'
+    return svg_url(document)
 
 
 def filter_url(markup: str) -> str:
     """A filter as a data URL that names its one filter."""
     document = f"<svg xmlns='http://www.w3.org/2000/svg'>{markup}</svg>"
-    return 'url("data:image/svg+xml,' + quote(document, safe="/:=' ,") + '#c")'
+    return svg_url(document, "#c")
 
 
 def stretchy_url(roll: Roll, shapes: str) -> str:
     """Rolls of clay that redraw at any size, without joins."""
     document = f"<svg xmlns='http://www.w3.org/2000/svg' width='100%' height='100%'>{roll_filter(roll)}{shapes}</svg>"
-    return 'url("data:image/svg+xml,' + quote(document, safe="/:=' ,") + '")'
+    return svg_url(document)
 
 
 def drawing_url(drawing: Path) -> str:
     """A drawing made of strokes, which stretches with its box."""
-    return 'url("data:image/svg+xml,' + quote(drawing.read_text(encoding="utf-8").strip(), safe="/:=' ,()") + '")'
+    return svg_url(drawing.read_text(encoding="utf-8").strip())
 
 
 def image_url(picture: Image.Image, quality: int, edge_quality: int = 70) -> str:
