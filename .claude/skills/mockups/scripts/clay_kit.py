@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 import numpy
-from clay_seams import outline, outline_rules, seam_pictures
+from clay_seams import outline, outline_rules
 from PIL import Image
 
 LIGHT_ANGLE, LIGHT_HEIGHT = 288, 46
@@ -128,7 +128,7 @@ HAND_CUT = (
     "<feDisplacementMap in='SourceGraphic' scale='9' xChannelSelector='R' yChannelSelector='G'/><feGaussianBlur stdDeviation='.6'/></filter>"
 )
 GRAINS = {"across": (320, 160, ".016 .28", ".12 .34"), "up": (200, 320, ".28 .016", ".34 .12")}
-PICTURES = {"ball": ((192, 166), "green"), "dish": ((224, 164), "white")}
+PIECES = {"ball": (192, 166), "dish": (224, 164)}
 
 
 def table(curve: list[tuple[float, float]]) -> str:
@@ -270,16 +270,11 @@ def drawing_url(drawing: Path) -> str:
     return svg_url(drawing.read_text(encoding="utf-8").strip())
 
 
-def image_url(picture: Image.Image, quality: int, edge_quality: int = 70) -> str:
+def image_url(picture: Image.Image, quality: int) -> str:
     """A WebP data URL."""
     packed = io.BytesIO()
-    picture.save(packed, "WEBP", quality=quality, alpha_quality=edge_quality, method=6)
+    picture.save(packed, "WEBP", quality=quality, alpha_quality=70, method=6)
     return f"url(data:image/webp;base64,{base64.b64encode(packed.getvalue()).decode()})"
-
-
-def layer_url(drawing: Path, picture: Image.Image, quality: int, edge_quality: int) -> str:
-    """The stroke drawing where there is one, or else the picture."""
-    return drawing_url(drawing) if drawing.exists() else image_url(picture, quality, edge_quality)
 
 
 def recolourable(picture: Image.Image, colour: str) -> Image.Image:
@@ -312,13 +307,13 @@ def theme_colours(theme: str) -> dict[str, str]:
 def kit_rules(kit: Path, colours: dict[str, str]) -> list[str]:
     """The pictures as variables, then one filter rule per piece."""
     rules = [":root {"]
-    for name, (size, colour) in PICTURES.items():
-        drawn = Image.open(kit / f"{name}.png").convert("RGBA").resize(size, Image.Resampling.LANCZOS)
-        rules.append(f"  --ic-{name}: {layer_url(kit / f'{name}.svg', recolourable(drawn, colours[colour]), 72, 70)};")
-        rules.append(f"  --ic-{name}-edge: {outline(drawn)};")
-    rules += [f"  --ic-seam-{name}: {layer_url(kit / f'seam-{name}.svg', picture, 20, 20)};" for name, picture in seam_pictures(kit).items()]
+    shapes = {name: Image.open(kit / f"{name}.png").convert("RGBA").resize(size, Image.Resampling.LANCZOS) for name, size in PIECES.items()}
+    layers = {"ball": drawing_url(kit / "ball.svg"), "dish": image_url(recolourable(shapes["dish"], colours["white"]), 72)}
+    for name, shape in shapes.items():
+        rules += [f"  --ic-{name}: {layers[name]};", f"  --ic-{name}-edge: {outline(shape)};"]
+    rules += [f"  --ic-seam-{name}: {drawing_url(kit / f'seam-{name}.svg')};" for name in ("level", "upright")]
     rules += [f"  --ic-grain-{name}: {wood_grain(*grain)};" for name, grain in GRAINS.items()]
-    rules += [f"  --ic-{name}: {stretchy_url(STRIP, shapes.format(**colours))};" for name, shapes in STRIPS.items()]
+    rules += [f"  --ic-{name}: {stretchy_url(STRIP, rolls.format(**colours))};" for name, rolls in STRIPS.items()]
     thumb = Image.open(kit / "thumb.webp").resize((93, 100), Image.Resampling.LANCZOS)
     rules += [
         "}",
