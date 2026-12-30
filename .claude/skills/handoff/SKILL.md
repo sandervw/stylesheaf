@@ -14,7 +14,7 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 
 ## Next
 
-1. Googie Kitsch (#16), on the `googie-kitsch` branch: show the CEO the rocket on `/mockups/googie-kitsch`, then start motion. Skip the close match.
+1. Googie Kitsch (#16), on the `googie-kitsch` branch: the CEO tries the motion on `/mockups/googie-kitsch` and signs off, then take it live.
 
 ## Parked
 

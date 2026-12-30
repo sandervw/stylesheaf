@@ -14,7 +14,7 @@ function Burst({ className }: EmblemProps) {
 /** Three orbits with a ball on each. */
 function Atom({ className }: EmblemProps) {
   return (
-    <svg aria-hidden viewBox="-50 -50 100 100" className={classNames("shrink-0 overflow-visible fill-none stroke-current", className)}>
+    <svg aria-hidden viewBox="-50 -50 100 100" className={classNames("gk-atom shrink-0 overflow-visible fill-none stroke-current", className)}>
       <g strokeWidth="2.2">
         <ellipse rx="46" ry="16" transform="rotate(4)" />
         <ellipse rx="46" ry="16" transform="rotate(63)" />

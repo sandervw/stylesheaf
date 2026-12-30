@@ -12,6 +12,16 @@ const TYPED_TYPES = ["text", "search", "email", "url", "tel", "password", "numbe
 /** Events that can move the typing cursor. */
 const CURSOR_MOVES = ["focus", "input", "keydown", "scroll"]
 
+/** The rocket's recoil, back along its flight and home. */
+const KICK = [{ transform: "none" }, { transform: "translate(-13px, 4px)", offset: 0.3 }, { transform: "translate(3px, -1px)", offset: 0.75 }, { transform: "none" }]
+const KICK_MILLISECONDS = 140
+
+/** Kicks the rocket back, unless the reader wants less motion. */
+function kick(rocket: Element | null | undefined) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
+  rocket?.animate(KICK, { duration: KICK_MILLISECONDS, easing: "ease-out" })
+}
+
 /** A field's text on each side of its typing cursor. */
 function splitAtCursor(field: Field): [string, string] {
   // Firefox masks passwords with a wider dot.
@@ -52,9 +62,12 @@ function CursorRocket({ className }: { className?: string }) {
     if (!field) return
     const readNextFrame = () => requestAnimationFrame(read)
     for (const move of CURSOR_MOVES) field.addEventListener(move, readNextFrame)
+    const kickRocket = () => kick(copy.current?.querySelector("svg"))
+    field.addEventListener("input", kickRocket)
     document.addEventListener("selectionchange", readNextFrame)
     return () => {
       for (const move of CURSOR_MOVES) field.removeEventListener(move, readNextFrame)
+      field.removeEventListener("input", kickRocket)
       document.removeEventListener("selectionchange", readNextFrame)
     }
   }, [read])
@@ -64,7 +77,7 @@ function CursorRocket({ className }: { className?: string }) {
       {before}
       <span className="relative">
         {typed && (
-          <Rocket className="visible absolute top-[86%] left-0 hidden w-21 max-w-none origin-[95.4%_23.6%] -translate-x-[95.4%] -translate-y-[23.6%] -rotate-16 group-focus-within/field:block" />
+          <Rocket className="gk-rocket visible absolute top-[86%] left-0 hidden w-21 max-w-none origin-[95.4%_23.6%] -translate-x-[95.4%] -translate-y-[23.6%] -rotate-16 group-focus-within/field:block" />
         )}
       </span>
       {/* Holds the last line open after a line break. */}

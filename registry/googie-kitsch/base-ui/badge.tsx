@@ -3,7 +3,7 @@ import { useRender } from "@base-ui/react/use-render"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn as classNames } from "@/lib/utils"
-import { Cutout } from "./cutout"
+import { Cutout, turnFor } from "./cutout"
 
 /** The size every zigzag seal shares. */
 const SEAL = "h-20 min-w-20 px-5 text-[23px] text-gk-ink"
@@ -53,7 +53,7 @@ function Badge({
         className: classNames(badgeVariants({ variant }), className),
         children: (
           <>
-            {ink && <Cutout shape="seal" className={ink} />}
+            {ink && <Cutout shape="seal" className={classNames("gk-ratchet", ink)} style={turnFor(children)} />}
             <span className="-rotate-4">{children}</span>
           </>
         ),

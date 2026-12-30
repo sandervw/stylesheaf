@@ -71,12 +71,12 @@ function AccordionContent({
   return (
     <AccordionPrimitive.Content
       data-slot="accordion-content"
-      className="min-w-0 flex-1"
+      className="min-w-0 flex-1 overflow-hidden"
       {...props}
     >
       <div
         className={classNames(
-          "gk-inset my-2 mr-2 flex min-h-12 flex-col justify-center py-2.5 pr-4 pl-8 text-lg leading-snug max-sm:ml-2 sm:h-[calc(100%-1rem)] [&_a]:gk-link [&_a]:focus-visible:gk-box-ring [&_p:not(:last-child)]:mb-4",
+          "gk-shoot-left gk-inset my-2 mr-2 flex min-h-12 flex-col justify-center py-2.5 pr-4 pl-8 text-lg leading-snug max-sm:ml-2 sm:h-[calc(100%-1rem)] [&_a]:gk-link [&_a]:focus-visible:gk-box-ring [&_p:not(:last-child)]:mb-4",
           className
         )}
       >

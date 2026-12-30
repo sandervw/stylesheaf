@@ -127,7 +127,7 @@ function SelectItem({
     <SelectPrimitive.Item
       data-slot="select-item"
       className={classNames(
-        "group/item relative isolate flex h-13 w-full cursor-pointer items-center gap-3 pr-16 pl-6 whitespace-nowrap outline-none select-none data-disabled:pointer-events-none data-disabled:gk-dim data-highlighted:gk-ring data-selected:text-gk-edge forced-colors:data-highlighted:underline",
+        "gk-volley group/item relative isolate flex h-13 w-full cursor-pointer items-center gap-3 pr-16 pl-6 whitespace-nowrap outline-none select-none data-disabled:pointer-events-none data-disabled:gk-dim data-highlighted:gk-ring data-selected:text-gk-edge forced-colors:data-highlighted:underline",
         className
       )}
       {...props}
@@ -136,7 +136,7 @@ function SelectItem({
       <SelectPrimitive.ItemText className="flex shrink-0 items-center whitespace-nowrap">
         {children}
       </SelectPrimitive.ItemText>
-      <Burst className="hidden size-10 text-gk-gold group-data-selected/item:block" />
+      <Burst className="gk-star hidden size-10 text-gk-gold group-data-selected/item:block" />
     </SelectPrimitive.Item>
   )
 }

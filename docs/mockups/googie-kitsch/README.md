@@ -9,3 +9,14 @@ Direction: **Final dark** (`final-dark.jpg`). 1950s roadside signs, printed flat
 - A checked box becomes an atom, a warning carries a comet, and a rocket rides the typing cursor with its nose at the cursor's foot.
 - An accordion answers inside its own bar.
 - Every drawing is inline SVG. No image is embedded.
+- Each component makes one quick move, under half a second:
+  - Button: goes dark when pressed, then blinks back on.
+  - Checkbox, card, and empty state: the atom's balls whip once round their orbits.
+  - Badge: the seal turns one tooth when its number changes.
+  - Tabs: the chosen tab's big star pops.
+  - Select: the options shoot out in turn, then the chosen one's star pops.
+  - Tooltip: swings from its arrow, then stops.
+  - Accordion: the answer shoots in from the bar's far end.
+  - Dialog: builds from board to shape to letters.
+  - Warning: a comet pulls the strip out behind it.
+  - Fields: the rocket flies in, and kicks back on every key.

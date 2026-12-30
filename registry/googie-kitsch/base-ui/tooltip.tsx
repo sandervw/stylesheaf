@@ -55,7 +55,7 @@ function TooltipContent({
         <TooltipPrimitive.Popup
           data-slot="tooltip-content"
           className={classNames(
-            "relative z-50 w-fit max-w-xs origin-(--transform-origin) gk-text text-lg",
+            "gk-swing relative z-50 w-fit max-w-xs origin-(--transform-origin) gk-text text-lg",
             className
           )}
           {...props}

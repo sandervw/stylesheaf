@@ -11,7 +11,7 @@ const alertVariants = cva(
     variants: {
       variant: {
         default: "",
-        destructive: "pl-48 max-sm:pl-30",
+        destructive: "gk-towed overflow-x-clip pl-48 max-sm:pl-30",
       },
     },
     defaultVariants: {
@@ -39,7 +39,9 @@ function Alert({
     >
       <Cutout shape="strip" className={isWarning ? "text-gk-mustard" : "text-gk-turquoise"} />
       {isWarning ? (
-        <Comet className="absolute top-1/2 left-7 w-38 -translate-y-1/2 max-sm:w-22" />
+        <span aria-hidden className="gk-tow pointer-events-none absolute inset-0">
+          <Comet className="absolute top-1/2 left-7 w-38 -translate-y-1/2 max-sm:w-22" />
+        </span>
       ) : (
         <Burst className="absolute top-1/2 left-8 size-11 -translate-y-1/2 text-gk-edge" />
       )}

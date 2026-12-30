@@ -60,7 +60,7 @@ function DialogContent({
       <DialogPrimitive.Popup
         data-slot="dialog-content"
         className={classNames(
-          "fixed top-1/2 left-1/2 isolate z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-5 px-14 pt-16 pb-5 gk-text text-lg text-gk-ink outline-none sm:max-w-2xl sm:px-20 sm:pt-20",
+          "gk-sequence fixed top-1/2 left-1/2 isolate z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-5 px-14 pt-16 pb-5 gk-text text-lg text-gk-ink outline-none sm:max-w-2xl sm:px-20 sm:pt-20",
           className
         )}
         {...props}

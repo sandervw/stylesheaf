@@ -7,7 +7,7 @@ import { cn as classNames } from "@/lib/utils"
 /** Two balls circling whatever is checked. */
 function Orbits() {
   return (
-    <svg aria-hidden viewBox="-50 -50 100 100" className="absolute inset-0 hidden size-full group-aria-checked/check:block">
+    <svg aria-hidden viewBox="-50 -50 100 100" className="gk-orbits absolute inset-0 hidden size-full group-aria-checked/check:block">
       <g className="fill-none stroke-gk-edge" strokeWidth="4">
         <ellipse rx="44" ry="21" transform="rotate(35)" />
         <ellipse rx="44" ry="21" transform="rotate(-50)" />
