@@ -14,7 +14,7 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 
 ## Next
 
-1. Ask the CEO.
+1. Googie Kitsch (#16), on the `googie-kitsch` branch: mock-up rounds, waiting on the CEO's reaction to the latest sheet in `docs/inspiration/googie-kitsch/mockups/`.
 
 ## Parked
 

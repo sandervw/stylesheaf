@@ -1,0 +1,11 @@
+# Googie Kitsch mock-ups
+
+Direction: **Final dark** (`final-dark.jpg`). 1950s roadside signs, printed flat, on a plain dark ground.
+
+- Soft kidneys and eggs sit over skewed four-sided boards. Colour and a thin cream edge tell the layers apart, with no shadow, glow, or gloss.
+- Stars print only on the midnight boards: loose dots and twinkles, with one or two big long-armed bursts. Every piece starts at a different patch of sky.
+- Names pair chunky, bouncing block letters on a hard black edge with a fast brush script. Everything small is a sturdy, slightly wobbly serif.
+- Inks are coral, turquoise, mustard, olive, cream, midnight blue, and near-black, each with faint print grain.
+- A checked box becomes an atom, a warning carries a comet, and a rocket parks on the field in use.
+- An accordion answers inside its own bar.
+- Every drawing is inline SVG. No image is embedded.

@@ -83,6 +83,22 @@ const LIBRARIES: readonly Library[] = [
     materials: [{ name: "lettering", primitiveBacked: false }],
   },
   {
+    slug: "googie-kitsch",
+    name: "Googie Kitsch",
+    era: "1950s",
+    description: "Roadside diner signs in flat bright inks, with a night of stars inside.",
+    status: "mocking",
+    components: [
+      ...SHADCN_TWELVE,
+      { name: "empty", primitiveBacked: false },
+    ],
+    materials: [
+      { name: "cutout", primitiveBacked: false },
+      { name: "emblem", primitiveBacked: false },
+      { name: "lettering", primitiveBacked: false },
+    ],
+  },
+  {
     slug: "proof",
     name: "Proof",
     era: "1950s",
