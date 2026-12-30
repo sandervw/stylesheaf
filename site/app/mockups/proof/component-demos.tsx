@@ -55,7 +55,7 @@ const ROLES = [
   { label: "Visitor", value: "visitor" },
 ];
 
-const NOTE = "pf-pencil font-pf-hand text-xl uppercase";
+const NOTE = "text-pf-mark/93 font-pf-hand text-xl uppercase";
 
 export const COMPONENT_DEMOS: Record<string, ReactNode> = {
   button: (
