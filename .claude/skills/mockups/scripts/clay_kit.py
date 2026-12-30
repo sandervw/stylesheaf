@@ -1,7 +1,5 @@
 """Write Indiecraft's clay filters and pictures into its theme."""
 # Usage: python clay_kit.py docs/mockups/indiecraft/clay-kit registry/indiecraft/theme.css
-import base64
-import io
 import re
 import sys
 from dataclasses import dataclass, replace
@@ -270,24 +268,6 @@ def drawing_url(drawing: Path) -> str:
     return svg_url(drawing.read_text(encoding="utf-8").strip())
 
 
-def image_url(picture: Image.Image, quality: int) -> str:
-    """A WebP data URL."""
-    packed = io.BytesIO()
-    picture.save(packed, "WEBP", quality=quality, alpha_quality=70, method=6)
-    return f"url(data:image/webp;base64,{base64.b64encode(packed.getvalue()).decode()})"
-
-
-def recolourable(picture: Image.Image, colour: str) -> Image.Image:
-    """The hard-light layer that turns one flat colour into the picture."""
-    pixels = numpy.asarray(picture.convert("RGBA"), dtype=float) / 255
-    base = numpy.array([int(colour[place : place + 2], 16) for place in (1, 3, 5)]) / 255
-    target = pixels[..., :3]
-    darker = target / (2 * base)
-    lighter = 1 - (1 - target) / (2 * (1 - base))
-    layer = numpy.where(target <= base, darker, lighter).clip(0, 1)
-    return Image.fromarray((numpy.dstack([layer, pixels[..., 3]]) * 255).round().astype("uint8"), "RGBA")
-
-
 def sharp_rules() -> list[str]:
     """The half-size filters, for screens with fine pixels."""
     rules = [f"  @media {SHARP_SCREEN} {{"]
@@ -307,20 +287,19 @@ def theme_colours(theme: str) -> dict[str, str]:
 def kit_rules(kit: Path, colours: dict[str, str]) -> list[str]:
     """The pictures as variables, then one filter rule per piece."""
     rules = [":root {"]
-    shapes = {name: Image.open(kit / f"{name}.png").convert("RGBA").resize(size, Image.Resampling.LANCZOS) for name, size in PIECES.items()}
-    layers = {"ball": drawing_url(kit / "ball.svg"), "dish": image_url(recolourable(shapes["dish"], colours["white"]), 72)}
-    for name, shape in shapes.items():
-        rules += [f"  --ic-{name}: {layers[name]};", f"  --ic-{name}-edge: {outline(shape)};"]
+    for name, size in PIECES.items():
+        shape = Image.open(kit / f"{name}.png").convert("RGBA").resize(size, Image.Resampling.LANCZOS)
+        rules.append(f"  --ic-{name}: {drawing_url(kit / f'{name}.svg')};")
+        rules.append(f"  --ic-{name}-edge: {outline(shape)};")
     rules += [f"  --ic-seam-{name}: {drawing_url(kit / f'seam-{name}.svg')};" for name in ("level", "upright")]
     rules += [f"  --ic-grain-{name}: {wood_grain(*grain)};" for name, grain in GRAINS.items()]
-    rules += [f"  --ic-{name}: {stretchy_url(STRIP, rolls.format(**colours))};" for name, rolls in STRIPS.items()]
-    thumb = Image.open(kit / "thumb.webp").resize((93, 100), Image.Resampling.LANCZOS)
+    rules += [f"  --ic-{name}: {stretchy_url(STRIP, shapes.format(**colours))};" for name, shapes in STRIPS.items()]
     rules += [
         "}",
         "@layer components {",
-        f"  .ic-skin, .ic-cloth::before, .ic-lump:not(.ic-loop) > .ic-skin::before, .ic-pinch > .ic-skin::before, .ic-seat > .ic-skin::before {{ background-image: {image_url(Image.open(kit / 'skin.webp'), 60)}; }}",
+        f"  .ic-skin, .ic-cloth::before, .ic-lump:not(.ic-loop) > .ic-skin::before, .ic-pinch > .ic-skin::before, .ic-seat > .ic-skin::before {{ background-image: {drawing_url(kit / 'skin.svg')}; }}",
         f"  .ic-print::before {{ background-image: {drawing_url(kit / 'dent.svg')}; }}",
-        f"  .ic-print::after {{ background-image: {image_url(thumb, 45)}; }}",
+        f"  .ic-print::after {{ background-image: {drawing_url(kit / 'thumb.svg')}; }}",
     ]
     rules += [f"  {selector} {{ filter: {filter_url(roll_filter(roll))}; }}" for selector, roll in ROLLS.items()]
     rules.append(f"  .ic-hollow {{ filter: {filter_url(HAND_CUT)}; }}")
