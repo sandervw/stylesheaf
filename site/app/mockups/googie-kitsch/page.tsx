@@ -4,6 +4,7 @@ import finalDark from "../../../../docs/mockups/googie-kitsch/final-dark.jpg";
 import { Button } from "../../../../registry/googie-kitsch/base-ui/button.tsx";
 import { Input } from "../../../../registry/googie-kitsch/base-ui/input.tsx";
 import { Cutout } from "../../../../registry/googie-kitsch/base-ui/cutout.tsx";
+import { Rocket } from "../../../../registry/googie-kitsch/base-ui/emblem.tsx";
 import { Lettering } from "../../../../registry/googie-kitsch/base-ui/lettering.tsx";
 import { GITHUB_URL } from "../../../lib/layout.shared.tsx";
 import { COMPONENT_DEMOS } from "./component-demos.tsx";
@@ -58,9 +59,13 @@ function Hero() {
       <Cutout shape="kidney" className="top-[7%] left-[3%] h-[86%] w-[94%] text-gk-coral max-sm:hidden" />
       <span aria-hidden className="gk-pebble absolute inset-x-3 inset-y-4 -z-1 bg-gk-coral sm:hidden" />
       <div className="grid justify-items-start gap-6">
-          <h1 className="text-5xl leading-tight sm:text-8xl lg:text-[150px]">
-            <Lettering>Googie Kitsch</Lettering>
-          </h1>
+          <div className="@container relative w-full">
+            <h1 className="text-5xl leading-tight sm:text-8xl lg:text-[150px]">
+              <Lettering>Googie Kitsch</Lettering>
+            </h1>
+            {/* Beside a wrapped title, and under a one-line title. */}
+            <Rocket className="absolute right-0 bottom-[8%] w-[38%] @min-[975px]:top-[50%] @min-[975px]:right-auto @min-[975px]:bottom-auto @min-[975px]:left-[560px] @min-[975px]:w-90" />
+          </div>
           <p className="gk-text text-xl text-gk-ink sm:text-2xl">Build interfaces with Googie Kitsch.</p>
           <div className="flex flex-wrap items-center gap-6">
             <Button size="lg" variant="secondary" className="max-sm:text-4xl">Get started</Button>

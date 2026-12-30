@@ -95,6 +95,7 @@ const LIBRARIES: readonly Library[] = [
     materials: [
       { name: "cutout", primitiveBacked: false },
       { name: "emblem", primitiveBacked: false },
+      { name: "cursor-rocket", primitiveBacked: false },
       { name: "lettering", primitiveBacked: false },
     ],
   },
