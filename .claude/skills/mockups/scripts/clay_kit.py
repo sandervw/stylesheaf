@@ -265,6 +265,11 @@ def image_url(picture: Image.Image, quality: int, edge_quality: int = 70) -> str
     return f"url(data:image/webp;base64,{base64.b64encode(packed.getvalue()).decode()})"
 
 
+def layer_url(drawing: Path, picture: Image.Image, quality: int, edge_quality: int) -> str:
+    """The stroke drawing where there is one, or else the picture."""
+    return drawing_url(drawing) if drawing.exists() else image_url(picture, quality, edge_quality)
+
+
 def recolourable(picture: Image.Image, colour: str) -> Image.Image:
     """The hard-light layer that turns one flat colour into the picture."""
     pixels = numpy.asarray(picture.convert("RGBA"), dtype=float) / 255
@@ -297,9 +302,9 @@ def kit_rules(kit: Path, colours: dict[str, str]) -> list[str]:
     rules = [":root {"]
     for name, (size, colour) in PICTURES.items():
         drawn = Image.open(kit / f"{name}.png").convert("RGBA").resize(size, Image.Resampling.LANCZOS)
-        rules.append(f"  --ic-{name}: {image_url(recolourable(drawn, colours[colour]), 72)};")
+        rules.append(f"  --ic-{name}: {layer_url(kit / f'{name}.svg', recolourable(drawn, colours[colour]), 72, 70)};")
         rules.append(f"  --ic-{name}-edge: {outline(drawn)};")
-    rules += [f"  --ic-seam-{name}: {image_url(picture, 20, 20)};" for name, picture in seam_pictures(kit).items()]
+    rules += [f"  --ic-seam-{name}: {layer_url(kit / f'seam-{name}.svg', picture, 20, 20)};" for name, picture in seam_pictures(kit).items()]
     rules += [f"  --ic-grain-{name}: {wood_grain(*grain)};" for name, grain in GRAINS.items()]
     rules += [f"  --ic-{name}: {stretchy_url(STRIP, shapes.format(**colours))};" for name, shapes in STRIPS.items()]
     thumb = Image.open(kit / "thumb.webp").resize((93, 100), Image.Resampling.LANCZOS)
