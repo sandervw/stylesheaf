@@ -253,6 +253,11 @@ def stretchy_url(roll: Roll, shapes: str) -> str:
     return 'url("data:image/svg+xml,' + quote(document, safe="/:=' ,") + '")'
 
 
+def drawing_url(drawing: Path) -> str:
+    """A drawing made of strokes, which stretches with its box."""
+    return 'url("data:image/svg+xml,' + quote(drawing.read_text(encoding="utf-8").strip(), safe="/:=' ,()") + '")'
+
+
 def image_url(picture: Image.Image, quality: int, edge_quality: int = 70) -> str:
     """A WebP data URL."""
     packed = io.BytesIO()
@@ -302,7 +307,7 @@ def kit_rules(kit: Path, colours: dict[str, str]) -> list[str]:
         "}",
         "@layer components {",
         f"  .ic-skin, .ic-cloth::before, .ic-lump:not(.ic-loop) > .ic-skin::before, .ic-pinch > .ic-skin::before, .ic-seat > .ic-skin::before {{ background-image: {image_url(Image.open(kit / 'skin.webp'), 60)}; }}",
-        f"  .ic-print::before {{ background-image: {image_url(Image.open(kit / 'dent.webp'), 60)}; }}",
+        f"  .ic-print::before {{ background-image: {drawing_url(kit / 'dent.svg')}; }}",
         f"  .ic-print::after {{ background-image: {image_url(thumb, 45)}; }}",
     ]
     rules += [f"  {selector} {{ filter: {filter_url(roll_filter(roll))}; }}" for selector, roll in ROLLS.items()]
