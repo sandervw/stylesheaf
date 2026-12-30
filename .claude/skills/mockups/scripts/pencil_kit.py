@@ -11,16 +11,14 @@ from scipy import interpolate, ndimage
 STEP = 0.3
 SEED = 7
 BEND = 0.12
-LAYERS = 4
-SHORT = 30
-SPREAD = 0.98
+SPREAD = 0.95
 
 # Light pressure only marks the paper's peaks; TINT colours the result.
 FILTER = (
     "<filter id='f' filterUnits='userSpaceOnUse'>"
     "<feGaussianBlur stdDeviation='.35' result='h'/>"
     "<feTurbulence type='fractalNoise' baseFrequency='.75 .65' seed='4'/>"
-    "<feComposite in2='h' operator='arithmetic' k2='7' k3='9' k4='-7'/>"
+    "<feComposite in2='h' operator='arithmetic' k2='7' k3='9' k4='-6.8'/>"
     "<feComposite in2='h' operator='arithmetic' k1='.6' k2='.4' result='g'/>"
     "TINT</filter>"
 )
@@ -83,7 +81,7 @@ def stroke(name: str, points: numpy.ndarray, pressure: numpy.ndarray, width: flo
     """One pencil pass: layers that build up where the pencil presses."""
     corners = "L".join(f"{across:.1f} {down:.1f}" for across, down in simplified(points)).replace(".0", "")
     layers, bare = [], 1.0
-    count = LAYERS if len(points) * STEP > SHORT else LAYERS - 1
+    count = 3 + min(4, int(len(points) * STEP / 30))
     for level in numpy.linspace(pressure.min(), numpy.quantile(pressure, 0.95), count):
         places = numpy.flatnonzero(pressure >= level) * STEP
         layers.append(
