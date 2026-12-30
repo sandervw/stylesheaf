@@ -1,34 +1,35 @@
-"""Draw red-pencil marks with pressure and paper tooth, as theme masks."""
-# Usage: python pencil_kit.py <prefix> [colour] [stroke width] [lightest pressure] [preview folder]
-# Width 2.9 for both libraries; Mission School's lightest pressure is 0.75.
-import base64
-import io
+"""Draw red-pencil marks with pressure and paper tooth, as SVG for themes."""
+# Usage: python pencil_kit.py <prefix> [stroke width] [lightest pressure] [colour]
+# Marks without a colour are masks; Mission School's lightest pressure is 0.75.
 import sys
-from pathlib import Path
 from typing import NamedTuple
+from urllib.parse import quote
 
 import numpy
-from PIL import Image
 from scipy import interpolate, ndimage
 
-SCALE = 2
 STEP = 0.3
 SEED = 7
+BEND = 0.12
+SPREAD = 0.95
+
+# Light pressure only marks the paper's peaks; TINT colours the result.
+FILTER = (
+    "<filter id='f' filterUnits='userSpaceOnUse' x='0' y='0' width='100%' height='100%'>"
+    "<feGaussianBlur stdDeviation='.35' result='h'/>"
+    "<feTurbulence type='fractalNoise' baseFrequency='.75 .65' seed='4'/>"
+    "<feComposite in2='h' operator='arithmetic' k2='7' k3='9' k4='-6.8'/>"
+    "<feComposite in2='h' operator='arithmetic' k1='.6' k2='.4' result='g'/>"
+    "TINT</filter>"
+)
 
 
 class Pencil(NamedTuple):
-    """How the pencil draws: tip width and lightest pressure."""
+    """How the pencil draws; without a colour it draws a mask."""
 
     width: float
     lightest: float
-
-
-def paper_tooth(shape: tuple[int, int], generator: numpy.random.Generator) -> numpy.ndarray:
-    """Paper tooth heights from 0 to 1, seamless in both directions."""
-    noise = ndimage.gaussian_filter(generator.random(shape), 0.9 * SCALE / 2, mode="wrap")
-    fibres = ndimage.gaussian_filter(generator.random(shape), (0.6, 4.0), mode="wrap")
-    heights = noise + 0.35 * fibres
-    return heights.argsort(axis=None).argsort().reshape(shape) / heights.size
+    colour: str
 
 
 def smooth_noise(count: int, generator: numpy.random.Generator, spread: float) -> numpy.ndarray:
@@ -60,37 +61,52 @@ def with_tremor(points: numpy.ndarray, generator: numpy.random.Generator) -> num
     return points + normal * 0.45 * smooth_noise(len(points), generator, 40)[:, None]
 
 
-def stamped(shape: tuple[int, int], points: numpy.ndarray, pressure: numpy.ndarray, width: float) -> numpy.ndarray:
-    """Pressure a soft pencil tip leaves along the path."""
-    heat = numpy.zeros(shape)
-    for (across, down), weight in zip(points * SCALE, pressure):
-        radius = width * SCALE / 2 * (0.55 + 0.45 * weight)
-        left, top = int(across - radius - 1), int(down - radius - 1)
-        rows, columns = numpy.mgrid[top : top + int(2 * radius) + 3, left : left + int(2 * radius) + 3]
-        inside = (rows >= 0) & (rows < shape[0]) & (columns >= 0) & (columns < shape[1])
-        distance = numpy.hypot(columns - across, rows - down) / radius
-        tip = weight * numpy.clip((1.15 - distance) / 0.5, 0, 1) * (1 - 0.2 * distance**2)
-        heat[rows[inside], columns[inside]] = numpy.maximum(heat[rows[inside], columns[inside]], tip[inside])
-    return heat
+def simplified(points: numpy.ndarray) -> numpy.ndarray:
+    """The path with every point that barely bends it left out."""
+    first, last = points[0], points[-1]
+    chord = last - first
+    offsets = numpy.abs(chord[0] * (points[:, 1] - first[1]) - chord[1] * (points[:, 0] - first[0])) / (numpy.hypot(*chord) + 1e-6)
+    farthest = offsets.argmax()
+    if offsets[farthest] <= BEND:
+        return numpy.array([first, last])
+    return numpy.r_[simplified(points[: farthest + 1])[:-1], simplified(points[farthest:])]
 
 
-def graphite(heat: numpy.ndarray, tooth: numpy.ndarray) -> numpy.ndarray:
-    """Pigment that sticks: light pressure only marks the tooth's peaks."""
-    threshold = 1 - heat * 1.6
-    caught = numpy.clip((tooth - threshold) / 0.35, 0, 1)
-    return caught * (0.35 + 0.65 * heat)
+def number(value: float) -> str:
+    """A number as short SVG text."""
+    return f"{value:.2f}".rstrip("0").rstrip(".").removeprefix("0") or "0"
 
 
-def mark(size: tuple[float, float], paths: list[tuple[numpy.ndarray, float]], pencil: Pencil, seed: int) -> numpy.ndarray:
-    """A mark made of pencil passes; overlapping passes darken."""
+def stroke(name: str, points: numpy.ndarray, pressure: numpy.ndarray, width: float) -> tuple[str, str]:
+    """One pencil pass: layers that build up where the pencil presses."""
+    corners = "L".join(f"{across:.1f} {down:.1f}" for across, down in simplified(points)).replace(".0", "")
+    layers, bare = [], 1.0
+    count = 3 + min(4, int(len(points) * STEP / 30))
+    for level in numpy.linspace(pressure.min(), numpy.quantile(pressure, 0.95), count):
+        places = numpy.flatnonzero(pressure >= level) * STEP
+        layers.append(
+            f"<use href='#{name}' stroke-width='{number(width * SPREAD * (0.55 + 0.45 * level))}' opacity='{number(1 - (1 - level) / bare)}'"
+            f" stroke-dasharray='{number(places[-1] - places[0] + STEP)} 999' stroke-dashoffset='-{number(places[0])}'/>"
+        )
+        bare = 1 - level
+    return f"<path id='{name}' d='M{corners}'/>", "".join(layers)
+
+
+def mark(size: tuple[float, float], paths: list[tuple[numpy.ndarray, float]], pencil: Pencil, seed: int) -> str:
+    """A mark made of pencil passes, as an SVG document."""
     generator = numpy.random.default_rng(seed)
-    shape = (int(size[1] * SCALE), int(size[0] * SCALE))
-    tooth = paper_tooth(shape, generator)
-    clear = numpy.ones(shape)
-    for points, lift in paths:
+    # The marks' tremor starts after these draws.
+    generator.random((2, int(size[1] * 2), int(size[0] * 2)))
+    shapes, layers = "", ""
+    for place, (points, lift) in enumerate(paths):
         path = with_tremor(resampled(points), generator)
-        clear *= 1 - graphite(stamped(shape, path, pressure_curve(len(path), generator, lift, pencil.lightest), pencil.width), tooth)
-    return 1 - clear
+        shape, passes = stroke(f"p{place}", path, pressure_curve(len(path), generator, lift, pencil.lightest), pencil.width)
+        shapes, layers = shapes + shape, layers + passes
+    tint = f"<feFlood flood-color='{pencil.colour}'/><feComposite in2='g' operator='in'/>" if pencil.colour else ""
+    return (
+        f"<svg xmlns='http://www.w3.org/2000/svg' width='{size[0]}' height='{size[1]}' viewBox='0 0 {size[0]} {size[1]}' preserveAspectRatio='none'>"
+        f"<defs>{shapes}{FILTER.replace('TINT', tint)}</defs><g fill='none' stroke='#000' stroke-linecap='round' stroke-linejoin='round' filter='url(#f)'>{layers}</g></svg>"
+    )
 
 
 def ellipse(centre: tuple[float, float], radii: tuple[float, float], turns: tuple[float, float], tilt: float) -> numpy.ndarray:
@@ -139,35 +155,17 @@ MARKS = {
 }
 
 
-def grain_tile(size: int, seed: int) -> numpy.ndarray:
-    """Seamless pencil grain for red text, with slow pressure swells."""
-    generator = numpy.random.default_rng(seed)
-    shape = (size * SCALE, size * SCALE)
-    swell = ndimage.gaussian_filter(generator.standard_normal(shape), 22 * SCALE, mode="wrap")
-    pressure = 0.9 + 0.1 * swell / numpy.abs(swell).max()
-    return graphite(pressure, paper_tooth(shape, generator))
+def data_url(document: str) -> str:
+    """An SVG document as a CSS url."""
+    return 'url("data:image/svg+xml,' + quote(document, safe="/:=' ,;()") + '")'
 
 
-def data_url(alpha: numpy.ndarray, colour: str) -> str:
-    """The mark as a WebP data URL in one colour, with alpha."""
-    pixels = numpy.zeros((*alpha.shape, 4), dtype=numpy.uint8)
-    pixels[..., :3] = [int(colour[place : place + 2], 16) for place in (1, 3, 5)]
-    pixels[..., 3] = (alpha.clip(0, 1) * 255).round()
-    buffer = io.BytesIO()
-    Image.fromarray(pixels).save(buffer, "WEBP", lossless=True, method=6)
-    return "url(data:image/webp;base64," + base64.b64encode(buffer.getvalue()).decode() + ")"
-
-
-def main(prefix: str, colour: str, pencil: Pencil, preview: Path | None) -> None:
-    """Print each mark as a custom property; optionally save previews."""
-    images = {name: mark(size, paths, pencil, SEED + index) for index, (name, (size, paths)) in enumerate(MARKS.items())}
-    images["grain"] = (grain_tile(128, SEED) * 15).round() / 15
-    for name, alpha in images.items():
-        print(f"  --{prefix}-pencil-{name}: {data_url(alpha, colour)};")
-        if preview:
-            Image.fromarray((255 - alpha.clip(0, 1) * 255).astype(numpy.uint8)).save(preview / f"{name}.png")
+def main(prefix: str, pencil: Pencil) -> None:
+    """Print each mark as a custom property."""
+    for index, (name, (size, paths)) in enumerate(MARKS.items()):
+        print(f"  --{prefix}-pencil-{name}: {data_url(mark(size, paths, pencil, SEED + index))};")
 
 
 if __name__ == "__main__":
-    prefix, colour, width, lightest, preview = (sys.argv[1:] + ["#ffffff", "4.2", "0.45", ""][len(sys.argv) - 2 :])[:5]
-    main(prefix, colour, Pencil(float(width), float(lightest)), Path(preview) if preview else None)
+    prefix, width, lightest, colour = (sys.argv[1:] + ["2.9", "0.45", ""][len(sys.argv) - 2 :])[:4]
+    main(prefix, Pencil(float(width), float(lightest), colour))

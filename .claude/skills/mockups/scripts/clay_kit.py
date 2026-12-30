@@ -1,7 +1,5 @@
 """Write Indiecraft's clay filters and pictures into its theme."""
 # Usage: python clay_kit.py docs/mockups/indiecraft/clay-kit registry/indiecraft/theme.css
-import base64
-import io
 import re
 import sys
 from dataclasses import dataclass, replace
@@ -9,7 +7,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 import numpy
-from clay_seams import outline, outline_rules, seam_pictures
+from clay_seams import outline, outline_rules
 from PIL import Image
 
 LIGHT_ANGLE, LIGHT_HEIGHT = 288, 46
@@ -128,7 +126,7 @@ HAND_CUT = (
     "<feDisplacementMap in='SourceGraphic' scale='9' xChannelSelector='R' yChannelSelector='G'/><feGaussianBlur stdDeviation='.6'/></filter>"
 )
 GRAINS = {"across": (320, 160, ".016 .28", ".12 .34"), "up": (200, 320, ".28 .016", ".34 .12")}
-PICTURES = {"ball": ((192, 166), "green"), "dish": ((224, 164), "white")}
+PIECES = {"ball": (192, 166), "dish": (224, 164)}
 
 
 def table(curve: list[tuple[float, float]]) -> str:
@@ -229,6 +227,18 @@ def roll_filter(roll: Roll) -> str:
     )
 
 
+def shortest(number: re.Match[str]) -> str:
+    """The same decimal without needless zeros."""
+    whole, part = number[1].lstrip("0"), number[2].rstrip("0")
+    return f"{whole}.{part}" if part else whole or "0"
+
+
+def svg_url(document: str, part: str = "") -> str:
+    """SVG as a data URL."""
+    short = re.sub(r"(?<![\w.])(\d*)\.(\d+)", shortest, document)
+    return 'url("data:image/svg+xml,' + quote(short, safe="/:=' ,()") + part + '")'
+
+
 def wood_grain(width: int, height: int, streaks: str, flecks: str) -> str:
     """A repeating tile of wood grain."""
     region = "x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'"
@@ -238,37 +248,24 @@ def wood_grain(width: int, height: int, streaks: str, flecks: str) -> str:
         f"<filter id='f' {region}><feTurbulence type='fractalNoise' baseFrequency='{flecks}' numOctaves='1' seed='12' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .4 0 0 0 0 .14 0 0 0 0 .05 12 0 0 0 -8.3'/></filter>"
         "<rect width='100%' height='100%' filter='url(#g)' opacity='.2'/><rect width='100%' height='100%' filter='url(#f)' opacity='.38'/></svg>"
     )
-    return 'url("data:image/svg+xml,' + quote(document, safe="/:=' ,") + '")'
+    return svg_url(document)
 
 
 def filter_url(markup: str) -> str:
     """A filter as a data URL that names its one filter."""
     document = f"<svg xmlns='http://www.w3.org/2000/svg'>{markup}</svg>"
-    return 'url("data:image/svg+xml,' + quote(document, safe="/:=' ,") + '#c")'
+    return svg_url(document, "#c")
 
 
 def stretchy_url(roll: Roll, shapes: str) -> str:
     """Rolls of clay that redraw at any size, without joins."""
     document = f"<svg xmlns='http://www.w3.org/2000/svg' width='100%' height='100%'>{roll_filter(roll)}{shapes}</svg>"
-    return 'url("data:image/svg+xml,' + quote(document, safe="/:=' ,") + '")'
+    return svg_url(document)
 
 
-def image_url(picture: Image.Image, quality: int, edge_quality: int = 70) -> str:
-    """A WebP data URL."""
-    packed = io.BytesIO()
-    picture.save(packed, "WEBP", quality=quality, alpha_quality=edge_quality, method=6)
-    return f"url(data:image/webp;base64,{base64.b64encode(packed.getvalue()).decode()})"
-
-
-def recolourable(picture: Image.Image, colour: str) -> Image.Image:
-    """The hard-light layer that turns one flat colour into the picture."""
-    pixels = numpy.asarray(picture.convert("RGBA"), dtype=float) / 255
-    base = numpy.array([int(colour[place : place + 2], 16) for place in (1, 3, 5)]) / 255
-    target = pixels[..., :3]
-    darker = target / (2 * base)
-    lighter = 1 - (1 - target) / (2 * (1 - base))
-    layer = numpy.where(target <= base, darker, lighter).clip(0, 1)
-    return Image.fromarray((numpy.dstack([layer, pixels[..., 3]]) * 255).round().astype("uint8"), "RGBA")
+def drawing_url(drawing: Path) -> str:
+    """A drawing made of strokes, which stretches with its box."""
+    return svg_url(drawing.read_text(encoding="utf-8").strip())
 
 
 def sharp_rules() -> list[str]:
@@ -290,20 +287,19 @@ def theme_colours(theme: str) -> dict[str, str]:
 def kit_rules(kit: Path, colours: dict[str, str]) -> list[str]:
     """The pictures as variables, then one filter rule per piece."""
     rules = [":root {"]
-    for name, (size, colour) in PICTURES.items():
-        drawn = Image.open(kit / f"{name}.png").convert("RGBA").resize(size, Image.Resampling.LANCZOS)
-        rules.append(f"  --ic-{name}: {image_url(recolourable(drawn, colours[colour]), 72)};")
-        rules.append(f"  --ic-{name}-edge: {outline(drawn)};")
-    rules += [f"  --ic-seam-{name}: {image_url(picture, 20, 20)};" for name, picture in seam_pictures(kit).items()]
+    for name, size in PIECES.items():
+        shape = Image.open(kit / f"{name}.png").convert("RGBA").resize(size, Image.Resampling.LANCZOS)
+        rules.append(f"  --ic-{name}: {drawing_url(kit / f'{name}.svg')};")
+        rules.append(f"  --ic-{name}-edge: {outline(shape)};")
+    rules += [f"  --ic-seam-{name}: {drawing_url(kit / f'seam-{name}.svg')};" for name in ("level", "upright")]
     rules += [f"  --ic-grain-{name}: {wood_grain(*grain)};" for name, grain in GRAINS.items()]
     rules += [f"  --ic-{name}: {stretchy_url(STRIP, shapes.format(**colours))};" for name, shapes in STRIPS.items()]
-    thumb = Image.open(kit / "thumb.webp").resize((93, 100), Image.Resampling.LANCZOS)
     rules += [
         "}",
         "@layer components {",
-        f"  .ic-skin, .ic-cloth::before, .ic-lump:not(.ic-loop) > .ic-skin::before, .ic-pinch > .ic-skin::before, .ic-seat > .ic-skin::before {{ background-image: {image_url(Image.open(kit / 'skin.webp'), 60)}; }}",
-        f"  .ic-print::before {{ background-image: {image_url(Image.open(kit / 'dent.webp'), 60)}; }}",
-        f"  .ic-print::after {{ background-image: {image_url(thumb, 45)}; }}",
+        f"  .ic-skin, .ic-cloth::before, .ic-lump:not(.ic-loop) > .ic-skin::before, .ic-pinch > .ic-skin::before, .ic-seat > .ic-skin::before {{ background-image: {drawing_url(kit / 'skin.svg')}; }}",
+        f"  .ic-print::before {{ background-image: {drawing_url(kit / 'dent.svg')}; }}",
+        f"  .ic-print::after {{ background-image: {drawing_url(kit / 'thumb.svg')}; }}",
     ]
     rules += [f"  {selector} {{ filter: {filter_url(roll_filter(roll))}; }}" for selector, roll in ROLLS.items()]
     rules.append(f"  .ic-hollow {{ filter: {filter_url(HAND_CUT)}; }}")

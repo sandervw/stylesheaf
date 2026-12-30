@@ -1,11 +1,9 @@
 """Indiecraft's cut edges: accordion seams and drawn pieces."""
 import math
-from pathlib import Path
 
 import numpy
 from PIL import Image
 
-YELLOW = numpy.array([0xF9, 0xC3, 0x1F]) / 255
 # Sheet pixels to component pixels.
 SCALE = 0.62
 CORNER = 26
@@ -16,19 +14,6 @@ LEVEL_LENGTH, UPRIGHT_LENGTH = 800, 162
 SPLITS = {"top": 90, "bottom": 80}
 STEPS = 16
 OUTLINE_STEPS = 36
-
-
-def overlay(picture: Image.Image) -> Image.Image:
-    """The see-through layer that turns flat yellow into the drawing."""
-    drawn = numpy.asarray(picture.convert("RGB"), dtype=float) / 255
-    darker = 1 - (drawn / YELLOW).clip(0, 1)
-    lighter = ((drawn - YELLOW) / (1 - YELLOW)).clip(0, 1)
-    cover = numpy.maximum(darker, lighter).max(axis=2, keepdims=True)
-    safe_cover = numpy.maximum(cover, 1 / 255)
-    colour = ((drawn - YELLOW * (1 - cover)) / safe_cover).clip(0, 1)
-    colour = numpy.where(cover < 0.03, YELLOW, colour)
-    cover = numpy.where(cover < 0.03, 0, cover)
-    return Image.fromarray((numpy.dstack([colour, cover]) * 255).round().astype("uint8"), "RGBA")
 
 
 def stray(seam: tuple[tuple[int, int], ...], length: int, share: float) -> float:
@@ -75,15 +60,6 @@ def outline_rules() -> list[str]:
         f'  .ic-fresh[data-edge="{edge}"] > .ic-pinch-{side} > .ic-skin::before {{ clip-path: polygon({", ".join(points)}); }}'
         for (edge, side), points in outlines().items()
     ]
-
-
-def seam_pictures(kit: Path) -> dict[str, Image.Image]:
-    """Both seams as see-through layers, by name."""
-    sizes = {"level": (620, 56), "upright": (60, 125)}
-    return {
-        name: overlay(Image.open(kit / f"seam-{name}.png").convert("RGB").resize(size, Image.Resampling.LANCZOS))
-        for name, size in sizes.items()
-    }
 
 
 def outline(picture: Image.Image) -> str:

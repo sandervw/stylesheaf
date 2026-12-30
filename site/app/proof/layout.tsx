@@ -52,7 +52,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         <NavBar />
         <div className="grid gap-8 md:grid-cols-[14rem_minmax(0,1fr)]">
           <ComponentList library={library} look={LIST_LOOK}>
-            <p className="pf-pencil mt-8 w-fit -rotate-12 font-pf-hand text-2xl uppercase max-md:-rotate-3">nice coverage ({library.components.length}).</p>
+            <p className="pf-note mt-8 w-fit -rotate-12 text-2xl max-md:-rotate-3">nice coverage ({library.components.length}).</p>
           </ComponentList>
           <main className="grid min-w-0 content-start gap-8">{children}</main>
         </div>
