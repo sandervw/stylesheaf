@@ -42,7 +42,7 @@ export default function Study() {
           <span className="pf-icon-triangle size-[19px] translate-y-px" />
         </span>
         <span className="pf-mark-arrow absolute top-[293px] left-[287px]" />
-        <span className="text-pf-mark/93 absolute top-[272px] left-[332px] -rotate-12 font-pf-hand text-[19px] leading-[25px] uppercase [word-spacing:0]">
+        <span className="pf-note absolute top-[272px] left-[332px] -rotate-12 text-[19px] leading-[25px] [word-spacing:0]">
           show
           <br />
           selection.

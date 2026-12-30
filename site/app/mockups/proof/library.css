@@ -12,6 +12,11 @@
   background: var(--color-pf-paper);
 }
 
+/* A handwritten red-pencil note in the margin. */
+@utility pf-note {
+  @apply text-pf-mark/93 font-pf-hand uppercase;
+}
+
 /* A red-pencil arrow from a note to its subject; pencil_kit.py draws it. */
 @utility pf-mark-arrow {
   display: inline-block;
