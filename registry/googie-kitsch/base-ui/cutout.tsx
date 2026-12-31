@@ -15,12 +15,6 @@ function sealPath(): string {
   return `M${corners.join("L")}Z`
 }
 
-/** Turns a seal one tooth for each number it counts. */
-function turnFor(children: React.ReactNode): React.CSSProperties | undefined {
-  const count = Number(children)
-  return Number.isInteger(count) ? { rotate: `${(count * 360) / TEETH}deg` } : undefined
-}
-
 /** Every piece's outline, as a path in a 100 by 100 box. */
 const OUTLINES = {
   board: "M2 2L97 4 99.5 98 0.5 92Z",
@@ -66,11 +60,11 @@ function Stars({ className, style }: { className?: string; style?: React.CSSProp
 }
 
 /** A printed piece behind its parent's content, with a cream edge. */
-function Cutout({ shape, sky = false, className, style }: { shape: keyof typeof OUTLINES; sky?: boolean; className?: string; style?: React.CSSProperties }) {
+function Cutout({ shape, sky = false, className }: { shape: keyof typeof OUTLINES; sky?: boolean; className?: string }) {
   const id = React.useId()
   const clipped = { clipPath: `url("#${id}")` }
   return (
-    <span aria-hidden className={classNames("gk-cut", className)} style={style}>
+    <span aria-hidden className={classNames("gk-cut", className)}>
       {sky ? <Stars className="absolute inset-0" style={clipped} /> : <span className="gk-print absolute inset-0" style={clipped} />}
       <svg viewBox="0 0 100 100" preserveAspectRatio="none">
         <clipPath id={id} clipPathUnits="objectBoundingBox">
@@ -82,4 +76,4 @@ function Cutout({ shape, sky = false, className, style }: { shape: keyof typeof 
   )
 }
 
-export { Cutout, Stars, turnFor }
+export { Cutout, Stars }

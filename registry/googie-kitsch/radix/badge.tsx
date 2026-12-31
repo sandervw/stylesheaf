@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { Slot } from "radix-ui"
 
 import { cn as classNames } from "@/lib/utils"
-import { Cutout, turnFor } from "./cutout"
+import { Cutout } from "./cutout"
 
 /** The size every zigzag seal shares. */
 const SEAL = "h-20 min-w-20 px-5 text-[23px] text-gk-ink"
@@ -56,7 +56,7 @@ function Badge({
       className={classNames(badgeVariants({ variant }), className)}
       {...props}
     >
-      {ink && <Cutout shape="seal" className={classNames("gk-ratchet", ink)} style={turnFor(children)} />}
+      {ink && <Cutout shape="seal" className={ink} />}
       <Slot.Slottable child={children}>{(words) => <span className="-rotate-4">{words}</span>}</Slot.Slottable>
     </Component>
   )

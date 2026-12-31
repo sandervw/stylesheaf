@@ -137,7 +137,7 @@ function SelectItem({
       <SelectPrimitive.ItemText>
         {children}
       </SelectPrimitive.ItemText>
-      <Burst className="gk-star hidden size-10 text-gk-gold group-data-[state=checked]/item:block" />
+      <Burst className="hidden size-10 text-gk-gold group-data-[state=checked]/item:block" />
     </SelectPrimitive.Item>
   )
 }

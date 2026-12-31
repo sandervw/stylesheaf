@@ -190,7 +190,7 @@ export const COMPONENT_DEMOS: Record<string, ReactNode> = {
     <TooltipProvider>
       <Tooltip>
         <TooltipTrigger render={<Button variant="outline" />}>Hover me</TooltipTrigger>
-        <TooltipContent>A helpful tip.</TooltipContent>
+        <TooltipContent side="right">A helpful tip.</TooltipContent>
       </Tooltip>
     </TooltipProvider>
   ),

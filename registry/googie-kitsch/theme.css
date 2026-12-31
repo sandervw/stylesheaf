@@ -18,7 +18,6 @@
   --font-gk-block: "Freeman", "Impact", sans-serif;
   --font-gk-brush: "Kaushan Script", "Brush Script MT", cursive;
   --font-gk-text: "Averia Serif Libre", "Rockwell", serif;
-  --ease-gk-snap: cubic-bezier(0.25, 1.7, 0.45, 1);
   --ease-gk-hard: cubic-bezier(0.1, 0.9, 0.2, 1);
 }
 
@@ -197,13 +196,8 @@
   background: linear-gradient(currentColor 0 0) center / 100% 0.18em no-repeat, linear-gradient(currentColor 0 0) center / 0.18em 100% no-repeat;
 }
 
-/* Motion: one quick move per component. */
+/* Motion: one quick move each, under half a second. */
 @layer components {
-  /* A pressed sign goes dark; let go, and it strikes up again. */
-  .gk-strike > .gk-backdrop > .gk-sky::before { content: ""; position: absolute; inset: 0; background: var(--gk-grain), var(--color-gk-sky); opacity: 0; }
-  .gk-strike:active > .gk-backdrop > .gk-sky::before { opacity: 1; }
-  .gk-strike:active > .gk-cut > svg { stroke: var(--color-gk-olive); }
-
   /* Each ball's orbit: its reach, its flatness, its tilt, and where it rests. */
   .gk-atom { --gk-reach: 46px; --gk-flat: 0.348; }
   .gk-atom circle:nth-child(1) { --gk-tilt: 63deg; --gk-rest: 173deg; }
@@ -222,23 +216,17 @@
   :is(.gk-block > *, .gk-volley):nth-child(n + 6) { --gk-turn: 5; }
 
   @media (prefers-reduced-motion: no-preference) {
-    .gk-strike:focus:not(:active) > .gk-backdrop > .gk-sky::before { animation: gk-blackout 300ms step-end; }
-    .gk-strike:focus:not(:active) > .gk-cut > svg { animation: gk-relight 300ms step-end; }
-
     .gk-orbits g circle, :is([data-slot="card"], [data-slot="empty"]):hover .gk-atom circle { animation: gk-orbit 420ms cubic-bezier(0.25, 0.6, 0.3, 1); }
     .gk-orbits > circle { animation: gk-pop 180ms var(--ease-gk-hard); }
     [data-slot="checkbox"] > span { animation: gk-pop 140ms var(--ease-gk-hard); }
 
     .gk-arch[aria-selected="true"] > .gk-arch-sky::after { animation: gk-star 260ms ease-out; }
-    .gk-star { animation: gk-star 260ms ease-out 60ms backwards; }
-    .gk-ratchet { transition: rotate 150ms var(--ease-gk-snap); }
     .gk-swing { animation: gk-swing 420ms ease-out; }
     .gk-rocket { animation: gk-arrive 240ms var(--ease-gk-hard); }
 
     /* Only the strip slides: the select measures its text to place itself. */
     .gk-volley > .gk-cut { animation: gk-shoot 190ms var(--ease-gk-hard) calc(var(--gk-turn, 0) * 40ms) backwards; }
-    .gk-volley > :not(.gk-cut, .gk-star) { animation: gk-appear 1ms linear calc(var(--gk-turn, 0) * 40ms + 90ms) backwards; }
-    .gk-shoot-left { animation: gk-shoot-left 190ms var(--ease-gk-hard); }
+    .gk-volley > :not(.gk-cut) { animation: gk-appear 1ms linear calc(var(--gk-turn, 0) * 40ms + 90ms) backwards; }
 
     /* A comet pulls the warning out behind it. */
     .gk-towed > .gk-cut { animation: gk-unroll 300ms cubic-bezier(0.3, 0.6, 0.3, 1); }
@@ -257,8 +245,6 @@
   }
 }
 
-@keyframes gk-blackout { 0%, 46% { opacity: 1; } 28%, 70%, to { opacity: 0; } }
-@keyframes gk-relight { 0%, 46% { stroke: var(--color-gk-olive); } 28%, 70%, to { stroke: var(--gk-edge, var(--color-gk-edge)); } }
 @keyframes gk-orbit {
   from { cx: 0px; cy: 0px; transform: rotate(var(--gk-tilt)) scaleY(var(--gk-flat)) rotate(calc(var(--gk-rest) - 360deg)) translateX(var(--gk-reach)) rotate(calc(360deg - var(--gk-rest))) scaleY(calc(1 / var(--gk-flat))); }
   to { cx: 0px; cy: 0px; transform: rotate(var(--gk-tilt)) scaleY(var(--gk-flat)) rotate(var(--gk-rest)) translateX(var(--gk-reach)) rotate(calc(-1 * var(--gk-rest))) scaleY(calc(1 / var(--gk-flat))); }
@@ -268,7 +254,6 @@
 @keyframes gk-swing { from { transform: rotate(-14deg); } 35% { transform: rotate(8.4deg); } 62% { transform: rotate(-4.2deg); } 84% { transform: rotate(1.7deg); } }
 @keyframes gk-arrive { from { transform: translate(-190px, 58px); } 75% { transform: translate(5px, -1.5px); } }
 @keyframes gk-shoot { from { transform: translateX(-105%); } 70% { transform: translateX(3%); } }
-@keyframes gk-shoot-left { from { transform: translateX(105%); } 70% { transform: translateX(-2%); } }
 @keyframes gk-appear { from { opacity: 0; } }
 @keyframes gk-unroll { from { clip-path: inset(-6px -6px -6px 96%); } to { clip-path: inset(-6px); } }
 @keyframes gk-tow { from { transform: translateX(calc(100% + 11rem)); } }

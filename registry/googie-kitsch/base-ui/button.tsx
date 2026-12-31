@@ -9,7 +9,7 @@ import { Cutout } from "./cutout"
 import { Lettering } from "./lettering"
 
 const buttonVariants = cva(
-  "gk-strike relative isolate inline-flex max-w-full shrink-0 cursor-pointer items-center justify-center gap-[0.4em] text-left leading-none select-none [--gk-pivot:50%] focus-visible:gk-ring disabled:pointer-events-none disabled:gk-dim [&_svg]:pointer-events-none [&>:not(.gk-cut)>svg]:size-[0.8em] [&>svg]:size-[0.8em]",
+  "relative isolate inline-flex max-w-full shrink-0 cursor-pointer items-center justify-center gap-[0.4em] text-left leading-none select-none [--gk-pivot:50%] focus-visible:gk-ring disabled:pointer-events-none disabled:gk-dim [&_svg]:pointer-events-none [&>:not(.gk-cut)>svg]:size-[0.8em] [&>svg]:size-[0.8em]",
   {
     variants: {
       variant: {

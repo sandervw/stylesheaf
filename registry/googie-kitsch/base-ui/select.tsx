@@ -136,7 +136,7 @@ function SelectItem({
       <SelectPrimitive.ItemText className="flex shrink-0 items-center whitespace-nowrap">
         {children}
       </SelectPrimitive.ItemText>
-      <Burst className="gk-star hidden size-10 text-gk-gold group-data-selected/item:block" />
+      <Burst className="hidden size-10 text-gk-gold group-data-selected/item:block" />
     </SelectPrimitive.Item>
   )
 }
