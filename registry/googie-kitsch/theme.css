@@ -4,6 +4,18 @@
 @import "@fontsource/freeman/400.css";
 @import "@fontsource/kaushan-script/400.css";
 
+/* Bold Times at Averia's size, shown until Averia loads. */
+@font-face {
+  font-family: "Averia Fallback";
+  font-weight: 700;
+  src: local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT"), local("Liberation Serif Bold"), local("Tinos Bold");
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212;
+  size-adjust: 109%;
+  ascent-override: 82%;
+  descent-override: 21%;
+  line-gap-override: 0%;
+}
+
 @theme {
   --color-gk-ground: #02171e;
   --color-gk-sky: #16263f;
@@ -18,7 +30,7 @@
   --color-gk-olive: #57651f;
   --font-gk-block: "Freeman", "Impact", sans-serif;
   --font-gk-brush: "Kaushan Script", "Brush Script MT", cursive;
-  --font-gk-text: "Averia Serif Libre", "Rockwell", serif;
+  --font-gk-text: "Averia Serif Libre", "Averia Fallback", serif;
   --ease-gk-hard: cubic-bezier(0.1, 0.9, 0.2, 1);
 }
 
