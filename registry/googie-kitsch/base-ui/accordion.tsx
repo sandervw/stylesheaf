@@ -63,7 +63,7 @@ function AccordionContent({
   return (
     <AccordionPrimitive.Panel
       data-slot="accordion-content"
-      className="min-w-0 flex-1 sm:min-w-1/3"
+      className="min-w-0 flex-1 sm:min-w-1/2"
       {...props}
     >
       <div

@@ -58,8 +58,8 @@ const ROLES = [
 export const COMPONENT_DEMOS: Record<string, ReactNode> = {
   button: (
     <div className="flex flex-wrap items-center gap-4">
-      <Button>Blast off</Button>
-      <Button variant="secondary">Not yet</Button>
+      <Button>Primary</Button>
+      <Button variant="secondary">Secondary</Button>
       <Button variant="outline">Outline</Button>
       <Button variant="ghost">Ghost</Button>
       <Button variant="destructive">Delete</Button>
@@ -70,8 +70,8 @@ export const COMPONENT_DEMOS: Record<string, ReactNode> = {
   card: (
     <Card className="w-full max-w-md">
       <CardHeader>
-        <CardTitle>Cosmic Counter</CardTitle>
-        <CardDescription>Open till the stars go out.</CardDescription>
+        <CardTitle>A simple card</CardTitle>
+        <CardDescription>A title, a line of text, and an action.</CardDescription>
       </CardHeader>
       <CardContent>Cards hold related content in one frame.</CardContent>
       <CardFooter>
@@ -83,11 +83,11 @@ export const COMPONENT_DEMOS: Record<string, ReactNode> = {
     <div className="grid w-full max-w-sm gap-3">
       <label className="grid gap-2 gk-text text-xl focus-within:text-gk-gold">
         Name
-        <Input placeholder="Your name" defaultValue="Dot" />
+        <Input placeholder="Your name" defaultValue="Ada" />
       </label>
       <label className="grid gap-2 gk-text text-xl focus-within:text-gk-gold">
         Email
-        <Input aria-invalid defaultValue="dot@" />
+        <Input aria-invalid defaultValue="ada@" />
         <Badge variant="destructive">needs a full address</Badge>
       </label>
     </div>
@@ -95,7 +95,7 @@ export const COMPONENT_DEMOS: Record<string, ReactNode> = {
   textarea: (
     <label className="grid w-full max-w-sm gap-2 gk-text text-xl focus-within:text-gk-gold">
       Message
-      <Textarea placeholder="Write a short message..." defaultValue="Extra cherries, please." />
+      <Textarea placeholder="Write a short message..." />
     </label>
   ),
   checkbox: (
@@ -138,7 +138,7 @@ export const COMPONENT_DEMOS: Record<string, ReactNode> = {
         <AlertDescription>This sign explains what changed.</AlertDescription>
       </Alert>
       <Alert variant="destructive">
-        <AlertTitle>Careful, hot plate</AlertTitle>
+        <AlertTitle>Something went wrong.</AlertTitle>
         <AlertDescription>Please check your input and <a href="#alert">try again</a>.</AlertDescription>
       </Alert>
     </div>
@@ -159,15 +159,15 @@ export const COMPONENT_DEMOS: Record<string, ReactNode> = {
     <Accordion defaultValue={["what"]} className="max-w-md">
       <AccordionItem value="what">
         <AccordionTrigger>What is Googie Kitsch?</AccordionTrigger>
-        <AccordionContent>Roadside signs for React.</AccordionContent>
+        <AccordionContent>A React component library on 1950s roadside signs.</AccordionContent>
       </AccordionItem>
       <AccordionItem value="install">
         <AccordionTrigger>How do I install it?</AccordionTrigger>
-        <AccordionContent>One shadcn command each.</AccordionContent>
+        <AccordionContent>One shadcn command per component.</AccordionContent>
       </AccordionItem>
       <AccordionItem value="theme">
         <AccordionTrigger>Can I change the colours?</AccordionTrigger>
-        <AccordionContent>Yes, every one.</AccordionContent>
+        <AccordionContent>Yes. Every colour is a theme variable.</AccordionContent>
       </AccordionItem>
     </Accordion>
   ),
@@ -176,7 +176,7 @@ export const COMPONENT_DEMOS: Record<string, ReactNode> = {
       <DialogTrigger render={<Button variant="secondary" />}>Open dialog</DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Cancel the trip?</DialogTitle>
+          <DialogTitle>Confirm action?</DialogTitle>
           <DialogDescription>This will make a change.</DialogDescription>
         </DialogHeader>
         <DialogFooter>
