@@ -15,7 +15,7 @@ export default function ProofPage() {
         <p className="pf-label max-w-2xl text-xl tracking-[0.07em]">
           {library.era}. {library.description}
         </p>
-        <p className="pf-pencil absolute top-10 right-10 hidden -rotate-12 gap-2 font-pf-hand text-2xl leading-7 uppercase xl:flex">
+        <p className="pf-note absolute top-10 right-10 hidden -rotate-12 gap-2 text-2xl leading-7 xl:flex">
           <span aria-hidden className="pf-mark-arrow" />
           <span>
             clear

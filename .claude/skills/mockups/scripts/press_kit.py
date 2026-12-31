@@ -1,10 +1,12 @@
 """Print Proof's inked frames, rules, crop marks, and rolled ink as masks."""
 # Usage: python press_kit.py <prefix>
+import base64
+import io
 import sys
 from urllib.parse import quote
 
 import numpy
-from pencil_kit import data_url
+from PIL import Image
 from scipy import ndimage
 
 WEIGHT = 2
@@ -81,11 +83,20 @@ def ink_heights(size: tuple[int, int], layers: list[tuple[float, float]], seed: 
     return total.argsort(axis=None).argsort().reshape(shape) / total.size
 
 
+def picture_url(cover: numpy.ndarray) -> str:
+    """Ink cover as a white WebP data URL, with alpha."""
+    pixels = numpy.full((*cover.shape, 4), 255, dtype=numpy.uint8)
+    pixels[..., 3] = cover * 255
+    buffer = io.BytesIO()
+    Image.fromarray(pixels).save(buffer, "WEBP", lossless=True, method=6)
+    return "url(data:image/webp;base64," + base64.b64encode(buffer.getvalue()).decode() + ")"
+
+
 def roller_edge() -> str:
     """The rolling edge: full ink on the left, breaking up to none."""
     heights = ink_heights(ROLL, [(0.5, 0.6), (0.9, 1.2), (2.2, 1.0)], 3)
     place = numpy.linspace(0, 1, heights.shape[1])
-    return data_url((heights > place).astype(float), "#ffffff")
+    return picture_url(heights > place)
 
 
 def main(prefix: str) -> None:
@@ -100,7 +111,7 @@ def main(prefix: str) -> None:
         "crop": crop_marks(),
         "aim": aim_marks(),
         "ink-edge": roller_edge(),
-        "ink-patch": data_url((ink_heights((PATCH, PATCH), [(0.5, 0.8), (0.9, 1.0), (2.2, 0.8)], 5) < COVER).astype(float), "#ffffff"),
+        "ink-patch": picture_url(ink_heights((PATCH, PATCH), [(0.5, 0.8), (0.9, 1.0), (2.2, 0.8)], 5) < COVER),
     }
     for name, url in masks.items():
         print(f"  --{prefix}-{name}: {url};")

@@ -65,7 +65,7 @@ function Hero() {
         <Button size="lg">Get started</Button>
         <code className="pf-frame flex min-h-14 items-center px-6 py-2 text-base sm:text-lg">npx shadcn@latest add @stylesheaf/proof-button</code>
       </div>
-      <p className="pf-pencil absolute top-12 right-10 hidden xl:flex -rotate-12 gap-2 font-pf-hand text-2xl leading-7 uppercase">
+      <p className="pf-note absolute top-12 right-10 hidden xl:flex -rotate-12 gap-2 text-2xl leading-7">
         <span aria-hidden className="pf-mark-arrow" />
         <span>
           clear
@@ -91,7 +91,7 @@ function SideBar() {
           </li>
         ))}
       </ol>
-      <p className="pf-pencil mt-8 w-fit -rotate-12 max-md:-rotate-3 font-pf-hand text-2xl uppercase">nice coverage ({library.components.length}).</p>
+      <p className="pf-note mt-8 w-fit -rotate-12 max-md:-rotate-3 text-2xl">nice coverage ({library.components.length}).</p>
     </aside>
   );
 }

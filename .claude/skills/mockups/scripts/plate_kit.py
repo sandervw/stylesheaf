@@ -1,11 +1,11 @@
 """Draw Corporate Cyberspace's notched plates as CSS polygons."""
 # Usage: python plate_kit.py docs/mockups/corporate-cyberspace/film-kit
 # Prints the theme's generated :root lines: film, plastic, and each plate.
-import base64
 import math
 import sys
 from pathlib import Path
 from typing import NamedTuple
+from urllib.parse import quote
 
 import numpy
 
@@ -135,15 +135,16 @@ def ring(plate: Plate, inset: float) -> str:
 
 
 def picture(path: Path) -> str:
-    """A picture as a CSS url."""
-    return f"url(data:image/webp;base64,{base64.b64encode(path.read_bytes()).decode()})"
+    """An SVG drawing as a CSS url."""
+    drawing = path.read_text(encoding="utf-8").replace("\n", "")
+    return f"url(\"data:image/svg+xml,{quote(drawing, safe="/:=' ,;()")}\")"
 
 
 def main() -> None:
     """Print every generated variable."""
     folder = Path(sys.argv[1])
-    print(f"  --cc-film: {picture(folder / 'film.webp')};")
-    print(f"  --cc-plastic: {picture(folder / 'plastic.webp')};")
+    print(f"  --cc-film: {picture(folder / 'film.svg')};")
+    print(f"  --cc-plastic: {picture(folder / 'plastic.svg')};")
     for name, plate in PLATES.items():
         for suffix, inset in plate.fills.items():
             print(f"  --cc-{'-'.join(filter(None, [name, suffix]))}: polygon({', '.join(outline(plate, inset))});")
