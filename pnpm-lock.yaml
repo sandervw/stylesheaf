@@ -230,15 +230,24 @@ importers:
       '@fontsource-variable/playpen-sans':
         specifier: 5.3.1
         version: 5.3.1
+      '@fontsource/averia-serif-libre':
+        specifier: 6.0.0
+        version: 6.0.0
       '@fontsource/caveat':
         specifier: 5.3.1
         version: 5.3.1
       '@fontsource/courier-prime':
         specifier: 5.3.1
         version: 5.3.1
+      '@fontsource/freeman':
+        specifier: 6.0.1
+        version: 6.0.1
       '@fontsource/kalam':
         specifier: 5.3.1
         version: 5.3.1
+      '@fontsource/kaushan-script':
+        specifier: 6.0.0
+        version: 6.0.0
       '@fontsource/michroma':
         specifier: 5.3.1
         version: 5.3.1
@@ -769,14 +778,23 @@ packages:
   '@fontsource-variable/playpen-sans@5.3.1':
     resolution: {integrity: sha512-jnQLLTn6LYfIVRD3mfzUM9TnSj7ioyFCOPclAQwoT8flRO94iRNm0oj4387IvrExv3Uk31/kESW/HN8RPseRAg==}
 
+  '@fontsource/averia-serif-libre@6.0.0':
+    resolution: {integrity: sha512-pXAkzK6u7nUrjjErVlr7ijRnPiFwalgPfID9/kLb8ZnSBhnmxI3SX3kxeBv6Fce3ihDnFTIEwOOox23ahkiGpA==}
+
   '@fontsource/caveat@5.3.1':
     resolution: {integrity: sha512-iLWolDy4/kxYfQBOOfiTDNqTCKuGon5sU29GDXPyYJbR3FZABOpjQf+FTnEFhv7yCIY6klQZ1ex6oBi3umnSsQ==}
 
   '@fontsource/courier-prime@5.3.1':
     resolution: {integrity: sha512-IsBDcWOzJV5BeOjIN/kv0/DMTLWgRNidVXoR6lceeKNnUzQxQQ3vPgituqXqCAjts3iicyE9KT/hWBV6+JwdAw==}
 
+  '@fontsource/freeman@6.0.1':
+    resolution: {integrity: sha512-zO1T7jYcL3V8Dxx8p1PCYYWnOZJafSTm4Ua0te2qaq4I7R2D58jrdGYybwY95IQsFT1XxOru4kbs+TXt+ixAQg==}
+
   '@fontsource/kalam@5.3.1':
     resolution: {integrity: sha512-QpaS1JPtB6h3nSMars+m4XQzTmPFzIjLbpufaRO1V3CuLLbYFkCnw2T75BoHvGsvAveIM/0FMV9K9NnayEDtZw==}
+
+  '@fontsource/kaushan-script@6.0.0':
+    resolution: {integrity: sha512-QvvGrLYs8+UB0D/UY/+LMQyWioTYi3LhiP794yYtyeemCvqWgdAqzhOgFmfZjI6wOr2A4vBBRIJGdzPhMDE9dw==}
 
   '@fontsource/michroma@5.3.1':
     resolution: {integrity: sha512-02TsooD/EBlsHUoYR2XUrr3oyAivHKzzOtf9oF1p6qAtjY6PbwlMzNZ1FysB6GO8Ze7DKu7UK4zrm+DUuLt3KQ==}
@@ -5441,11 +5459,17 @@ snapshots:
 
   '@fontsource-variable/playpen-sans@5.3.1': {}
 
+  '@fontsource/averia-serif-libre@6.0.0': {}
+
   '@fontsource/caveat@5.3.1': {}
 
   '@fontsource/courier-prime@5.3.1': {}
 
+  '@fontsource/freeman@6.0.1': {}
+
   '@fontsource/kalam@5.3.1': {}
+
+  '@fontsource/kaushan-script@6.0.0': {}
 
   '@fontsource/michroma@5.3.1': {}
 

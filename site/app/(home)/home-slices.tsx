@@ -8,6 +8,10 @@ import corporateCyberspaceLabel from "./slices/corporate-cyberspace/label.webp";
 import corporateCyberspacePlate from "./slices/corporate-cyberspace/plate.webp";
 import corporateCyberspaceScene from "./slices/corporate-cyberspace/scene.webp";
 import corporateCyberspaceSceneSmall from "./slices/corporate-cyberspace/scene-small.webp";
+import googieKitschLabel from "./slices/googie-kitsch/label.webp";
+import googieKitschPlate from "./slices/googie-kitsch/plate.webp";
+import googieKitschScene from "./slices/googie-kitsch/scene.webp";
+import googieKitschSceneSmall from "./slices/googie-kitsch/scene-small.webp";
 import indiecraftLabel from "./slices/indiecraft/label.webp";
 import indiecraftPlate from "./slices/indiecraft/plate.webp";
 import indiecraftScene from "./slices/indiecraft/scene.webp";
@@ -42,6 +46,7 @@ const SLICE_ART: Record<string, SliceArt> = {
     plate: corporateCyberspacePlate,
     label: corporateCyberspaceLabel,
   },
+  "googie-kitsch": { scene: googieKitschScene, sceneSmall: googieKitschSceneSmall, plate: googieKitschPlate, label: googieKitschLabel },
   proof: { scene: proofScene, sceneSmall: proofSceneSmall, plate: proofPlate, label: proofLabel },
 };
 
@@ -55,7 +60,15 @@ function Slice({ library, place, count }: { library: Library; place: number; cou
     "--scene-small": `url(${art.sceneSmall.src})`,
   } as CSSProperties;
   return (
-    <li className={styles.slice} style={pictures} data-middle={place * 2 + 1 === count || undefined} data-over-title={place * 2 + 2 === count || undefined} data-under-links={place * 2 === count || undefined}>
+    <li
+      className={styles.slice}
+      style={pictures}
+      data-above-middle={place * 2 + 3 === count || undefined}
+      data-over-title={place * 2 + 2 === count || undefined}
+      data-middle={place * 2 + 1 === count || undefined}
+      data-under-links={place * 2 === count || undefined}
+      data-below-middle={place * 2 - 1 === count || undefined}
+    >
       <a href={`/${library.slug}`} className={styles.link}>
         <span className={styles.scene} />
         <img className={styles.label} src={art.label.src} width={art.label.width} height={art.label.height} alt={`${library.name}, ${library.era}`} />

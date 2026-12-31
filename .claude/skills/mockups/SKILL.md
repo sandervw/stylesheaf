@@ -24,7 +24,7 @@ The top of each file in `scripts/` says what it does and how to run it.
 
 ## Build it
 
-1. **Code it.** Start from the newest library's coded mock-up page. Only the CEO adds a component, variant, or example. Only CSS, inline SVG, fonts, and images embedded in the theme carry the look.
+1. **Code it.** Start from the newest library's coded mock-up page. Only the CEO adds a component, variant, or example. Only CSS, inline SVG, and fonts carry the look. Never embed an image.
 2. **Show it.** Open the coded page for the CEO beside the chosen image, and tune on their notes.
 3. **Close match (optional).** Only when the CEO wants the page closer to the image:
     - Have one or two agents recreate a crop of the chosen image as closely as they can, with any CSS or SVG. Ask for the replica, a reusable recipe, and their measurements. Re-score their work yourself.
