@@ -9,6 +9,7 @@
   --color-gk-sky: #16263f;
   --color-gk-ink: #15181c;
   --color-gk-paper: #fae4be;
+  --color-gk-faint: #6d5f45;
   --color-gk-edge: #f8e9c9;
   --color-gk-coral: #f06451;
   --color-gk-turquoise: #35b2ad;
@@ -137,7 +138,7 @@
   -webkit-text-stroke: 0;
   letter-spacing: 0;
   outline: none;
-  &::placeholder { color: #6d5f45; opacity: 1; }
+  &::placeholder { color: var(--color-gk-faint); opacity: 1; }
 }
 
 /* An arched sign: a plain label over a slice of sky. */
@@ -174,7 +175,15 @@
 @utility gk-tag {
   background: var(--gk-grain) var(--color-gk-paper);
   color: var(--color-gk-ink);
-  clip-path: polygon(0 50%, 47% 0, 53% 0, 100% 50%, 53% 100%, 47% 100%);
+  /* Shoulders that bow out past the corners of tall text. */
+  --gk-across: min(3.5rem, 24.4%);
+  --gk-down: min(1.75rem, 24%);
+  clip-path: polygon(
+    0 50%, var(--gk-across) var(--gk-down), 47% 0,
+    53% 0, calc(100% - var(--gk-across)) var(--gk-down), 100% 50%,
+    calc(100% - var(--gk-across)) calc(100% - var(--gk-down)), 53% 100%,
+    47% 100%, var(--gk-across) calc(100% - var(--gk-down))
+  );
 }
 
 /* An answer set inside its question's bar, pointing back at it. */

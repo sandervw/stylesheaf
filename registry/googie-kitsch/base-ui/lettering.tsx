@@ -2,11 +2,25 @@ import * as React from "react"
 
 import { Swoosh } from "./emblem"
 
-
 /** The fewest letters the block hand paints before the brush starts. */
 const FEWEST_BLOCK_LETTERS = 3
 
 type Hand = "both" | "block" | "brush"
+
+/** Joins neighbouring text, so each run is painted as one name. */
+function textRuns(children: React.ReactNode): React.ReactNode[] {
+  const runs: React.ReactNode[] = []
+  for (const child of React.Children.toArray(children)) {
+    const text = typeof child === "number" ? String(child) : child
+    const last = runs.at(-1)
+    if (typeof text === "string" && typeof last === "string") {
+      runs[runs.length - 1] = last + text
+    } else {
+      runs.push(text)
+    }
+  }
+  return runs
+}
 
 /** Splits a name into its block words and its brushed words. */
 function splitName(words: readonly string[]): [block: readonly string[], brush: readonly string[]] {
@@ -51,9 +65,19 @@ function Name({ text, hand, underlined }: { text: string; hand: Hand; underlined
 
 /** Sign lettering for names; anything that is not text passes through. */
 function Lettering({ children, hand = "both", underlined = false }: { children?: React.ReactNode; hand?: Hand; underlined?: boolean }) {
-  return React.Children.map(children, (child) => {
-    const isText = typeof child === "string" || typeof child === "number"
-    return isText && String(child).trim() !== "" ? <Name text={String(child)} hand={hand} underlined={underlined} /> : child
+  return textRuns(children).map((run, place) => {
+    if (typeof run !== "string" || run.trim() === "") {
+      return run
+    }
+    const name = run.trim()
+    const [before, after] = run.split(name)
+    return (
+      <React.Fragment key={place}>
+        {before}
+        <Name text={name} hand={hand} underlined={underlined} />
+        {after}
+      </React.Fragment>
+    )
   })
 }
 

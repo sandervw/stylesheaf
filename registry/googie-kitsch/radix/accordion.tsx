@@ -46,7 +46,7 @@ function AccordionTrigger({
   ...props
 }: React.ComponentProps<typeof AccordionPrimitive.Trigger>) {
   return (
-    <AccordionPrimitive.Header className="flex shrink-0 grow has-aria-expanded:grow-0">
+    <AccordionPrimitive.Header className="flex min-w-0 grow has-aria-expanded:grow-0">
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={classNames(
@@ -71,7 +71,7 @@ function AccordionContent({
   return (
     <AccordionPrimitive.Content
       data-slot="accordion-content"
-      className="min-w-0 flex-1"
+      className="min-w-0 flex-1 sm:min-w-1/3"
       {...props}
     >
       <div

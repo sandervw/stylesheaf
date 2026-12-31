@@ -46,7 +46,7 @@ function SelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       className={classNames(
-        "relative isolate flex w-fit min-w-64 cursor-pointer items-center justify-between gap-4 pr-16 pl-6 gk-text whitespace-nowrap text-gk-ink select-none hover:[--gk-edge:var(--color-gk-gold)] focus-visible:gk-ring aria-invalid:[--gk-edge:var(--color-gk-coral)] data-disabled:gk-dim data-placeholder:text-[#6d5f45] data-popup-open:*:invisible data-[size=default]:h-13 data-[size=default]:text-2xl data-[size=sm]:h-10 data-[size=sm]:text-lg *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5",
+        "relative isolate flex w-fit min-w-64 cursor-pointer items-center justify-between gap-4 pr-16 pl-6 gk-text whitespace-nowrap text-gk-ink select-none hover:[--gk-edge:var(--color-gk-gold)] focus-visible:gk-ring aria-invalid:[--gk-edge:var(--color-gk-coral)] data-disabled:gk-dim data-placeholder:text-gk-faint data-popup-open:*:invisible data-[size=default]:h-13 data-[size=default]:text-2xl data-[size=sm]:h-10 data-[size=sm]:text-lg *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5",
         className
       )}
       {...props}
