@@ -9,12 +9,12 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 
 ## State
 
-- stylesheaf.dev is live with four libraries: Mission School, Indiecraft, Corporate Cyberspace, and Proof.
-- Open issues: enhancements #7 to #12, and one per remaining library, #15, #16, and #18.
+- stylesheaf.dev is live with five libraries: Mission School, Indiecraft, Corporate Cyberspace, Googie Kitsch, and Proof.
+- Open issues: enhancements #7 to #12, and one per remaining library, #15 and #18.
 
 ## Next
 
-1. Googie Kitsch (#16), on the `googie-kitsch` branch: the CEO tries the motion on `/mockups/googie-kitsch` and signs off, then take it live.
+1. Ask the CEO.
 
 ## Parked
 

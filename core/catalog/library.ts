@@ -87,7 +87,8 @@ const LIBRARIES: readonly Library[] = [
     name: "Googie Kitsch",
     era: "1950s",
     description: "Roadside diner signs in flat bright inks, with a night of stars inside.",
-    status: "mocking",
+    inspirationSource: "https://cari.institute/aesthetics/googie-kitsch",
+    status: "live",
     components: [
       ...SHADCN_TWELVE,
       { name: "empty", primitiveBacked: false },

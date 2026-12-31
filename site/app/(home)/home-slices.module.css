@@ -89,6 +89,20 @@
   left: calc(50% + max((var(--from) + var(--to)) / 2, var(--to) - var(--reach)));
 }
 
+/* Beside the middle band, one name runs up over the title, and one tucks in below it, right of the links. */
+@media (width > 48rem) {
+  .slice[data-above-middle] .label {
+    --drop: calc(var(--band) * -0.1);
+    left: calc(50% + max((var(--from) + var(--to)) / 2, var(--to) - var(--reach)));
+  }
+
+  .slice[data-below-middle] .label {
+    --label-width: min(21rem, var(--band) * 0.95);
+    --drop: min(max(0px, 22.5rem - var(--middle)), var(--band) * 0.39);
+    left: calc(50% + 5.5rem);
+  }
+}
+
 .link:hover .scene {
   filter: brightness(1.12);
 }

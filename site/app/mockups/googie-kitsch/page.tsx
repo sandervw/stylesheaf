@@ -3,10 +3,9 @@ import { componentTitle, libraryBySlug } from "../../../../core/catalog/index.ts
 import finalDark from "../../../../docs/mockups/googie-kitsch/final-dark.jpg";
 import { Button } from "../../../../registry/googie-kitsch/base-ui/button.tsx";
 import { Input } from "../../../../registry/googie-kitsch/base-ui/input.tsx";
-import { Cutout } from "../../../../registry/googie-kitsch/base-ui/cutout.tsx";
-import { Rocket } from "../../../../registry/googie-kitsch/base-ui/emblem.tsx";
 import { Lettering } from "../../../../registry/googie-kitsch/base-ui/lettering.tsx";
 import { GITHUB_URL } from "../../../lib/layout.shared.tsx";
+import { SignHeader } from "../../googie-kitsch/sign-header.tsx";
 import { COMPONENT_DEMOS } from "./component-demos.tsx";
 
 export const metadata: Metadata = {
@@ -54,25 +53,12 @@ function NavBar() {
 /** The opening banner of the coded page. */
 function Hero() {
   return (
-    <header className="relative isolate px-10 pt-24 pb-14 [--gk-burst-size:9rem] sm:px-[13%] sm:pt-40 sm:pb-24">
-      <Cutout shape="board" sky />
-      <Cutout shape="kidney" className="top-[7%] left-[3%] h-[86%] w-[94%] text-gk-coral max-sm:hidden" />
-      <span aria-hidden className="gk-pebble absolute inset-x-3 inset-y-4 -z-1 bg-gk-coral sm:hidden" />
-      <div className="grid justify-items-start gap-6">
-          <div className="@container relative w-full">
-            <h1 className="text-5xl leading-tight sm:text-8xl lg:text-[150px]">
-              <Lettering>Googie Kitsch</Lettering>
-            </h1>
-            {/* Beside a wrapped title, and under a one-line title. */}
-            <Rocket className="absolute right-0 bottom-[8%] w-[38%] @min-[975px]:top-[50%] @min-[975px]:right-auto @min-[975px]:bottom-auto @min-[975px]:left-[560px] @min-[975px]:w-90" />
-          </div>
-          <p className="gk-text text-xl text-gk-ink sm:text-2xl">Build interfaces with Googie Kitsch.</p>
-          <div className="flex flex-wrap items-center gap-6">
-            <Button size="lg" variant="secondary" className="max-sm:text-4xl">Get started</Button>
-            <code className="bg-gk-ground px-5 py-3 text-base wrap-anywhere text-gk-paper">npx shadcn@latest add @stylesheaf/googie-kitsch-button</code>
-          </div>
+    <SignHeader isLibrary name={library.name} summary="Build interfaces with Googie Kitsch.">
+      <div className="flex flex-wrap items-center gap-6">
+        <Button size="lg" variant="secondary" className="max-sm:text-4xl">Get started</Button>
+        <code className="bg-gk-ground px-5 py-3 text-base wrap-anywhere text-gk-paper">npx shadcn@latest add @stylesheaf/googie-kitsch-button</code>
       </div>
-    </header>
+    </SignHeader>
   );
 }
 
