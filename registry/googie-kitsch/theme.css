@@ -207,6 +207,11 @@
 
 /* Motion: one quick move each, under half a second. */
 @layer components {
+  /* A pressed sign goes dark. */
+  .gk-strike > .gk-backdrop > .gk-sky::before { content: ""; position: absolute; inset: 0; background: var(--gk-grain), var(--color-gk-sky); opacity: 0; }
+  .gk-strike:active > .gk-backdrop > .gk-sky::before { opacity: 1; }
+  .gk-strike:active > .gk-cut > svg { stroke: var(--color-gk-olive); }
+
   /* Each ball's orbit: its reach, its flatness, its tilt, and where it rests. */
   .gk-atom { --gk-reach: 46px; --gk-flat: 0.348; }
   .gk-atom circle:nth-child(1) { --gk-tilt: 63deg; --gk-rest: 173deg; }

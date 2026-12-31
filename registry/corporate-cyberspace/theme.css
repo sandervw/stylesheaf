@@ -5,6 +5,16 @@
 @import "@fontsource/courier-prime/700.css";
 @import "@fontsource-variable/doto/rond.css";
 
+/* Arial at Michroma's size, shown until Michroma loads. */
+@font-face {
+  font-family: "Michroma Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Arimo");
+  size-adjust: 139%;
+  ascent-override: 83%;
+  descent-override: 19%;
+  line-gap-override: 0%;
+}
+
 @theme {
   --color-cc-ground: #060506;
   --color-cc-ink: #070507;
@@ -17,8 +27,8 @@
   --color-cc-orange: #fd4f04;
   --color-cc-pink: #ff2be0;
   --color-cc-amber: #ffab1f;
-  --font-cc-name: Filmblock, "Michroma", sans-serif;
-  --font-cc-text: "Michroma", "Eurostile", sans-serif;
+  --font-cc-name: Filmblock, "Michroma", "Michroma Fallback", sans-serif;
+  --font-cc-text: "Michroma", "Michroma Fallback", sans-serif;
   --font-cc-label: "Courier Prime", "Courier New", monospace;
   --font-cc-lamp: "Doto Variable", "Courier New", monospace;
 }
