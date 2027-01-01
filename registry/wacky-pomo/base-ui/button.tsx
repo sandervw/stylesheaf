@@ -7,7 +7,7 @@ import { cn as classNames } from "@/lib/utils"
 import { Board } from "./board"
 
 const buttonVariants = cva(
-  "relative isolate inline-flex max-w-full shrink-0 cursor-pointer items-center justify-center gap-[0.4em] wp-label leading-none whitespace-nowrap select-none focus-visible:wp-ring disabled:pointer-events-none disabled:wp-dim active:translate-y-px [&_svg]:pointer-events-none [&>svg]:size-[1em]",
+  "wp-button relative isolate inline-flex max-w-full shrink-0 cursor-pointer items-center justify-center gap-[0.4em] wp-label leading-none whitespace-nowrap select-none focus-visible:wp-ring disabled:pointer-events-none disabled:wp-dim active:translate-y-px [&_svg]:pointer-events-none [&>svg]:size-[1em]",
   {
     variants: {
       variant: {

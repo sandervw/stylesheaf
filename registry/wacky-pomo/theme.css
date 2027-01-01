@@ -24,6 +24,8 @@
   --font-wp-display: "Pomo Display", "Arial Rounded MT Bold", sans-serif;
   --font-wp-text: "Sen", "Trebuchet MS", sans-serif;
   --font-wp-code: "Roboto Mono", monospace;
+  --ease-wp-spring: cubic-bezier(0.34, 1.9, 0.5, 1);
+  --ease-wp-pose: cubic-bezier(0.25, 0.7, 0.35, 1);
 }
 
 :root {
@@ -127,6 +129,49 @@
   height: 1em;
   rotate: 45deg;
   background: linear-gradient(currentColor 0 0) center / 100% 0.16em no-repeat, linear-gradient(currentColor 0 0) center / 0.16em 100% no-repeat;
+}
+
+/* Motion: springy, and each interaction does one thing. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Lean: buttons and fields tip further, like the centre's walls. */
+  :is(.wp-button, [data-slot="input"], [data-slot="textarea"]) {
+    transform-origin: 50% 100%;
+    transition: transform 180ms var(--ease-wp-spring);
+  }
+  .wp-button:hover:not(:disabled) { transform: rotate(-4deg) scale(1.04); }
+  :is([data-slot="input"], [data-slot="textarea"]):focus { transform: rotate(-1deg); }
+
+  /* Squash: a pressed button flattens, like a squeeze bottle. */
+  .wp-button:active:not(:disabled) { transform: scale(1.1, 0.82); transition-duration: 60ms; }
+
+  /* Bop: ticks, tips, and dialogs punch in with a twist. */
+  [data-slot="checkbox"] svg, [data-slot="tooltip-content"] { animation: wp-bop 260ms var(--ease-wp-pose); }
+  [data-slot="dialog-content"] { --wp-punch: 0.3; animation: wp-bop 300ms var(--ease-wp-pose); }
+
+  /* Unroll: answers and options pull down, like Bubble Tape. */
+  :is([data-slot="accordion-content"], [data-slot="select-content"]) { animation: wp-unroll 240ms var(--ease-wp-pose); }
+
+  /* Hop: the chosen tab jumps to its spot. */
+  [data-slot="tabs-trigger"][aria-selected="true"] { transform-origin: 50% 100%; animation: wp-hop 300ms var(--ease-wp-pose); }
+}
+
+@keyframes wp-bop {
+  from { transform: scale(calc(1 - 0.8 * var(--wp-punch, 1))) rotate(calc(-30deg * var(--wp-punch, 1))); }
+  25% { transform: scale(calc(1 - 0.2 * var(--wp-punch, 1))) rotate(calc(-12deg * var(--wp-punch, 1))); }
+  55% { transform: scale(calc(1 + 0.3 * var(--wp-punch, 1))) rotate(calc(9deg * var(--wp-punch, 1))); }
+  80% { transform: scale(calc(1 - 0.08 * var(--wp-punch, 1))) rotate(calc(-3deg * var(--wp-punch, 1))); }
+}
+@keyframes wp-unroll {
+  from { clip-path: inset(-8px -8px 100% -8px); }
+  25% { clip-path: inset(-8px -8px 60% -8px); }
+  60% { clip-path: inset(-8px); transform: translateY(4px); }
+  80% { clip-path: inset(-8px); transform: translateY(-1px); }
+  to { clip-path: inset(-8px); }
+}
+@keyframes wp-hop {
+  25% { transform: translateY(-8px) rotate(-5deg); }
+  55% { transform: translateY(-4px) rotate(3deg); }
+  80% { transform: translateY(1px) scale(1.08, 0.9); }
 }
 
 /* High contrast mode: the system's colours, and plain outlines. */
