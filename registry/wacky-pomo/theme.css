@@ -1,0 +1,143 @@
+/* Wacky Pomo: a 1998 children's activity centre wall, painted flat in gouache. */
+
+@import "@fontsource-variable/fredoka/standard.css";
+@import "@fontsource/sen/500.css";
+@import "@fontsource/sen/600.css";
+@import "@fontsource/sen/700.css";
+@import "@fontsource/roboto-mono/500.css";
+
+@theme {
+  --color-wp-pink: #fa6eb3;
+  --color-wp-blush: #fc9ed2;
+  --color-wp-hot: #f9478d;
+  --color-wp-mint: #8ee8b7;
+  --color-wp-lilac: #caa4eb;
+  --color-wp-lavender: #dbb9f4;
+  --color-wp-periwinkle: #6586e7;
+  --color-wp-haze: #abadea;
+  --color-wp-yellow: #fde13f;
+  --color-wp-grey: #b6bbc8;
+  --color-wp-slate: #99a0b3;
+  --color-wp-paper: #eceaed;
+  --color-wp-white: #fbfaf8;
+  --color-wp-navy: #384d9e;
+  --color-wp-night: #3f4a7c;
+  --font-wp-display: "Fredoka Variable", "Arial Rounded MT Bold", sans-serif;
+  --font-wp-text: "Sen", "Trebuchet MS", sans-serif;
+  --font-wp-code: "Roboto Mono", monospace;
+}
+
+:root {
+  /* Gouache: a fine grain and a soft mottle, over any paint. */
+  --wp-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='grain' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 .08 0 0 -.12'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23grain)'/%3E%3Cfilter id='mottle' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .1 0 0 0 -.03'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23mottle)'/%3E%3C/svg%3E");
+}
+
+@layer components {
+  /* A painted board behind its parent's content; its paint is `currentColor`. */
+  .wp-board { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .wp-board > span { position: absolute; inset: 0; background: var(--wp-grain), currentColor; }
+  .wp-board > svg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    stroke: var(--wp-edge, transparent);
+    stroke-width: var(--wp-edge-width, 2px);
+    stroke-linejoin: miter;
+  }
+
+  /* A hole punched through the wall: a periwinkle disc over a yellow crescent. */
+  .wp-porthole {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--wp-grain), var(--color-wp-yellow);
+    position: relative;
+  }
+  .wp-porthole::before {
+    content: "";
+    position: absolute;
+    inset: 0 12% 10% 0;
+    border-radius: 50%;
+    background: var(--wp-grain), var(--color-wp-periwinkle);
+  }
+}
+
+/* Plain rounded text. */
+@utility wp-text {
+  font-family: var(--font-wp-text);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Rounded labels, on buttons and lists. */
+@utility wp-label {
+  font-family: var(--font-wp-display);
+  font-weight: 600;
+  font-stretch: 92%;
+  letter-spacing: 0;
+}
+
+/* Chunky rounded names, a touch heavier than the font's boldest. */
+@utility wp-display {
+  font-family: var(--font-wp-display);
+  font-weight: 700;
+  font-stretch: 90%;
+  line-height: 1.05;
+  letter-spacing: 0;
+  -webkit-text-stroke: 0.008em currentColor;
+  color: var(--color-wp-navy);
+}
+
+/* Keyboard focus: the board's edge turns hot pink. */
+@utility wp-ring {
+  --wp-edge: var(--color-wp-hot);
+  --wp-edge-width: 4px;
+  outline: 3px solid transparent;
+  outline-offset: 3px;
+}
+
+/* Keyboard focus for things without a board. */
+@utility wp-box-ring {
+  outline: 3px solid var(--color-wp-hot);
+  outline-offset: 3px;
+}
+
+/* Switched off. */
+@utility wp-dim {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* A white well with a thin navy edge, for typing into. */
+@utility wp-well {
+  background: var(--color-wp-white);
+  border: 2px solid var(--color-wp-navy);
+  color: var(--color-wp-navy);
+  font-family: var(--font-wp-text);
+  font-weight: 500;
+  caret-color: var(--color-wp-hot);
+  outline: none;
+  &::placeholder { color: color-mix(in oklab, var(--color-wp-navy) 70%, white); opacity: 1; }
+  &:focus-visible { border-color: var(--color-wp-hot); box-shadow: 0 0 0 2px var(--color-wp-hot); }
+  &[aria-invalid="true"] { border-color: var(--color-wp-hot); }
+}
+
+/* A small drawn triangle, in the text's colour. */
+@utility wp-wedge {
+  background: currentColor;
+  clip-path: polygon(0 10%, 100% 10%, 50% 90%);
+}
+@utility wp-cross {
+  width: 1em;
+  height: 1em;
+  rotate: 45deg;
+  background: linear-gradient(currentColor 0 0) center / 100% 0.16em no-repeat, linear-gradient(currentColor 0 0) center / 0.16em 100% no-repeat;
+}
+
+/* High contrast mode: the system's colours, and plain outlines. */
+@media (forced-colors: active) {
+  .wp-board > span, .wp-porthole, .wp-porthole::before { background: Canvas; }
+  .wp-board > svg { stroke: CanvasText; --wp-edge-width: 1px; }
+  .wp-wedge, .wp-cross { background: CanvasText; forced-color-adjust: none; }
+}
