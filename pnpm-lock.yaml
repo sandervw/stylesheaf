@@ -224,9 +224,6 @@ importers:
       '@fontsource-variable/doto':
         specifier: 5.3.1
         version: 5.3.1
-      '@fontsource-variable/fredoka':
-        specifier: ^6.0.1
-        version: 6.0.1
       '@fontsource-variable/literata':
         specifier: 5.3.1
         version: 5.3.1
@@ -780,9 +777,6 @@ packages:
 
   '@fontsource-variable/doto@5.3.1':
     resolution: {integrity: sha512-fmmf2LUvvSi1iyvhQ0GLLj5JEiCcZj8A7DdSFKeLfpkYvMwaxATZP9hlQwhfgRet282l8wilLyoQO2QJf80hJw==}
-
-  '@fontsource-variable/fredoka@6.0.1':
-    resolution: {integrity: sha512-F/AHqkVfIZh0usZDcfrr9ys+lrlIJWozTCE38WVnf9SA21/1f774G4h0iEFDR7MgOoK7z2SfxIHxm3NrjCYjcA==}
 
   '@fontsource-variable/literata@5.3.1':
     resolution: {integrity: sha512-7RoXGs8zRVm1XR8YIkRrc07hTm+63elDGzMLqBpxI4k99USlITpRBhAYUK7gpl/rNY1ZrMGAdHbi9yg7omPthA==}
@@ -5472,8 +5466,6 @@ snapshots:
   '@floating-ui/utils@0.2.13': {}
 
   '@fontsource-variable/doto@5.3.1': {}
-
-  '@fontsource-variable/fredoka@6.0.1': {}
 
   '@fontsource-variable/literata@5.3.1': {}
 

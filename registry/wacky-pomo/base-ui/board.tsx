@@ -1,6 +1,7 @@
 import * as React from "react"
 
 import { cn as classNames } from "@/lib/utils"
+import "./display.css"
 
 /** Leaning four-sided planes with no right angle, in a 100 box. */
 const PLANES = [

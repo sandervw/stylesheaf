@@ -1,6 +1,5 @@
 /* Wacky Pomo: a 1998 children's activity centre wall, painted flat in gouache. */
 
-@import "@fontsource-variable/fredoka/standard.css";
 @import "@fontsource/sen/500.css";
 @import "@fontsource/sen/600.css";
 @import "@fontsource/sen/700.css";
@@ -22,7 +21,7 @@
   --color-wp-white: #fbfaf8;
   --color-wp-navy: #384d9e;
   --color-wp-night: #3f4a7c;
-  --font-wp-display: "Fredoka Variable", "Arial Rounded MT Bold", sans-serif;
+  --font-wp-display: "Pomo Display", "Arial Rounded MT Bold", sans-serif;
   --font-wp-text: "Sen", "Trebuchet MS", sans-serif;
   --font-wp-code: "Roboto Mono", monospace;
 }
@@ -46,15 +45,6 @@
     stroke-width: var(--wp-edge-width, 2px);
     stroke-linejoin: miter;
   }
-
-  /* Letters that tip and bounce, each its own way, in a five-letter beat. */
-  .wp-bounce { display: inline-block; white-space: nowrap; }
-  .wp-bounce > span { display: inline-block; }
-  .wp-bounce > :nth-child(5n + 1) { rotate: -6deg; translate: 0 0.03em; }
-  .wp-bounce > :nth-child(5n + 2) { rotate: 4deg; translate: 0 -0.06em; }
-  .wp-bounce > :nth-child(5n + 3) { rotate: -3deg; translate: 0 0.05em; }
-  .wp-bounce > :nth-child(5n + 4) { rotate: 7deg; translate: 0 -0.02em; }
-  .wp-bounce > :nth-child(5n + 5) { rotate: -4deg; translate: 0 -0.07em; }
 
   /* A hole punched through the wall: a periwinkle disc over a yellow crescent. */
   .wp-porthole {
@@ -83,18 +73,13 @@
 @utility wp-label {
   font-family: var(--font-wp-display);
   font-weight: 600;
-  font-stretch: 92%;
-  letter-spacing: 0;
 }
 
-/* Chunky rounded names, a touch heavier than the font's boldest. */
+/* Chunky rounded names. */
 @utility wp-display {
   font-family: var(--font-wp-display);
   font-weight: 700;
-  font-stretch: 90%;
   line-height: 1.05;
-  letter-spacing: 0;
-  -webkit-text-stroke: 0.008em currentColor;
   color: var(--color-wp-navy);
 }
 

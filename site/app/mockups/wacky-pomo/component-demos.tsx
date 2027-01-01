@@ -20,7 +20,6 @@ import {
 import { Input } from "../../../../registry/wacky-pomo/base-ui/input.tsx";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../../../registry/wacky-pomo/base-ui/select.tsx";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../../../../registry/wacky-pomo/base-ui/tabs.tsx";
-import { Lettering } from "../../../../registry/wacky-pomo/base-ui/lettering.tsx";
 import { Textarea } from "../../../../registry/wacky-pomo/base-ui/textarea.tsx";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../../../../registry/wacky-pomo/base-ui/tooltip.tsx";
 
@@ -35,7 +34,7 @@ const LABEL = "grid gap-0.5 wp-text text-base font-bold text-wp-navy";
 function Heading({ id, children }: { id: string; children: ReactNode }) {
   return (
     <h3 id={`${id}-heading`} className="w-fit -rotate-3 wp-display text-[40px]">
-      <Lettering>{children}</Lettering>
+      {children}
     </h3>
   );
 }
@@ -192,7 +191,7 @@ export function TooltipDemo() {
     <section id="tooltip" aria-labelledby="tooltip-heading" className="flex items-center gap-5 pb-4">
       <h3 id="tooltip-heading" className="relative isolate -rotate-2 px-4 py-2 wp-display text-[36px]">
         <Board outline="M0 9L98 0 100 90 1.5 100Z" className="text-wp-yellow" />
-        <Lettering>Tooltip</Lettering>
+        Tooltip
       </h3>
       <TooltipProvider>
         <Tooltip>

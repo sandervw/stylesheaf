@@ -4,7 +4,6 @@ import pageElevation from "../../../../docs/mockups/wacky-pomo/page-elevation.jp
 import { Board, Wave } from "../../../../registry/wacky-pomo/base-ui/board.tsx";
 import { Button } from "../../../../registry/wacky-pomo/base-ui/button.tsx";
 import { Input } from "../../../../registry/wacky-pomo/base-ui/input.tsx";
-import { Lettering } from "../../../../registry/wacky-pomo/base-ui/lettering.tsx";
 import { GITHUB_URL } from "../../../lib/layout.shared.tsx";
 import { AccordionDemo, AlertDemo, BadgeDemo, ButtonDemo, CardDemo, DialogDemo, FormDemo, TabsDemo, TooltipDemo } from "./component-demos.tsx";
 import { BodyWall, TopWall } from "./ground.tsx";
@@ -39,7 +38,7 @@ function NavBar() {
   return (
     <nav className="relative isolate mx-5 flex flex-wrap items-center gap-x-9 gap-y-3 px-8 py-2">
       <Board outline="M0 4.6L99.6 0 100 94 0.9 100Z" className="text-wp-grey" />
-      <span className="mr-4 -rotate-2 wp-display text-[62px]"><Lettering>{library.name}</Lettering></span>
+      <span className="mr-4 -rotate-2 wp-display text-[62px]">{library.name}</span>
       <a className={LINK} href="#components">Docs</a>
       <a className={LINK} href="#components">Components</a>
       <a className={LINK} href={GITHUB_URL}>GitHub</a>
@@ -59,7 +58,7 @@ function Hero() {
   return (
     <header className="relative isolate mt-3 mr-[18%] ml-[12.6%] grid gap-4 pt-6 pr-10 pb-12 pl-10">
       <Board outline="M0 0L100 14.6 93.7 89.4 7.5 100Z" className="text-wp-yellow" />
-      <h1 className="-rotate-2 wp-display text-[124px] leading-none"><Lettering>{library.name}</Lettering></h1>
+      <h1 className="-rotate-2 wp-display text-[124px] leading-none">{library.name}</h1>
       <p className="pl-14 wp-text text-[32px] font-bold text-wp-night">A playful React component library.</p>
       <div className="flex flex-wrap items-center gap-9 pl-8">
         <Button size="lg" className="-rotate-2">Get started</Button>
@@ -97,7 +96,7 @@ function Components() {
     <main id="components" className="relative isolate grid content-start gap-7 pt-11 pb-14 pl-2.5">
       <Board outline="M12.2 0L100 1.9 89.3 100 0 100Z" className="-left-12 text-wp-paper" />
       <div className="grid gap-3 pl-22">
-        <h2 className="-rotate-3 wp-display text-[58px]"><Lettering>Components in action</Lettering></h2>
+        <h2 className="-rotate-3 wp-display text-[58px]">Components in action</h2>
         <p className="wp-text text-[23px] font-medium text-wp-night">Real examples of {library.name} components working together.</p>
       </div>
       <div className="pl-18"><ButtonDemo /></div>
@@ -138,7 +137,7 @@ function CodedMockup() {
       </div>
       <Wave className="relative z-10 -my-10 -scale-x-100" />
       <footer className="flex flex-wrap items-center gap-x-24 gap-y-3 bg-wp-grey px-10 pt-8 pb-5">
-        <span className="-rotate-2 wp-display text-[40px]"><Lettering>{library.name}</Lettering></span>
+        <span className="-rotate-2 wp-display text-[40px]">{library.name}</span>
         <span className="wp-text text-xl font-medium text-wp-night">A React component library.</span>
         <span className="ml-auto flex gap-12">
           <a className={LINK} href="#components">Docs</a>

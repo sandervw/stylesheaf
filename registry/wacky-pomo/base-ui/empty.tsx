@@ -3,7 +3,6 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn as classNames } from "@/lib/utils"
 import { Board } from "./board"
-import { Lettering } from "./lettering"
 
 /** An empty state: a mint board where content will appear. */
 function Empty({ className, children, ...props }: React.ComponentProps<"div">) {
@@ -59,7 +58,7 @@ function EmptyMedia({
 function EmptyTitle({ className, children, ...props }: React.ComponentProps<"div">) {
   return (
     <div data-slot="empty-title" className={classNames("-rotate-2 wp-display text-4xl", className)} {...props}>
-      <Lettering>{children}</Lettering>
+      {children}
     </div>
   )
 }

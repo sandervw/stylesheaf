@@ -6,7 +6,6 @@ import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { cn as classNames } from "@/lib/utils"
 import { Board } from "./board"
 import { Button } from "./button"
-import { Lettering } from "./lettering"
 
 /** A dialog: a white board on a grey one, both leaning. */
 function Dialog({ ...props }: DialogPrimitive.Root.Props) {
@@ -110,7 +109,7 @@ function DialogTitle({ className, children, ...props }: DialogPrimitive.Title.Pr
       className={classNames("-rotate-2 wp-display text-4xl", className)}
       {...props}
     >
-      <Lettering>{children}</Lettering>
+      {children}
     </DialogPrimitive.Title>
   )
 }
