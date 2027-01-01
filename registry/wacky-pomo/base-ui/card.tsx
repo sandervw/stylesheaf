@@ -2,6 +2,7 @@ import * as React from "react"
 
 import { cn as classNames } from "@/lib/utils"
 import { Board } from "./board"
+import { Lettering } from "./lettering"
 
 /** A lilac board, leaning its own way. */
 function Card({
@@ -41,13 +42,15 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /** The card's heading. */
-function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
+function CardTitle({ className, children, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-title"
-      className={classNames("col-start-1 wp-display text-4xl group-data-[size=sm]/card:text-2xl", className)}
+      className={classNames("col-start-1 -rotate-2 wp-display text-4xl group-data-[size=sm]/card:text-2xl", className)}
       {...props}
-    />
+    >
+      <Lettering>{children}</Lettering>
+    </div>
   )
 }
 

@@ -3,6 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn as classNames } from "@/lib/utils"
 import { Board } from "./board"
+import { Lettering } from "./lettering"
 
 const alertVariants = cva(
   "group/alert relative isolate grid w-full gap-0.5 py-4 pr-8 pl-20 wp-text text-left has-data-[slot=alert-action]:pr-20",
@@ -51,13 +52,15 @@ function Alert({
 }
 
 /** The alert's heading. */
-function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
+function AlertTitle({ className, children, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="alert-title"
-      className={classNames("w-fit wp-display text-3xl text-current [&_a]:underline", className)}
+      className={classNames("w-fit -rotate-2 wp-display text-3xl text-current [&_a]:underline", className)}
       {...props}
-    />
+    >
+      <Lettering>{children}</Lettering>
+    </div>
   )
 }
 

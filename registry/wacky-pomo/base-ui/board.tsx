@@ -48,13 +48,39 @@ function Porthole({ className }: { className?: string }) {
   return <span aria-hidden data-slot="porthole" className={classNames("wp-porthole block", className)} />
 }
 
-/** Periwinkle and yellow ribbons that wave across the wall. */
+type Point = readonly [number, number]
+
+/** The ribbons' uneven edges, top to bottom, in a 1152 by 96 box. */
+const RIBBON_EDGES: readonly (readonly Point[])[] = [
+  [[0, 20], [200, 4], [430, 20], [660, 46], [880, 32], [1050, 10], [1152, 20]],
+  [[0, 50], [210, 36], [440, 48], [670, 78], [890, 64], [1060, 40], [1152, 50]],
+  [[0, 80], [230, 70], [460, 80], [690, 95], [900, 92], [1060, 72], [1152, 82]],
+]
+
+/** A smooth curve through the points, after the first one. */
+function curveThrough(points: readonly Point[]): string {
+  const pointAt = (place: number) => points[Math.min(Math.max(place, 0), points.length - 1)]
+  return points.slice(1).map((end, place) => {
+    const [before, start, after] = [pointAt(place - 1), pointAt(place), pointAt(place + 2)]
+    const first = [start[0] + (end[0] - before[0]) / 6, start[1] + (end[1] - before[1]) / 6]
+    const second = [end[0] - (after[0] - start[0]) / 6, end[1] - (after[1] - start[1]) / 6]
+    return `C${first.join(" ")} ${second.join(" ")} ${end.join(" ")}`
+  }).join("")
+}
+
+/** The band between two edges, as a closed path. */
+function ribbon(top: readonly Point[], bottom: readonly Point[]): string {
+  const back = [...bottom].reverse()
+  return `M${top[0].join(" ")}${curveThrough(top)}L${back[0].join(" ")}${curveThrough(back)}Z`
+}
+
+/** Uneven periwinkle and yellow ribbons that wave across the wall. */
 function Wave({ className }: { className?: string }) {
-  const crests = "q 75 -20 150 0 t 150 0 t 150 0 t 150 0 t 150 0 t 150 0 t 150 0 t 150 0"
+  const [top, middle, bottom] = RIBBON_EDGES
   return (
-    <svg aria-hidden data-slot="wave" viewBox="0 0 1200 80" preserveAspectRatio="none" className={classNames("block h-16 w-full", className)}>
-      <path d={`M-10 28 ${crests}`} fill="none" stroke="var(--color-wp-periwinkle)" strokeWidth="23" />
-      <path d={`M-10 50 ${crests}`} fill="none" stroke="var(--color-wp-yellow)" strokeWidth="23" />
+    <svg aria-hidden data-slot="wave" viewBox="0 0 1152 96" preserveAspectRatio="none" className={classNames("block h-24 w-full", className)}>
+      <path d={ribbon(top, middle)} fill="var(--color-wp-periwinkle)" />
+      <path d={ribbon(middle, bottom)} fill="var(--color-wp-yellow)" />
     </svg>
   )
 }

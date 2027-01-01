@@ -47,6 +47,15 @@
     stroke-linejoin: miter;
   }
 
+  /* Letters that tip and bounce, each its own way, in a five-letter beat. */
+  .wp-bounce { display: inline-block; white-space: nowrap; }
+  .wp-bounce > span { display: inline-block; }
+  .wp-bounce > :nth-child(5n + 1) { rotate: -6deg; translate: 0 0.03em; }
+  .wp-bounce > :nth-child(5n + 2) { rotate: 4deg; translate: 0 -0.06em; }
+  .wp-bounce > :nth-child(5n + 3) { rotate: -3deg; translate: 0 0.05em; }
+  .wp-bounce > :nth-child(5n + 4) { rotate: 7deg; translate: 0 -0.02em; }
+  .wp-bounce > :nth-child(5n + 5) { rotate: -4deg; translate: 0 -0.07em; }
+
   /* A hole punched through the wall: a periwinkle disc over a yellow crescent. */
   .wp-porthole {
     aspect-ratio: 1;
