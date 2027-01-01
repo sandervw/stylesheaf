@@ -7,6 +7,7 @@ import { Input } from "../../../../registry/wacky-pomo/base-ui/input.tsx";
 import { GITHUB_URL } from "../../../lib/layout.shared.tsx";
 import { AccordionDemo, AlertDemo, BadgeDemo, ButtonDemo, CardDemo, DialogDemo, FormDemo, TabsDemo, TooltipDemo } from "./component-demos.tsx";
 import { BodyWall, TopWall } from "./ground.tsx";
+import { MotionLab } from "./motion-lab.tsx";
 
 export const metadata: Metadata = {
   title: "Wacky Pomo mock-ups",
@@ -149,12 +150,13 @@ function CodedMockup() {
   );
 }
 
-/** Wacky Pomo's mock-ups: the picked image, then the coded page. */
+/** Wacky Pomo's mock-ups: the picked image, the coded page, then motion. */
 export default function WackyPomoMockups() {
   return (
     <div className="grid min-h-screen grid-cols-1 bg-wp-paper">
       <ImageMockups />
       <CodedMockup />
+      <MotionLab />
     </div>
   );
 }
