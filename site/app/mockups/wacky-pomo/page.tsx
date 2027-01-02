@@ -6,6 +6,7 @@ import { Button } from "../../../../registry/wacky-pomo/base-ui/button.tsx";
 import { Input } from "../../../../registry/wacky-pomo/base-ui/input.tsx";
 import { GITHUB_URL } from "../../../lib/layout.shared.tsx";
 import { AccordionDemo, AlertDemo, BadgeDemo, ButtonDemo, CardDemo, DialogDemo, FormDemo, TabsDemo, TooltipDemo } from "./component-demos.tsx";
+import { COMPONENT_DEMOS } from "./catalog-demos.tsx";
 import { BodyWall, TopWall } from "./ground.tsx";
 
 export const metadata: Metadata = {
@@ -116,6 +117,7 @@ function Components() {
         <TooltipDemo />
         <DialogDemo />
       </div>
+      <section id="empty" aria-label="Empty" className="pr-10 pl-18">{COMPONENT_DEMOS.empty}</section>
     </main>
   );
 }

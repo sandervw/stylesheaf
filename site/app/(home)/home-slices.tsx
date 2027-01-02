@@ -24,6 +24,10 @@ import proofLabel from "./slices/proof/label.webp";
 import proofPlate from "./slices/proof/plate.webp";
 import proofScene from "./slices/proof/scene.webp";
 import proofSceneSmall from "./slices/proof/scene-small.webp";
+import wackyPomoLabel from "./slices/wacky-pomo/label.webp";
+import wackyPomoPlate from "./slices/wacky-pomo/plate.webp";
+import wackyPomoScene from "./slices/wacky-pomo/scene.webp";
+import wackyPomoSceneSmall from "./slices/wacky-pomo/scene-small.webp";
 
 interface SliceArt {
   scene: StaticImageData;
@@ -47,6 +51,7 @@ const SLICE_ART: Record<string, SliceArt> = {
     label: corporateCyberspaceLabel,
   },
   "googie-kitsch": { scene: googieKitschScene, sceneSmall: googieKitschSceneSmall, plate: googieKitschPlate, label: googieKitschLabel },
+  "wacky-pomo": { scene: wackyPomoScene, sceneSmall: wackyPomoSceneSmall, plate: wackyPomoPlate, label: wackyPomoLabel },
   proof: { scene: proofScene, sceneSmall: proofSceneSmall, plate: proofPlate, label: proofLabel },
 };
 

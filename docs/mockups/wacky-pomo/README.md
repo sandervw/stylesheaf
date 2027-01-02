@@ -12,3 +12,9 @@ Direction: **Page elevation** (`page-elevation.jpg`), from the `playspace-elevat
 - Text is navy. The paint is matte and flat, with a faint gouache grain and barely any shadow.
 - A checked box fills periwinkle with a white tick. Tooltips are navy bubbles with a pointer.
 - Every drawing is inline SVG. No image is embedded.
+- Quick springy moves, each under a third of a second:
+  - Buttons lean further on hover and squash flat when pressed.
+  - Fields lean a little while typed in.
+  - A tick, a tooltip, and a dialog bop in with a twist.
+  - Accordion answers and select options unroll downward.
+  - The chosen tab hops to its spot.

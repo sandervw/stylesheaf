@@ -13,7 +13,7 @@ for (const library of signedOffLibraries()) {
     test(`${library.name} ${name} keeps its signed-off look`, async ({ page }) => {
       test.skip(process.platform !== "linux", "The baselines come from CI's Linux runner.");
       await page.goto(`/mockups/${library.slug}`);
-      const section = page.locator(`#components > #${name}`);
+      const section = page.locator(`#components #${name}`);
       await expect(section).toHaveScreenshot(`${library.slug}-${name}.png`);
 
       const open = OPENERS[name];

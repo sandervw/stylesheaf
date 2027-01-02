@@ -106,8 +106,11 @@ const LIBRARIES: readonly Library[] = [
     era: "1990s",
     description: "A children's activity centre wall, painted in leaning candy planes.",
     inspirationSource: "https://cari.institute/aesthetics/wacky-pomo",
-    status: "mocking",
-    components: SHADCN_TWELVE,
+    status: "live",
+    components: [
+      ...SHADCN_TWELVE,
+      { name: "empty", primitiveBacked: false },
+    ],
     materials: [{ name: "board", primitiveBacked: false }],
   },
   {
