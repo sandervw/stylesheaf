@@ -2,7 +2,7 @@
 
 Open-source React and Tailwind component libraries, one per aesthetic. Each library commits fully to one period look and keeps shadcn's component names and props, so it drops into a shadcn project.
 
-Five libraries are live: **Mission School**, inspired by the [CARI aesthetic](https://cari.institute/aesthetics/mission-school); **Indiecraft**, soft clay and wooden toy blocks, inspired by [its own](https://cari.institute/aesthetics/indiecraft); **Corporate Cyberspace**, glossy colour film and clear plastic on black, inspired by [its own](https://cari.institute/aesthetics/corporate-cyberspace); **Googie Kitsch**, 1950s roadside signs with stars inside, inspired by [its own](https://cari.institute/aesthetics/googie-kitsch); and **Proof**, a printer's press proof marked up in red pencil.
+Six libraries are live: **Mission School**, inspired by the [CARI aesthetic](https://cari.institute/aesthetics/mission-school); **Indiecraft**, soft clay and wooden toy blocks, inspired by [its own](https://cari.institute/aesthetics/indiecraft); **Corporate Cyberspace**, glossy colour film and clear plastic on black, inspired by [its own](https://cari.institute/aesthetics/corporate-cyberspace); **Googie Kitsch**, 1950s roadside signs with stars inside, inspired by [its own](https://cari.institute/aesthetics/googie-kitsch); **Wacky Pomo**, a 1990s activity centre wall in leaning candy planes, inspired by [its own](https://cari.institute/aesthetics/wacky-pomo); and **Proof**, a printer's press proof marked up in red pencil.
 
 ## Install a component
 

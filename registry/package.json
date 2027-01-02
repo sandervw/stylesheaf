@@ -14,6 +14,8 @@
     "@fontsource/kalam": "5.3.1",
     "@fontsource/kaushan-script": "6.0.0",
     "@fontsource/michroma": "5.3.1",
+    "@fontsource/roboto-mono": "6.0.1",
+    "@fontsource/sen": "6.0.1",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "radix-ui": "1.9.1",

@@ -251,6 +251,12 @@ importers:
       '@fontsource/michroma':
         specifier: 5.3.1
         version: 5.3.1
+      '@fontsource/roboto-mono':
+        specifier: 6.0.1
+        version: 6.0.1
+      '@fontsource/sen':
+        specifier: 6.0.1
+        version: 6.0.1
       class-variance-authority:
         specifier: 0.7.1
         version: 0.7.1
@@ -798,6 +804,12 @@ packages:
 
   '@fontsource/michroma@5.3.1':
     resolution: {integrity: sha512-02TsooD/EBlsHUoYR2XUrr3oyAivHKzzOtf9oF1p6qAtjY6PbwlMzNZ1FysB6GO8Ze7DKu7UK4zrm+DUuLt3KQ==}
+
+  '@fontsource/roboto-mono@6.0.1':
+    resolution: {integrity: sha512-l18dybjEyAeyqQWxbzVDiC6Don80ZxyZhTY3uS3bxXjuRKnMII9YLbyfRpkxMl5z+ErXh7l3seqCtZHn4It6cA==}
+
+  '@fontsource/sen@6.0.1':
+    resolution: {integrity: sha512-kLmHrGvZGqYSZRkAWkV+dIlM2sVzeY7U/pnD2aVuPYMhWKThIZ+9gw5z0Jt7L0srw6HvymgUKC29bgagv2h5dg==}
 
   '@formatjs/fast-memoize@3.1.8':
     resolution: {integrity: sha512-Y9YFFfeBDkAWmLWD3LVNHbHlyELsP2lYRNoY6+QhtPh1/ujCiX5QYBzAqe0cWdkCxKVezHLt0qjWz1veEUV7UA==}
@@ -5472,6 +5484,10 @@ snapshots:
   '@fontsource/kaushan-script@6.0.0': {}
 
   '@fontsource/michroma@5.3.1': {}
+
+  '@fontsource/roboto-mono@6.0.1': {}
+
+  '@fontsource/sen@6.0.1': {}
 
   '@formatjs/fast-memoize@3.1.8': {}
 
