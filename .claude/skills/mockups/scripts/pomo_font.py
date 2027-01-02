@@ -29,8 +29,8 @@ def push_bold(bold: TTFont, lighter: TTFont) -> None:
         heavy, light = bold["glyf"][name], lighter["glyf"][name]
         if heavy.numberOfContours > 0 and len(heavy.coordinates) == len(light.coordinates):
             heavy.coordinates = type(heavy.coordinates)(
-                (round(across + (across - light_across) * BOLD_PUSH), round(up + (up - light_up) * BOLD_PUSH))
-                for (across, up), (light_across, light_up) in zip(heavy.coordinates, light.coordinates)
+                (round(across + (across - light_across) * BOLD_PUSH), round(height + (height - light_height) * BOLD_PUSH))
+                for (across, height), (light_across, light_height) in zip(heavy.coordinates, light.coordinates)
             )
         width, side = bold["hmtx"][name]
         light_width, light_side = lighter["hmtx"][name]

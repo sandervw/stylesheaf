@@ -51,7 +51,7 @@ function Porthole({ className }: { className?: string }) {
 
 type Point = readonly [number, number]
 
-/** The ribbons' uneven edges, top to bottom, in a 1152 by 96 box. */
+/** The ribbons' uneven edges, top to bottom, in a 1152x96 box. */
 const RIBBON_EDGES: readonly (readonly Point[])[] = [
   [[0, 20], [200, 4], [430, 20], [660, 46], [880, 32], [1050, 10], [1152, 20]],
   [[0, 50], [210, 36], [440, 48], [670, 78], [890, 64], [1060, 40], [1152, 50]],
